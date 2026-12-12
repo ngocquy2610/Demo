@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Journey of a Horsehair Hat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Be+Vietnam+Pro:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eef0f5;
+        --ink: #141a2e;
+        --indigo: #1c2a55;
+        --hair: #0c0e15;
+        --red: #b3262e;
+        --card: #fff;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1322;
+          --ink: #e6e8f2;
+          --card: #191f36;
+          --red: #e0626a;
+          color-scheme: dark;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 60px;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          300 17px/1.8 "Be Vietnam Pro",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      blockquote,
+      .big {
+        font-family: Fraunces, serif;
+        line-height: 1.2;
+      }
+      img {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+        background: #2a355c;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+        background: var(--hair);
+        display: flex;
+        gap: 22px;
+        padding: 12px 5vw;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      nav a,
+      nav button {
+        color: #fff;
+        text-decoration: none;
+        font:
+          400 14px "Be Vietnam Pro",
+          sans-serif;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      #bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--red);
+        z-index: 10;
+      }
+      header {
+        position: relative;
+        height: 92vh;
+        min-height: 480px;
+        background: var(--hair);
+        color: #fff;
+        display: flex;
+        align-items: flex-end;
+        padding: 7vh 6vw;
+      }
+      header img,
+      header canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      header img {
+        opacity: 0.45;
+      }
+      header div {
+        position: relative;
+        max-width: 850px;
+        pointer-events: none;
+      }
+      h1 {
+        font-size: clamp(2.6rem, 7vw, 5.6rem);
+      }
+      .wrap {
+        max-width: 720px;
+        margin: auto;
+        padding: 36px 22px;
+      }
+      .wide {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 0 22px;
+      }
+      p {
+        margin-bottom: 18px;
+      }
+      .lead {
+        font-size: 1.3rem;
+      }
+      .marquee {
+        overflow: hidden;
+        background: var(--indigo);
+        color: #fff;
+        padding: 18px 0;
+        margin-top: 40px;
+      }
+      .marquee h2 {
+        display: flex;
+        width: max-content;
+        animation: run 25s linear infinite;
+        font-size: clamp(1.6rem, 4vw, 2.8rem);
+      }
+      .marquee span {
+        padding-right: 70px;
+        white-space: nowrap;
+      }
+      @keyframes run {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .weave {
+        height: 18px;
+        background:
+          repeating-linear-gradient(
+            45deg,
+            var(--red) 0 4px,
+            transparent 4px 12px
+          ),
+          repeating-linear-gradient(
+            -45deg,
+            var(--indigo) 0 4px,
+            transparent 4px 12px
+          );
+      }
+      figure img {
+        height: clamp(260px, 60vh, 600px);
+      }
+      figcaption {
+        font-size: 13px;
+        opacity: 0.7;
+        padding: 6px 0;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      blockquote {
+        font-size: 1.5rem;
+        background: var(--indigo);
+        color: #fff;
+        padding: 34px;
+      }
+      blockquote cite {
+        display: block;
+        font:
+          400 14px "Be Vietnam Pro",
+          sans-serif;
+        margin-top: 16px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      button.btn {
+        font:
+          400 15px "Be Vietnam Pro",
+          sans-serif;
+        padding: 9px 18px;
+        border: 2px solid var(--indigo);
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button.btn[aria-selected="true"],
+      button.btn:hover {
+        background: var(--indigo);
+        color: #fff;
+      }
+      :focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 2px;
+      }
+      .panel {
+        background: var(--card);
+        padding: 26px;
+      }
+      .panel[hidden] {
+        display: none;
+      }
+      .panel img {
+        height: 320px;
+        margin-bottom: 20px;
+      }
+      .panel h3 {
+        font-size: 1.7rem;
+        margin-bottom: 12px;
+      }
+      .game {
+        border: 2px dashed var(--red);
+        padding: 18px;
+        text-align: center;
+      }
+      .game canvas {
+        width: 100%;
+        max-width: 600px;
+        touch-action: none;
+        background: #dfe3ee;
+        display: block;
+        margin: 0 auto 12px;
+      }
+      .stat {
+        text-align: center;
+        padding: 40px 22px;
+      }
+      .big {
+        font-size: clamp(2.4rem, 7vw, 4.6rem);
+        color: var(--red);
+      }
+      .box {
+        background: var(--card);
+        border-top: 6px solid var(--red);
+        padding: 30px;
+      }
+      .opt {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 8px;
+      }
+      .video {
+        aspect-ratio: 16/9;
+        background: var(--hair);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .video iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      footer {
+        background: var(--hair);
+        color: #fff;
+        text-align: center;
+        padding: 40px 20px;
+      }
+      @media (max-width: 720px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .marquee h2 {
+          animation: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- THAY ẢNH: tìm "picsum.photos" rồi đổi src thành link/đường dẫn ảnh của nhóm -->
+    <div id="bar"></div>
+    <nav>
+      <a href="#more">The hat</a><a href="#making">Making</a
+      ><a href="#material">Material</a><a href="#craft">Keeping the craft</a
+      ><a href="#quiz">Quiz</a><button id="music">♪ Music</button>
+    </nav>
+    <audio id="audio" loop></audio>
+
+    <header>
+      <img
+        src="https://picsum.photos/seed/laichau/1600/1000"
+        alt="Placeholder: the Dao Đầu Bằng village"
+      />
+      <canvas id="hairs" aria-hidden="true"></canvas>
+      <div>
+        <h1>The Journey of a Horsehair Hat</h1>
+        <p class="lead">
+          From Horse Tail to the Traditional Craft of the Dao Đầu Bằng People
+        </p>
+      </div>
+    </header>
+    <div class="weave"></div>
+
+    <div class="wrap">
+      <p class="lead">
+        Through weeks of patient sorting, twisting, and hand-weaving, Dao Đầu
+        Bằng artisans transform raw horse-tail hair into a timeless men’s hat
+        steeped in ancestral skill.
+      </p>
+    </div>
+
+    <div class="marquee" id="more">
+      <h2>
+        <span>More than an accessory</span
+        ><span aria-hidden="true">More than an accessory</span
+        ><span aria-hidden="true">More than an accessory</span
+        ><span aria-hidden="true">More than an accessory</span>
+      </h2>
+    </div>
+    <div class="wrap">
+      <p>
+        For the Dao Đầu Bằng people in Chù Lìn, Tả Lèng, Lai Châu, the men’s
+        horsehair hat is more than a finishing touch to traditional clothing.
+        Recognisable by its flat top and dark surface, it is one of the
+        distinctive features of the community’s traditional attire. Its
+        significance also extends to the customs and important stages of life
+        with which it is associated.
+      </p>
+    </div>
+    <div class="wide split">
+      <blockquote>
+        “Traditional clothing is closely connected to our customs and cultural
+        identity.”<cite>Hoàng Văn Tuấn, local commune official</cite>
+      </blockquote>
+      <p>
+        Hoàng Văn Tuấn, a local commune official, explains that traditional
+        clothing helps distinguish different Dao groups, including the Dao Xanh,
+        Dao Tiền, Dao Đỏ and Dao Đầu Bằng.
+      </p>
+    </div>
+    <div class="wrap">
+      <p>
+        For the Dao Đầu Bằng, the flat upper section of the men’s hat is a
+        recognisable feature. Tuấn also recalls that people once used plant
+        fibres and other materials to make hats before horse-tail hair became an
+        established material. He traces the craft’s history to the migration of
+        Dao communities from China to Vietnam, although no precise date for its
+        origin has been established.
+      </p>
+      <p>
+        The hat also has a place in the community’s customs and life stages. Tẩn
+        Hoàng Anh, a 21-year-old member of the community, describes how
+        children’s hats are shorter and have different patterns from those worn
+        by adults. She also associates the men’s horsehair hat with marriage.
+      </p>
+    </div>
+    <div class="wide split">
+      <figure>
+        <img
+          src="https://picsum.photos/seed/hat1/900/700"
+          alt="Placeholder: horsehair hat"
+        />
+        <figcaption>Source: BCTT</figcaption>
+      </figure>
+      <blockquote>
+        “Children’s hats are shorter, and the patterns on top are different from
+        those on adult hats.”<cite>Tẩn Hoàng Anh, 21</cite>
+      </blockquote>
+    </div>
+    <div class="wrap">
+      <p>
+        For the people who make and wear it, the hat brings together a
+        distinctive appearance, practical knowledge and cultural meaning. But
+        before it takes its familiar shape, artisans must first find the right
+        material and work through a series of careful steps.
+      </p>
+    </div>
+
+    <div class="marquee" id="making">
+      <h2>
+        <span>From horse tail to hat</span
+        ><span aria-hidden="true">From horse tail to hat</span
+        ><span aria-hidden="true">From horse tail to hat</span
+        ><span aria-hidden="true">From horse tail to hat</span>
+      </h2>
+    </div>
+    <div class="wrap">
+      <p>
+        A men’s horsehair hat does not come together in a single day. The
+        process takes approximately seven to ten days, from selecting suitable
+        horse-tail hair to completing the final treatment. Each stage requires
+        attention to the material and familiarity with the weaving technique.
+      </p>
+    </div>
+    <div class="wide">
+      <div class="tabs" role="tablist">
+        <button class="btn" role="tab">01 Sourcing</button
+        ><button class="btn" role="tab">02 Washing</button
+        ><button class="btn" role="tab">03 Weaving</button
+        ><button class="btn" role="tab">04 Indigo</button>
+      </div>
+
+      <section class="panel">
+        <img
+          src="https://picsum.photos/seed/horse/1200/600"
+          alt="Placeholder: horse tail hair"
+        />
+        <h3>Sourcing and selecting the tail hair</h3>
+        <p>
+          The process begins with sourcing and selecting suitable horse-tail
+          hair. Artisans obtain the material directly from horse owners or
+          purchase it at local markets such as San Thàng. Not every strand is
+          suitable for weaving. They prioritise long, black hair, usually
+          measuring around 50–60 centimetres or more, while rejecting shorter
+          strands and those with brown or otherwise unsuitable colouring. The
+          longer and more consistent the strands, the more suitable they are for
+          making the hat.
+        </p>
+        <p>
+          Lù Thị Quây, 42, from Chù Lìn village, explains: “I choose the black
+          strands. The longer the hair, the better. If it is too short, I leave
+          it out.”
+        </p>
+        <p>
+          The amount of usable hair also determines how many hats can be made
+          from a horse’s tail. According to Quây, one tail can generally provide
+          enough material for one men’s hat, although the yield depends on the
+          quantity and length of the hair.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h3>Washing and drying the horse-tail hair</h3>
+        <p>
+          Once the suitable strands have been selected, the horse-tail hair is
+          washed carefully to remove accumulated dirt and impurities. Each
+          strand needs to be cleaned before it can be incorporated into the
+          weaving process. After washing, the hair is spread out and left to dry
+          thoroughly. Only when the strands are clean and completely dry are
+          they ready for the next stage. Although this preparation may seem
+          straightforward, it is an essential part of the process, ensuring that
+          the horse-tail hair is in suitable condition before the artisan begins
+          weaving.
+        </p>
+        <div class="game">
+          <p id="wMsg" aria-live="polite"></p>
+          <canvas id="wash" width="600" height="340"></canvas
+          ><button class="btn" id="wReset">Play again</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <img
+          src="https://picsum.photos/seed/weaving/1200/600"
+          alt="Placeholder: artisan weaving"
+        />
+        <h3>Weaving and shaping the hat</h3>
+        <p>
+          With the horse-tail hair cleaned and dried, the artisan moves on to
+          weaving, gradually transforming the loose strands into a structured
+          hat. Working with small groups of hair, the artisan interlaces around
+          six to eight strands in each weaving turn, carefully building the
+          hat’s shape while creating its distinctive patterns. These patterns
+          are established from the beginning and must be maintained throughout
+          the process, leaving little room for arbitrary changes.
+        </p>
+        <p>
+          As Lù Thị Tròn explains, “The pattern is decided from the start. We
+          cannot simply change it however we like.”
+        </p>
+        <p>
+          Mastering this technique requires patience and considerable practice,
+          particularly when working with intricate patterns. Lý Thị Gôn, who has
+          nearly ten years of experience in the craft, recalls that it took her
+          five to six days to understand the weaving technique. With each
+          successive turn, the strands gradually come together, forming the
+          recognisable structure and appearance of the traditional men’s hat.
+        </p>
+        <div class="game">
+          <p id="vMsg" aria-live="polite"></p>
+          <canvas id="weaveGame" width="600" height="340"></canvas
+          ><button class="btn" data-v="1">↑ Over</button>
+          <button class="btn" data-v="0">↓ Under</button>
+          <button class="btn" id="vReset">Restart</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <img
+          src="https://picsum.photos/seed/indigo/1200/600"
+          alt="Placeholder: boiling with indigo leaves"
+        />
+        <h3>Boiling with indigo leaves</h3>
+        <p>
+          After the weaving is complete, the hat undergoes a final treatment
+          with indigo leaves. It is placed in a pot and boiled for more than an
+          hour, allowing the indigo treatment to deepen the hair’s black colour.
+          According to Lù Thị Tròn, this process also helps prevent the material
+          from shrinking, preserving the hat’s structure after weaving. If mould
+          appears during use or storage, the hat can be boiled again to restore
+          its condition. This final stage completes the making process, bringing
+          the woven horse-tail hair to its finished form.
+        </p>
+      </section>
+    </div>
+    <div class="stat">
+      <div class="big">7–10 days</div>
+      <p>
+        The approximate time needed to complete one men’s horsehair hat,
+        depending on the artisan’s pace.
+      </p>
+    </div>
+    <div class="wrap">
+      <p>
+        From the first selection of hair to the final treatment, every stage
+        contributes to the finished hat. The process also reveals why artisans
+        pay such close attention to the material: its qualities influence not
+        only the appearance of the hat, but also how it performs in use.
+      </p>
+    </div>
+
+    <div class="marquee" id="material">
+      <h2>
+        <span>More than a material</span
+        ><span aria-hidden="true">More than a material</span
+        ><span aria-hidden="true">More than a material</span
+        ><span aria-hidden="true">More than a material</span>
+      </h2>
+    </div>
+    <div class="wrap">
+      <p>
+        Horse-tail hair is not selected simply for its colour or appearance. For
+        the artisans, the material is closely connected to the hat’s durability,
+        structure and practical uses.
+      </p>
+      <p>
+        Lù Thị Tròn explains that men’s hats are traditionally made from
+        horse-tail hair, while women’s headwear uses other materials, including
+        synthetic strands. Based on her experience, alternative materials may
+        shrink or become thinner after washing.
+      </p>
+    </div>
+    <div class="wide split">
+      <blockquote>
+        “Its wearers can use this hat when walking in the forest, even in rainy
+        or windy weather. When they need to light a fire, the hat can be used as
+        a wind shield, helping the fire catch and continue burning. It is also
+        resistant to heat.”<cite>Lù Thị Tròn</cite>
+      </blockquote>
+      <p>
+        The hat also serves practical purposes. Tròn recalls that men wear it
+        when going into the forest, where it helps protect them from the wind.
+        When making a fire, she says, it can also be used to shield the flame
+        from the wind.
+      </p>
+    </div>
+    <div class="wrap">
+      <p>
+        Beyond its practical uses, the hat also represents a considerable amount
+        of labour. Quây explains that she spends around seven to eight days
+        making one when working quickly, or approximately ten days at a slower
+        pace. She keeps some hats for her family and sells the others.
+      </p>
+    </div>
+    <div class="stat">
+      <div class="big">1.5–1.8 million VND</div>
+      <p>
+        Reported local selling prices for men’s horsehair hats, based on the
+        artisans’ interviews.
+      </p>
+    </div>
+    <div class="wrap">
+      <p>
+        The price varies according to the accounts collected. Quây mentions
+        around 1.5 million VND, while Tròn gives a range of approximately
+        1.6–1.8 million VND. Both also point to the increasing cost of sourcing
+        horse-tail hair.
+      </p>
+      <p>
+        The hat therefore carries value in several ways: as traditional
+        headwear, as a practical item and as the result of days of skilled
+        labour.
+      </p>
+    </div>
+
+    <div class="marquee" id="craft">
+      <h2>
+        <span>Keeping the craft in the family</span
+        ><span aria-hidden="true">Keeping the craft in the family</span
+        ><span aria-hidden="true">Keeping the craft in the family</span>
+      </h2>
+    </div>
+    <figure class="wide">
+      <img
+        src="https://picsum.photos/seed/family/1400/800"
+        alt="Placeholder: family in traditional dress"
+      />
+      <figcaption>Source: BCTT</figcaption>
+    </figure>
+    <div class="wrap">
+      <p>
+        Keeping the craft alive involves more than preserving the techniques
+        used to make the hat. It also depends on whether the hat continues to be
+        valued and worn within the community. Hoàng Văn Tuấn, a local commune
+        official, points out that traditional clothing remains closely connected
+        to the customs and cultural identity of the Dao Đầu Bằng people.
+        Festivals and religious ceremonies provide important occasions for these
+        traditions to be practised and passed on.
+      </p>
+      <p>
+        One such occasion is Tủ Cải, a coming-of-age ceremony that holds an
+        important place in Dao cultural life. Through ceremonies, family
+        practices and the continued use of traditional dress, the horsehair hat
+        retains its connection to the community. Although it may no longer be
+        part of everyday clothing for everyone, its presence on significant
+        occasions gives the craft a continuing role in contemporary life.
+      </p>
+      <p>
+        Keeping the craft alive, therefore, is not simply about ensuring that
+        people still know how to weave horse-tail hair. It is also about
+        maintaining the cultural context in which the hat is made, worn and
+        valued.
+      </p>
+      <div class="video" id="video">
+        Field report video<br />(add the YouTube ID in the script)
+      </div>
+    </div>
+
+    <div class="wrap">
+      <aside class="box">
+        <h2>Do you know?</h2>
+        <h3>Tủ Cải, a rite of passage into adulthood</h3>
+        <p>
+          Tủ Cải is an important initiation ceremony in the spiritual and
+          cultural life of the Dao Đầu Bằng people, marking a boy’s transition
+          into adulthood and his recognition within the community.
+        </p>
+        <div class="big">13–14 years old</div>
+        <p>
+          The traditional age for boys to undergo the Tủ Cải ceremony, according
+          to local accounts.
+        </p>
+        <p>
+          This transition is also reflected in traditional dress. Upon reaching
+          this stage of life, boys begin wearing the distinctive men’s horsehair
+          hat, marking their new status within the community.
+        </p>
+      </aside>
+    </div>
+
+    <div class="wrap" id="quiz">
+      <h2>Which stage do you think is the most difficult?</h2>
+      <p>
+        Making a traditional Dao Đầu Bằng horsehair hat involves several stages,
+        each requiring care and skill.
+      </p>
+      <button class="btn opt">Sourcing and purchasing horse-tail hair</button
+      ><button class="btn opt">Washing and drying the horse-tail hair</button
+      ><button class="btn opt">Preparing the materials for hat-making</button
+      ><button class="btn opt">
+        Handling, joining and arranging the strands</button
+      ><button class="btn opt">Weaving the hat</button>
+      <p id="answer" aria-live="polite"></p>
+    </div>
+    <div class="weave"></div>
+    <footer>
+      <p class="big">The Journey of a Horsehair Hat</p>
+      <p>BCTT group · Lai Châu</p>
+    </footer>
+
+    <script>
+      // ĐIỀN LINK CỦA NHÓM Ở ĐÂY
+      const YOUTUBE_ID = ""; // ví dụ 'XpMZGjQiOoM'
+      const MUSIC_URL = ""; // link hoặc tên file .mp3
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)];
+
+      if (YOUTUBE_ID)
+        $("#video").innerHTML =
+          `<iframe src="https://www.youtube.com/embed/${YOUTUBE_ID}" title="Field report" allowfullscreen></iframe>`;
+      $("#music").onclick = () => {
+        const a = $("#audio");
+        if (!MUSIC_URL)
+          return ($("#music").textContent = "♪ No track added yet");
+        if (!a.src) a.src = MUSIC_URL;
+        a.paused ? a.play() : a.pause();
+      };
+      addEventListener(
+        "scroll",
+        () =>
+          ($("#bar").style.width =
+            (scrollY / (document.body.scrollHeight - innerHeight)) * 100 + "%"),
+      );
+
+      // Sợi lông ngựa ở ảnh bìa, lay theo chuột
+      const hc = $("#hairs"),
+        h = hc.getContext("2d");
+      let mx = 0.5;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function hairs(t = 0) {
+        const W = (hc.width = hc.offsetWidth),
+          H = (hc.height = hc.offsetHeight);
+        for (let i = 0; i < 90; i++) {
+          const x = (i / 90) * W,
+            sway = Math.sin(t / 1400 + i * 0.3) * 30 + (mx - 0.5) * 160;
+          h.strokeStyle = i % 9 ? "rgba(5,6,10,.65)" : "rgba(190,200,230,.35)";
+          h.beginPath();
+          h.moveTo(x, 0);
+          h.quadraticCurveTo(
+            x + sway,
+            H * 0.4,
+            x + sway * 0.4,
+            H * (0.35 + ((i * 37) % 50) / 100),
+          );
+          h.stroke();
+        }
+        if (!calm) requestAnimationFrame(hairs);
+      }
+      hairs();
+      $("header").onpointermove = (e) => (mx = e.clientX / innerWidth);
+
+      // Gallery 4 bước
+      const tabs = $$("[role=tab]"),
+        panels = $$(".panel");
+      const show = (n) => {
+        panels.forEach((p, i) => (p.hidden = i !== n));
+        tabs.forEach((b, i) => b.setAttribute("aria-selected", i === n));
+      };
+      tabs.forEach((b, i) => (b.onclick = () => show(i)));
+      show(0);
+
+      // Game 1: rửa lông
+      const wc = $("#wash"),
+        w = wc.getContext("2d");
+      let stage, pos, turn, last, down;
+      const basin = { x: 310, y: 180 },
+        tray = { x: 500, y: 180 };
+      function circle(o, r, c) {
+        w.fillStyle = c;
+        w.beginPath();
+        w.arc(o.x, o.y, r, 0, 7);
+        w.fill();
+      }
+      function drawWash() {
+        w.clearRect(0, 0, 600, 340);
+        circle(basin, 105, "#6b4a33");
+        circle(basin, 90, "#7fb2d6");
+        circle(tray, 75, "#c9a45c");
+        w.fillStyle = "#141a2e";
+        w.font = "16px sans-serif";
+        w.textAlign = "center";
+        w.fillText("Water basin", 310, 315);
+        w.fillText("Drying tray", 500, 285);
+        w.strokeStyle = "#0c0e15";
+        w.lineWidth = 2;
+        for (let i = -12; i <= 12; i++) {
+          w.beginPath();
+          w.moveTo(pos.x + i * 1.5, pos.y - 55);
+          w.quadraticCurveTo(pos.x + i * 4, pos.y, pos.x + i * 2.5, pos.y + 55);
+          w.stroke();
+        }
+        w.fillStyle = "#c9302c";
+        w.fillRect(pos.x - 22, pos.y - 55, 44, 9);
+        if (stage < 2)
+          for (let i = 0; i < 40 * (1 - turn / 25); i++)
+            circle(
+              {
+                x: pos.x + ((i * 29) % 60) - 30,
+                y: pos.y + ((i * 47) % 90) - 40,
+              },
+              3,
+              "#9a7440",
+            );
+        $("#wMsg").textContent = [
+          "1. Drag the dusty hair into the water basin.",
+          `2. Hold and move in circles to wash (${Math.min(100, Math.round(turn * 4))}%).`,
+          "3. Clean! Drag the hair onto the drying tray.",
+          "Well done! The hair is now drying.",
+        ][stage];
+      }
+      const point = (e, c) => {
+        const r = c.getBoundingClientRect();
+        return {
+          x: ((e.clientX - r.left) * 600) / r.width,
+          y: ((e.clientY - r.top) * 340) / r.height,
+        };
+      };
+      const near = (a, b, d) => Math.hypot(a.x - b.x, a.y - b.y) < d;
+      function resetWash() {
+        stage = 0;
+        turn = 0;
+        pos = { x: 85, y: 170 };
+        drawWash();
+      }
+      wc.onpointerdown = (e) => {
+        down = true;
+        wc.setPointerCapture(e.pointerId);
+        last = null;
+      };
+      wc.onpointermove = (e) => {
+        if (!down || stage === 3) return;
+        const p = point(e, wc);
+        if (stage === 1) {
+          const a = Math.atan2(p.y - basin.y, p.x - basin.x);
+          if (last !== null)
+            turn += Math.abs(
+              Math.atan2(Math.sin(a - last), Math.cos(a - last)),
+            );
+          last = a;
+          pos = {
+            x: basin.x + Math.cos(a) * 30,
+            y: basin.y + Math.sin(a) * 30,
+          };
+          if (turn >= 25) stage = 2;
+        } else pos = p;
+        drawWash();
+      };
+      wc.onpointerup = wc.onpointercancel = () => {
+        down = false;
+        if (stage === 0 && near(pos, basin, 90)) {
+          stage = 1;
+          pos = { ...basin };
+        }
+        if (stage === 2 && near(pos, tray, 75)) {
+          stage = 3;
+          pos = { ...tray };
+        }
+        drawWash();
+      };
+      $("#wReset").onclick = resetWash;
+      resetWash();
+
+      // Game 2: đan hoa văn (1 = luồn trên, 0 = luồn dưới)
+      const vc = $("#weaveGame"),
+        v = vc.getContext("2d");
+      const PATTERN = ["00100", "01010", "10101", "01010", "00100"].join("");
+      let step = 0,
+        startY = null;
+      function drawWeave(msg) {
+        v.clearRect(0, 0, 600, 340);
+        v.fillStyle = "#141a2e";
+        v.font = "16px sans-serif";
+        v.fillText("Pattern", 460, 40);
+        for (let i = 0; i < 25; i++) {
+          const c = i % 5,
+            r = Math.floor(i / 5),
+            x = 60 + c * 70,
+            y = 40 + r * 62;
+          v.fillStyle = "#0c0e15";
+          v.fillRect(x - 5, y - 30, 10, 60);
+          if (i < step) {
+            v.fillStyle = "#b3262e";
+            PATTERN[i] === "1"
+              ? v.fillRect(x - 35, y - 7, 70, 14)
+              : (v.fillRect(x - 35, y - 7, 30, 14),
+                v.fillRect(x + 5, y - 7, 30, 14));
+          }
+          v.fillStyle = PATTERN[i] === "1" ? "#b3262e" : "#fff";
+          v.fillRect(440 + c * 26, 55 + r * 26, 24, 24);
+          if (i === step) {
+            v.strokeStyle = "#b3262e";
+            v.lineWidth = 3;
+            v.strokeRect(440 + c * 26, 55 + r * 26, 24, 24);
+            v.strokeStyle = "#555";
+            v.beginPath();
+            v.moveTo(x - 45, y);
+            v.lineTo(x - 8, y);
+            v.stroke();
+            v.strokeRect(x - 58, y - 4, 13, 8);
+          }
+        }
+        $("#vMsg").textContent =
+          msg ||
+          (step === 25
+            ? "You finished the pattern!"
+            : "Follow the chart: red = over, white = under. Tap a button or swipe up/down.");
+      }
+      function stitch(n) {
+        if (step === 25) return;
+        if (PATTERN[step] === String(n)) {
+          step++;
+          drawWeave();
+        } else
+          drawWeave("Not quite. Check the highlighted square and try again.");
+      }
+      $$("[data-v]").forEach((b) => (b.onclick = () => stitch(b.dataset.v)));
+      vc.onpointerdown = (e) => (startY = e.clientY);
+      vc.onpointerup = (e) => {
+        if (startY !== null && Math.abs(e.clientY - startY) > 20)
+          stitch(e.clientY < startY ? 1 : 0);
+        startY = null;
+      };
+      $("#vReset").onclick = () => {
+        step = 0;
+        drawWeave();
+      };
+      drawWeave();
+
+      // Câu hỏi cuối bài
+      $$(".opt").forEach(
+        (b) =>
+          (b.onclick = () => {
+            $$(".opt").forEach((o) => o.setAttribute("aria-selected", o === b));
+            $("#answer").textContent =
+              `You chose: ${b.textContent}. Thank you for sharing your view!`;
+          }),
+      );
+    </script>
+  </body>
+</html>
