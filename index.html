@@ -5,25 +5,25 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>The Journey of a Horsehair Hat</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Be+Vietnam+Pro:wght@300;400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Be+Vietnam+Pro:wght@300;400;600&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #eef0f5;
-        --ink: #141a2e;
-        --indigo: #1c2a55;
-        --hair: #0c0e15;
-        --red: #b3262e;
-        --card: #fff;
+        --bg: #f0eee3;
+        --ink: #252820;
+        --indigo: #29483f;
+        --hair: #171d19;
+        --red: #a64b35;
+        --card: #faf8ef;
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0f1322;
-          --ink: #e6e8f2;
-          --card: #191f36;
-          --red: #e0626a;
+          --bg: #171d19;
+          --ink: #e8e4d6;
+          --card: #222b25;
+          --red: #d18462;
           color-scheme: dark;
         }
       }
@@ -89,6 +89,7 @@
         z-index: 10;
       }
       header {
+        overflow: hidden;
         position: relative;
         height: 92vh;
         min-height: 480px;
@@ -195,12 +196,6 @@
           sans-serif;
         margin-top: 16px;
       }
-      .tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 18px;
-      }
       button.btn {
         font:
           400 15px "Be Vietnam Pro",
@@ -221,11 +216,18 @@
         outline-offset: 2px;
       }
       .panel {
-        background: var(--card);
-        padding: 26px;
+        max-width: 1000px;
+        margin: 0 auto 56px;
+        padding: 38px 24px 56px;
+        border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
       }
-      .panel[hidden] {
-        display: none;
+      .step-label {
+        margin-bottom: 8px;
+        color: var(--red);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
       .panel img {
         height: 320px;
@@ -239,6 +241,93 @@
         border: 2px dashed var(--red);
         padding: 18px;
         text-align: center;
+      }
+      .game h4 {
+        font-family: Fraunces, serif;
+        font-size: 1.35rem;
+        margin-bottom: 6px;
+      }
+      .game-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .strand-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .strand-options button {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+      }
+      .strand-options button[aria-pressed="true"] {
+        outline: 2px solid var(--indigo);
+        background: var(--indigo);
+        color: #fff;
+      }
+      .hair-swatch {
+        flex: 0 0 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #171411;
+        box-shadow: inset 6px 0 0 #3f342b;
+      }
+      .hair-swatch.brown {
+        background: #81512c;
+        box-shadow: inset 6px 0 0 #bc8650;
+      }
+      .game-status {
+        min-height: 2.8em;
+      }
+      .weave-progress {
+        display: grid;
+        grid-template-columns: auto minmax(80px, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        max-width: 600px;
+        margin: 0 auto 10px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .weave-progress progress {
+        width: 100%;
+        height: 8px;
+        accent-color: var(--red);
+      }
+      .weave-legend {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin: -4px 0 12px;
+        font-size: 12px;
+      }
+      .weave-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .weave-swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ad583d;
+      }
+      .weave-swatch.under {
+        background: #e6d9bb;
+        border: 1px solid #aa9875;
+      }
+      .weave-controls button.is-next {
+        background: var(--indigo);
+        color: #fff;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--indigo) 25%, transparent);
+        translate: 0 -2px;
       }
       .game canvas {
         width: 100%;
@@ -290,6 +379,13 @@
         .split {
           grid-template-columns: 1fr;
         }
+        .strand-options {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          margin-bottom: 32px;
+          padding: 28px 4px 38px;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         .marquee h2 {
@@ -299,10 +395,141 @@
           scroll-behavior: auto;
         }
       }
+      header {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      header img {
+        opacity: 0.82;
+        transform: scale(1.1);
+        will-change: translate;
+        filter: brightness(0.7) saturate(0.9);
+      }
+      header div {
+        text-shadow: 0 2px 18px #000;
+      }
+      .cover-credit {
+        position: absolute;
+        right: 18px;
+        bottom: 14px;
+        z-index: 2;
+        color: #fff;
+        font-size: 12px;
+        text-shadow: 0 1px 8px #000;
+      }
+      .cover-credit a {
+        color: inherit;
+      }
+      .hook {
+        max-width: 900px;
+        text-align: center;
+        padding: 60px 22px;
+      }
+      .hook p {
+        font:
+          italic 400 clamp(1.6rem, 3.5vw, 2.5rem)/1.5 Fraunces,
+          serif;
+        color: var(--red);
+      }
+      .hook:before,
+      .hook:after {
+        content: "";
+        display: block;
+        width: 90px;
+        height: 4px;
+        background: var(--red);
+        margin: 0 auto 26px;
+      }
+      .hook:after {
+        margin: 8px auto 0;
+      }
+      .stat .frame,
+      .box .frame {
+        display: inline-block;
+        border: 3px solid var(--red);
+        outline: 1px solid var(--red);
+        outline-offset: 8px;
+        background: var(--card);
+        padding: 22px 40px;
+        margin: 12px 0 26px;
+        box-shadow: 12px 12px 0 var(--indigo);
+      }
+      .frame .big {
+        margin: 0;
+      }
+      .frame p {
+        margin: 0;
+        max-width: 420px;
+      }
+      .box {
+        text-align: center;
+      }
+      .steps {
+        display: block;
+        overflow: visible;
+        height: auto;
+      }
+      .hill {
+        display: block;
+        width: 100%;
+        height: 70px;
+        margin: 40px 0 -1px;
+        fill: var(--indigo);
+      }
+      .marquee {
+        margin-top: 0;
+      }
+      .marquee:nth-of-type(even) h2 {
+        animation-direction: reverse;
+      }
+      .rv {
+        opacity: 0;
+        translate: 0 50px;
+        transition:
+          opacity 0.8s,
+          translate 0.8s,
+          scale 0.8s;
+      }
+      blockquote.rv {
+        translate: -70px 0;
+      }
+      figure.rv {
+        scale: 0.88;
+      }
+      .stat.rv {
+        scale: 0.7;
+      }
+      .rv.in {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+      figure {
+        overflow: hidden;
+      }
+      figure img {
+        transition: transform 6s;
+      }
+      figure.in img {
+        transform: scale(1.08);
+      }
+      .weave {
+        animation: slide 3s linear infinite;
+      }
+      @keyframes slide {
+        to {
+          background-position: 48px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .weave {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body>
-    <!-- THAY ẢNH: tìm "picsum.photos" rồi đổi src thành link/đường dẫn ảnh của nhóm -->
     <div id="bar"></div>
     <nav>
       <a href="#more">The hat</a><a href="#making">Making</a
@@ -313,8 +540,9 @@
 
     <header>
       <img
-        src="https://picsum.photos/seed/laichau/1600/1000"
-        alt="Placeholder: the Dao Đầu Bằng village"
+        id="hero"
+        src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Mountain_road_at_M%C3%A3_P%C3%AD_L%C3%A8ng_Pass%2C_H%C3%A0_Giang_Province%2C_Vietnam.jpg"
+        alt="Mountain road at Mã Pí Lèng Pass in Hà Giang"
       />
       <canvas id="hairs" aria-hidden="true"></canvas>
       <div>
@@ -323,17 +551,28 @@
           From Horse Tail to the Traditional Craft of the Dao Đầu Bằng People
         </p>
       </div>
+      <small class="cover-credit">
+        Photo: Khánh Hmoong / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>
+      </small>
     </header>
     <div class="weave"></div>
 
-    <div class="wrap">
-      <p class="lead">
+    <div class="wrap hook">
+      <p>
         Through weeks of patient sorting, twisting, and hand-weaving, Dao Đầu
         Bằng artisans transform raw horse-tail hair into a timeless men’s hat
         steeped in ancestral skill.
       </p>
     </div>
 
+    <svg
+      class="hill"
+      viewBox="0 0 800 70"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M0 70L120 20L220 55L370 5L500 58L650 18L800 50V70Z" />
+    </svg>
     <div class="marquee" id="more">
       <h2>
         <span>More than an accessory</span
@@ -382,8 +621,8 @@
     <div class="wide split">
       <figure>
         <img
-          src="https://picsum.photos/seed/hat1/900/700"
-          alt="Placeholder: horsehair hat"
+          src="assets/adult-hat.webp"
+          alt="Traditional adult Dao Dau Bang horsehair hat"
         />
         <figcaption>Source: BCTT</figcaption>
       </figure>
@@ -401,6 +640,14 @@
       </p>
     </div>
 
+    <svg
+      class="hill"
+      viewBox="0 0 800 70"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M0 70L120 20L220 55L370 5L500 58L650 18L800 50V70Z" />
+    </svg>
     <div class="marquee" id="making">
       <h2>
         <span>From horse tail to hat</span
@@ -418,122 +665,163 @@
       </p>
     </div>
     <div class="wide">
-      <div class="tabs" role="tablist">
-        <button class="btn" role="tab">01 Sourcing</button
-        ><button class="btn" role="tab">02 Washing</button
-        ><button class="btn" role="tab">03 Weaving</button
-        ><button class="btn" role="tab">04 Indigo</button>
+      <div class="steps">
+        <section class="panel" id="step-01">
+          <p class="step-label">Step 01 · Sourcing</p>
+          <img
+            src="assets/horse-hair.webp"
+            alt="Horse-tail hair selected for making a traditional Dao Dau Bang hat"
+          />
+          <h3>Sourcing and selecting the tail hair</h3>
+          <p>
+            The process begins with sourcing and selecting suitable horse-tail
+            hair. Artisans obtain the material directly from horse owners or
+            purchase it at local markets such as San Thàng. Not every strand is
+            suitable for weaving. They prioritise long, black hair, usually
+            measuring around 50–60 centimetres or more, while rejecting shorter
+            strands and those with brown or otherwise unsuitable colouring. The
+            longer and more consistent the strands, the more suitable they are
+            for making the hat.
+          </p>
+          <p>
+            Lù Thị Quây, 42, from Chù Lìn village, explains: “I choose the black
+            strands. The longer the hair, the better. If it is too short, I
+            leave it out.”
+          </p>
+          <p>
+            The amount of usable hair also determines how many hats can be made
+            from a horse’s tail. According to Quây, one tail can generally
+            provide enough material for one men’s hat, although the yield
+            depends on the quantity and length of the hair.
+          </p>
+          <div class="game" id="sourcingGame">
+            <h4>Experience 01 · Choose the strands</h4>
+            <p id="sMsg" class="game-status" aria-live="polite">
+              Select the long, black strands suitable for weaving.
+            </p>
+            <div class="strand-options" role="group" aria-label="Horse-tail hair samples">
+              <button class="btn" type="button" data-suitable="false" aria-pressed="false"><span class="hair-swatch" aria-hidden="true"></span>Black · 38 cm</button>
+              <button class="btn" type="button" data-suitable="true" aria-pressed="false"><span class="hair-swatch" aria-hidden="true"></span>Black · 58 cm</button>
+              <button class="btn" type="button" data-suitable="false" aria-pressed="false"><span class="hair-swatch brown" aria-hidden="true"></span>Brown · 62 cm</button>
+              <button class="btn" type="button" data-suitable="true" aria-pressed="false"><span class="hair-swatch" aria-hidden="true"></span>Black · 54 cm</button>
+              <button class="btn" type="button" data-suitable="true" aria-pressed="false"><span class="hair-swatch" aria-hidden="true"></span>Black · 60 cm</button>
+              <button class="btn" type="button" data-suitable="false" aria-pressed="false"><span class="hair-swatch brown" aria-hidden="true"></span>Brown · 42 cm</button>
+            </div>
+            <div class="game-actions">
+              <button class="btn" id="sCheck" type="button">Check selection</button>
+              <button class="btn" id="sReset" type="button">Start over</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="step-02">
+          <p class="step-label">Step 02 · Washing and drying</p>
+          <h3>Washing and drying the horse-tail hair</h3>
+          <p>
+            Once the suitable strands have been selected, the horse-tail hair is
+            washed carefully to remove accumulated dirt and impurities. Each
+            strand needs to be cleaned before it can be incorporated into the
+            weaving process. After washing, the hair is spread out and left to
+            dry thoroughly. Only when the strands are clean and completely dry
+            are they ready for the next stage. Although this preparation may
+            seem straightforward, it is an essential part of the process,
+            ensuring that the horse-tail hair is in suitable condition before
+            the artisan begins weaving.
+          </p>
+          <div class="game">
+            <h4>Experience 02 · Wash and dry</h4>
+            <p id="wMsg" class="game-status" aria-live="polite"></p>
+            <canvas id="wash" width="600" height="340" aria-label="Drag the dusty hair into the water, wash it in circles, then move it to the drying tray"></canvas>
+            <div class="game-actions"><button class="btn" id="wReset" type="button">Start over</button></div>
+          </div>
+        </section>
+
+        <section class="panel" id="step-03">
+          <p class="step-label">Step 03 · Weaving</p>
+          <img
+            src="assets/weaving.webp"
+            alt="Artisan weaving a horsehair hat"
+          />
+          <h3>Weaving and shaping the hat</h3>
+          <p>
+            With the horse-tail hair cleaned and dried, the artisan moves on to
+            weaving, gradually transforming the loose strands into a structured
+            hat. Working with small groups of hair, the artisan interlaces
+            around six to eight strands in each weaving turn, carefully building
+            the hat’s shape while creating its distinctive patterns. These
+            patterns are established from the beginning and must be maintained
+            throughout the process, leaving little room for arbitrary changes.
+          </p>
+          <p>
+            As Lù Thị Tròn explains, “The pattern is decided from the start. We
+            cannot simply change it however we like.”
+          </p>
+          <p>
+            Mastering this technique requires patience and considerable
+            practice, particularly when working with intricate patterns. Lý Thị
+            Gôn, who has nearly ten years of experience in the craft, recalls
+            that it took her five to six days to understand the weaving
+            technique. With each successive turn, the strands gradually come
+            together, forming the recognisable structure and appearance of the
+            traditional men’s hat.
+          </p>
+          <div class="game">
+            <h4>Experience 03 · Weave the pattern</h4>
+            <p id="vMsg" class="game-status" aria-live="polite"></p>
+            <div class="weave-progress">
+              <span>WEAVE</span>
+              <progress id="weaveProgress" max="25" value="0" aria-label="Weaving progress"></progress>
+              <output id="weaveCount">00 / 25</output>
+            </div>
+            <div class="weave-legend" aria-label="Pattern legend">
+              <span><i class="weave-swatch" aria-hidden="true"></i>Over the strand</span>
+              <span><i class="weave-swatch under" aria-hidden="true"></i>Under the strand</span>
+            </div>
+            <canvas id="weaveGame" width="600" height="340" aria-label="A small hand loom with a five by five weaving pattern. Follow the highlighted cell and choose over or under."></canvas>
+            <div class="game-actions weave-controls">
+              <button class="btn" type="button" data-v="1" aria-pressed="false">↑ Over</button>
+              <button class="btn" type="button" data-v="0" aria-pressed="false">↓ Under</button>
+              <button class="btn" id="vReset" type="button">Start over</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="step-04">
+          <p class="step-label">Step 04 · Indigo finishing</p>
+          <img
+            src="assets/indigo.webp"
+            alt="Indigo dyeing process for the horsehair hat"
+          />
+          <h3>Boiling with indigo leaves</h3>
+          <p>
+            After the weaving is complete, the hat undergoes a final treatment
+            with indigo leaves. It is placed in a pot and boiled for more than
+            an hour, allowing the indigo treatment to deepen the hair’s black
+            colour. According to Lù Thị Tròn, this process also helps prevent
+            the material from shrinking, preserving the hat’s structure after
+            weaving. If mould appears during use or storage, the hat can be
+            boiled again to restore its condition. This final stage completes
+            the making process, bringing the woven horse-tail hair to its
+            finished form.
+          </p>
+          <div class="game">
+            <h4>Experience 04 · Indigo finishing</h4>
+            <p id="iMsg" class="game-status" aria-live="polite"></p>
+            <canvas id="indigoGame" width="600" height="340" aria-label="Place the woven hat in the indigo pot, let it boil, then lift out the finished hat"></canvas>
+            <div class="game-actions"><button class="btn" id="iAction" type="button">Place hat in pot</button>
+            <button class="btn" id="iReset" type="button">Start over</button></div>
+          </div>
+        </section>
       </div>
-
-      <section class="panel">
-        <img
-          src="https://picsum.photos/seed/horse/1200/600"
-          alt="Placeholder: horse tail hair"
-        />
-        <h3>Sourcing and selecting the tail hair</h3>
-        <p>
-          The process begins with sourcing and selecting suitable horse-tail
-          hair. Artisans obtain the material directly from horse owners or
-          purchase it at local markets such as San Thàng. Not every strand is
-          suitable for weaving. They prioritise long, black hair, usually
-          measuring around 50–60 centimetres or more, while rejecting shorter
-          strands and those with brown or otherwise unsuitable colouring. The
-          longer and more consistent the strands, the more suitable they are for
-          making the hat.
-        </p>
-        <p>
-          Lù Thị Quây, 42, from Chù Lìn village, explains: “I choose the black
-          strands. The longer the hair, the better. If it is too short, I leave
-          it out.”
-        </p>
-        <p>
-          The amount of usable hair also determines how many hats can be made
-          from a horse’s tail. According to Quây, one tail can generally provide
-          enough material for one men’s hat, although the yield depends on the
-          quantity and length of the hair.
-        </p>
-      </section>
-
-      <section class="panel">
-        <h3>Washing and drying the horse-tail hair</h3>
-        <p>
-          Once the suitable strands have been selected, the horse-tail hair is
-          washed carefully to remove accumulated dirt and impurities. Each
-          strand needs to be cleaned before it can be incorporated into the
-          weaving process. After washing, the hair is spread out and left to dry
-          thoroughly. Only when the strands are clean and completely dry are
-          they ready for the next stage. Although this preparation may seem
-          straightforward, it is an essential part of the process, ensuring that
-          the horse-tail hair is in suitable condition before the artisan begins
-          weaving.
-        </p>
-        <div class="game">
-          <p id="wMsg" aria-live="polite"></p>
-          <canvas id="wash" width="600" height="340"></canvas
-          ><button class="btn" id="wReset">Play again</button>
-        </div>
-      </section>
-
-      <section class="panel">
-        <img
-          src="https://picsum.photos/seed/weaving/1200/600"
-          alt="Placeholder: artisan weaving"
-        />
-        <h3>Weaving and shaping the hat</h3>
-        <p>
-          With the horse-tail hair cleaned and dried, the artisan moves on to
-          weaving, gradually transforming the loose strands into a structured
-          hat. Working with small groups of hair, the artisan interlaces around
-          six to eight strands in each weaving turn, carefully building the
-          hat’s shape while creating its distinctive patterns. These patterns
-          are established from the beginning and must be maintained throughout
-          the process, leaving little room for arbitrary changes.
-        </p>
-        <p>
-          As Lù Thị Tròn explains, “The pattern is decided from the start. We
-          cannot simply change it however we like.”
-        </p>
-        <p>
-          Mastering this technique requires patience and considerable practice,
-          particularly when working with intricate patterns. Lý Thị Gôn, who has
-          nearly ten years of experience in the craft, recalls that it took her
-          five to six days to understand the weaving technique. With each
-          successive turn, the strands gradually come together, forming the
-          recognisable structure and appearance of the traditional men’s hat.
-        </p>
-        <div class="game">
-          <p id="vMsg" aria-live="polite"></p>
-          <canvas id="weaveGame" width="600" height="340"></canvas
-          ><button class="btn" data-v="1">↑ Over</button>
-          <button class="btn" data-v="0">↓ Under</button>
-          <button class="btn" id="vReset">Restart</button>
-        </div>
-      </section>
-
-      <section class="panel">
-        <img
-          src="https://picsum.photos/seed/indigo/1200/600"
-          alt="Placeholder: boiling with indigo leaves"
-        />
-        <h3>Boiling with indigo leaves</h3>
-        <p>
-          After the weaving is complete, the hat undergoes a final treatment
-          with indigo leaves. It is placed in a pot and boiled for more than an
-          hour, allowing the indigo treatment to deepen the hair’s black colour.
-          According to Lù Thị Tròn, this process also helps prevent the material
-          from shrinking, preserving the hat’s structure after weaving. If mould
-          appears during use or storage, the hat can be boiled again to restore
-          its condition. This final stage completes the making process, bringing
-          the woven horse-tail hair to its finished form.
-        </p>
-      </section>
     </div>
     <div class="stat">
-      <div class="big">7–10 days</div>
-      <p>
-        The approximate time needed to complete one men’s horsehair hat,
-        depending on the artisan’s pace.
-      </p>
+      <div class="frame">
+        <div class="big">7–10 days</div>
+        <p>
+          The approximate time needed to complete one men’s horsehair hat,
+          depending on the artisan’s pace.
+        </p>
+      </div>
     </div>
     <div class="wrap">
       <p>
@@ -544,6 +832,14 @@
       </p>
     </div>
 
+    <svg
+      class="hill"
+      viewBox="0 0 800 70"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M0 70L120 20L220 55L370 5L500 58L650 18L800 50V70Z" />
+    </svg>
     <div class="marquee" id="material">
       <h2>
         <span>More than a material</span
@@ -588,11 +884,13 @@
       </p>
     </div>
     <div class="stat">
-      <div class="big">1.5–1.8 million VND</div>
-      <p>
-        Reported local selling prices for men’s horsehair hats, based on the
-        artisans’ interviews.
-      </p>
+      <div class="frame">
+        <div class="big">1.5–1.8 million VND</div>
+        <p>
+          Reported local selling prices for men’s horsehair hats, based on the
+          artisans’ interviews.
+        </p>
+      </div>
     </div>
     <div class="wrap">
       <p>
@@ -608,6 +906,14 @@
       </p>
     </div>
 
+    <svg
+      class="hill"
+      viewBox="0 0 800 70"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M0 70L120 20L220 55L370 5L500 58L650 18L800 50V70Z" />
+    </svg>
     <div class="marquee" id="craft">
       <h2>
         <span>Keeping the craft in the family</span
@@ -617,7 +923,7 @@
     </div>
     <figure class="wide">
       <img
-        src="https://picsum.photos/seed/family/1400/800"
+        src="assets/tu-cai.webp"
         alt="Placeholder: family in traditional dress"
       />
       <figcaption>Source: BCTT</figcaption>
@@ -660,11 +966,13 @@
           cultural life of the Dao Đầu Bằng people, marking a boy’s transition
           into adulthood and his recognition within the community.
         </p>
-        <div class="big">13–14 years old</div>
-        <p>
-          The traditional age for boys to undergo the Tủ Cải ceremony, according
-          to local accounts.
-        </p>
+        <div class="frame">
+          <div class="big">13–14 years old</div>
+          <p>
+            The traditional age for boys to undergo the Tủ Cải ceremony,
+            according to local accounts.
+          </p>
+        </div>
         <p>
           This transition is also reflected in traditional dress. Upon reaching
           this stage of life, boys begin wearing the distinctive men’s horsehair
@@ -744,112 +1052,262 @@
       hairs();
       $("header").onpointermove = (e) => (mx = e.clientX / innerWidth);
 
-      // Gallery 4 bước
-      const tabs = $$("[role=tab]"),
-        panels = $$(".panel");
-      const show = (n) => {
-        panels.forEach((p, i) => (p.hidden = i !== n));
-        tabs.forEach((b, i) => b.setAttribute("aria-selected", i === n));
-      };
-      tabs.forEach((b, i) => (b.onclick = () => show(i)));
-      show(0);
+      // Hiện dần khi cuộn + ảnh bìa parallax
+      if (!calm) {
+        const io = new IntersectionObserver(
+          (list) =>
+            list.forEach((x) => {
+              x.target.classList.toggle("in", x.isIntersecting);
+            }),
+          { threshold: 0.08 },
+        );
+        $$(".wrap > p, .split > p, blockquote, figure, .stat, .box").forEach(
+          (el) => {
+            el.classList.add("rv");
+            io.observe(el);
+          },
+        );
+        addEventListener("scroll", () => {
+          if (scrollY < innerHeight)
+            $("#hero").style.translate = `0 ${scrollY * 0.25}px`;
+        });
+      }
 
-      // Game 1: rửa lông
+      // Experience 1: select long, black strands.
+      const sourceChoices = $$("#sourcingGame [data-suitable]");
+      const sourceStatus = $("#sMsg");
+      const resetSourcing = () => {
+        sourceChoices.forEach((choice) =>
+          choice.setAttribute("aria-pressed", "false"),
+        );
+        sourceStatus.textContent =
+          "Select the long, black strands suitable for weaving.";
+      };
+      sourceChoices.forEach((choice) => {
+        choice.onclick = () => {
+          choice.setAttribute(
+            "aria-pressed",
+            choice.getAttribute("aria-pressed") !== "true",
+          );
+          const count = sourceChoices.filter(
+            (item) => item.getAttribute("aria-pressed") === "true",
+          ).length;
+          sourceStatus.textContent = `${count} strands selected. Choose only long, black hair.`;
+        };
+      });
+      $("#sCheck").onclick = () => {
+        const correct = sourceChoices.every(
+          (choice) =>
+            (choice.getAttribute("aria-pressed") === "true") ===
+            (choice.dataset.suitable === "true"),
+        );
+        sourceStatus.textContent = correct
+          ? "Correct. Long black strands around 50–60 cm are ready for weaving."
+          : "Not quite. Keep the long, black strands and leave out short or brown hair.";
+      };
+      $("#sReset").onclick = resetSourcing;
+
+      // Experience 2: wash, move to the tray, and dry the hair.
       const wc = $("#wash"),
         w = wc.getContext("2d");
-      let stage, pos, turn, last, down;
-      const basin = { x: 310, y: 180 },
-        tray = { x: 500, y: 180 };
-      function circle(o, r, c) {
-        w.fillStyle = c;
-        w.beginPath();
-        w.arc(o.x, o.y, r, 0, 7);
-        w.fill();
-      }
-      function drawWash() {
-        w.clearRect(0, 0, 600, 340);
-        circle(basin, 105, "#6b4a33");
-        circle(basin, 90, "#7fb2d6");
-        circle(tray, 75, "#c9a45c");
-        w.fillStyle = "#141a2e";
-        w.font = "16px sans-serif";
-        w.textAlign = "center";
-        w.fillText("Water basin", 310, 315);
-        w.fillText("Drying tray", 500, 285);
-        w.strokeStyle = "#0c0e15";
-        w.lineWidth = 2;
-        for (let i = -12; i <= 12; i++) {
-          w.beginPath();
-          w.moveTo(pos.x + i * 1.5, pos.y - 55);
-          w.quadraticCurveTo(pos.x + i * 4, pos.y, pos.x + i * 2.5, pos.y + 55);
-          w.stroke();
-        }
-        w.fillStyle = "#c9302c";
-        w.fillRect(pos.x - 22, pos.y - 55, 44, 9);
-        if (stage < 2)
-          for (let i = 0; i < 40 * (1 - turn / 25); i++)
-            circle(
-              {
-                x: pos.x + ((i * 29) % 60) - 30,
-                y: pos.y + ((i * 47) % 90) - 40,
-              },
-              3,
-              "#9a7440",
-            );
-        $("#wMsg").textContent = [
-          "1. Drag the dusty hair into the water basin.",
-          `2. Hold and move in circles to wash (${Math.min(100, Math.round(turn * 4))}%).`,
-          "3. Clean! Drag the hair onto the drying tray.",
-          "Well done! The hair is now drying.",
-        ][stage];
-      }
-      const point = (e, c) => {
-        const r = c.getBoundingClientRect();
+      const basin = { x: 205, y: 205 },
+        tray = { x: 470, y: 210 };
+      let washStage, hairPos, scrubTurn, lastAngle, dragging, dryStarted, dryFrame, dryTimer;
+      const point = (e, canvas) => {
+        const rect = canvas.getBoundingClientRect();
         return {
-          x: ((e.clientX - r.left) * 600) / r.width,
-          y: ((e.clientY - r.top) * 340) / r.height,
+          x: ((e.clientX - rect.left) * 600) / rect.width,
+          y: ((e.clientY - rect.top) * 340) / rect.height,
         };
       };
-      const near = (a, b, d) => Math.hypot(a.x - b.x, a.y - b.y) < d;
-      function resetWash() {
-        stage = 0;
-        turn = 0;
-        pos = { x: 85, y: 170 };
+      const near = (a, b, distance) =>
+        Math.hypot(a.x - b.x, a.y - b.y) < distance;
+      function drawWash() {
+        w.clearRect(0, 0, 600, 340);
+        w.fillStyle = "#d8dccf";
+        w.fillRect(0, 0, 600, 340);
+        w.fillStyle = "#c6b895";
+        w.fillRect(0, 260, 600, 80);
+
+        w.fillStyle = "#805b38";
+        w.beginPath();
+        w.ellipse(basin.x, basin.y, 108, 78, 0, 0, Math.PI * 2);
+        w.fill();
+        w.fillStyle = "#c6a575";
+        w.beginPath();
+        w.ellipse(basin.x, basin.y - 5, 92, 63, 0, 0, Math.PI * 2);
+        w.fill();
+        w.fillStyle = "#7ca9a8";
+        w.beginPath();
+        w.ellipse(basin.x, basin.y - 12, 78, 50, 0, 0, Math.PI * 2);
+        w.fill();
+        w.strokeStyle = "rgba(255,255,255,.55)";
+        w.lineWidth = 2;
+        for (let ring = 0; ring < 3; ring++) {
+          w.beginPath();
+          w.ellipse(basin.x, basin.y - 12, 24 + ring * 19, 10 + ring * 10, 0, 0, Math.PI * 2);
+          w.stroke();
+        }
+
+        w.fillStyle = "#a7783c";
+        w.beginPath();
+        w.ellipse(tray.x, tray.y, 83, 45, 0, 0, Math.PI * 2);
+        w.fill();
+        w.fillStyle = "#ddbf7c";
+        w.beginPath();
+        w.ellipse(tray.x, tray.y - 4, 69, 33, 0, 0, Math.PI * 2);
+        w.fill();
+
+        w.fillStyle = "#f3d880";
+        w.beginPath();
+        w.arc(545, 45, 23, 0, Math.PI * 2);
+        w.fill();
+        w.fillStyle = "#302a24";
+        w.font = "15px 'Be Vietnam Pro', sans-serif";
+        w.textAlign = "center";
+        w.fillText("Water basin", basin.x, 315);
+        w.fillText("Drying tray", tray.x, 280);
+
+        w.lineCap = "round";
+        for (let strand = -12; strand <= 12; strand++) {
+          w.strokeStyle = strand % 5 ? "#171411" : "#574536";
+          w.lineWidth = 2;
+          w.beginPath();
+          w.moveTo(hairPos.x + strand * 1.4, hairPos.y - 34);
+          w.bezierCurveTo(
+            hairPos.x + strand * 2,
+            hairPos.y - 14,
+            hairPos.x - strand * 2,
+            hairPos.y + 14,
+            hairPos.x + strand,
+            hairPos.y + 34,
+          );
+          w.stroke();
+        }
+        w.fillStyle = "#a64b35";
+        w.fillRect(hairPos.x - 17, hairPos.y - 23, 34, 6);
+
+        const dirtCount =
+          washStage === 1
+            ? Math.ceil(28 * (1 - Math.min(1, scrubTurn / (Math.PI * 4))))
+            : washStage < 2
+              ? 28
+              : 0;
+        w.fillStyle = "#795a34";
+        for (let i = 0; i < dirtCount; i++) {
+          w.beginPath();
+          w.arc(
+            hairPos.x + ((i * 29) % 50) - 25,
+            hairPos.y + ((i * 47) % 62) - 31,
+            2 + (i % 3),
+            0,
+            Math.PI * 2,
+          );
+          w.fill();
+        }
+        if (washStage === 3 || washStage === 4) {
+          const progress =
+            washStage === 4
+              ? 1
+              : Math.min(1, (performance.now() - dryStarted) / 3500);
+          w.fillStyle = "rgba(250,220,130,.34)";
+          w.beginPath();
+          w.arc(tray.x, tray.y - 8, 24 + progress * 24, 0, Math.PI * 2);
+          w.fill();
+          w.fillStyle = "#302a24";
+          w.fillText(`Drying ${Math.round(progress * 100)}%`, tray.x, 325);
+        }
+      }
+      function dryingFrame() {
+        if (washStage !== 3) return;
+        const progress = Math.min(1, (performance.now() - dryStarted) / 3500);
+        drawWash();
+        if (progress === 1) {
+          finishDrying();
+          return;
+        }
+        dryFrame = requestAnimationFrame(dryingFrame);
+      }
+      function finishDrying() {
+        if (washStage !== 3) return;
+        clearTimeout(dryTimer);
+        washStage = 4;
+        $("#wMsg").textContent =
+          "The hair is clean and completely dry, ready for weaving.";
         drawWash();
       }
-      wc.onpointerdown = (e) => {
-        down = true;
-        wc.setPointerCapture(e.pointerId);
-        last = null;
+      function resetWash() {
+        cancelAnimationFrame(dryFrame);
+        clearTimeout(dryTimer);
+        washStage = 0;
+        hairPos = { x: 85, y: 175 };
+        scrubTurn = 0;
+        lastAngle = null;
+        dragging = false;
+        $("#wMsg").textContent =
+          "Drag the dusty bundle into the basin to begin.";
+        drawWash();
+      }
+      wc.onpointerdown = (event) => {
+        const cursor = point(event, wc);
+        if (washStage === 0 || washStage === 2) {
+          dragging = near(cursor, hairPos, 65);
+        } else if (washStage === 1) {
+          dragging = near(cursor, basin, 100);
+          if (dragging)
+            lastAngle = Math.atan2(cursor.y - basin.y, cursor.x - basin.x);
+        }
+        if (dragging) {
+          event.preventDefault();
+          wc.setPointerCapture(event.pointerId);
+        }
       };
-      wc.onpointermove = (e) => {
-        if (!down || stage === 3) return;
-        const p = point(e, wc);
-        if (stage === 1) {
-          const a = Math.atan2(p.y - basin.y, p.x - basin.x);
-          if (last !== null)
-            turn += Math.abs(
-              Math.atan2(Math.sin(a - last), Math.cos(a - last)),
+      wc.onpointermove = (event) => {
+        if (!dragging) return;
+        const cursor = point(event, wc);
+        if (washStage === 0 || washStage === 2) {
+          hairPos = cursor;
+        } else if (washStage === 1 && near(cursor, basin, 105)) {
+          const angle = Math.atan2(cursor.y - basin.y, cursor.x - basin.x);
+          if (lastAngle !== null) {
+            scrubTurn += Math.abs(
+              Math.atan2(
+                Math.sin(angle - lastAngle),
+                Math.cos(angle - lastAngle),
+              ),
             );
-          last = a;
-          pos = {
-            x: basin.x + Math.cos(a) * 30,
-            y: basin.y + Math.sin(a) * 30,
-          };
-          if (turn >= 25) stage = 2;
-        } else pos = p;
+          }
+          lastAngle = angle;
+          hairPos = { x: basin.x + Math.cos(angle) * 36, y: basin.y + Math.sin(angle) * 28 };
+          if (scrubTurn >= Math.PI * 4) {
+            washStage = 2;
+            dragging = false;
+            hairPos = { ...basin };
+            $("#wMsg").textContent =
+              "Clean! Drag the bundle from the basin to the drying tray.";
+          } else {
+            $("#wMsg").textContent =
+              `Keep moving in circles to wash the hair (${Math.min(100, Math.round((scrubTurn / (Math.PI * 4)) * 100))}%).`;
+          }
+        }
         drawWash();
       };
       wc.onpointerup = wc.onpointercancel = () => {
-        down = false;
-        if (stage === 0 && near(pos, basin, 90)) {
-          stage = 1;
-          pos = { ...basin };
+        if (washStage === 0 && dragging && near(hairPos, basin, 100)) {
+          washStage = 1;
+          hairPos = { ...basin };
+          $("#wMsg").textContent =
+            "Hold and move around the basin in circles to wash.";
+        } else if (washStage === 2 && dragging && near(hairPos, tray, 80)) {
+          washStage = 3;
+          hairPos = { ...tray };
+          dryStarted = performance.now();
+          $("#wMsg").textContent = "The hair is on the tray. Let it dry in the sun.";
+          dryTimer = setTimeout(finishDrying, 3700);
+          dryFrame = requestAnimationFrame(dryingFrame);
         }
-        if (stage === 2 && near(pos, tray, 75)) {
-          stage = 3;
-          pos = { ...tray };
-        }
+        dragging = false;
+        lastAngle = null;
         drawWash();
       };
       $("#wReset").onclick = resetWash;
@@ -861,52 +1319,249 @@
       const PATTERN = ["00100", "01010", "10101", "01010", "00100"].join("");
       let step = 0,
         startY = null;
+      const weaveButtons = $$('[data-v]');
+      const loomCell = (index) => ({
+        column: index % 5,
+        row: Math.floor(index / 5),
+        x: 110 + (index % 5) * 58,
+        y: 87 + Math.floor(index / 5) * 43,
+      });
+      const weaveInstruction = () => {
+        if (step === PATTERN.length)
+          return "Pattern complete! Your first woven motif is ready.";
+        const row = Math.floor(step / 5) + 1;
+        const stitch = (step % 5) + 1;
+        const action = PATTERN[step] === "1" ? "OVER" : "UNDER";
+        return `Row ${row} of 5 · stitch ${stitch} of 5: pass the thread ${action}.`;
+      };
       function drawWeave(msg) {
         v.clearRect(0, 0, 600, 340);
-        v.fillStyle = "#141a2e";
-        v.font = "16px sans-serif";
-        v.fillText("Pattern", 460, 40);
-        for (let i = 0; i < 25; i++) {
-          const c = i % 5,
-            r = Math.floor(i / 5),
-            x = 60 + c * 70,
-            y = 40 + r * 62;
-          v.fillStyle = "#0c0e15";
-          v.fillRect(x - 5, y - 30, 10, 60);
-          if (i < step) {
-            v.fillStyle = "#b3262e";
-            PATTERN[i] === "1"
-              ? v.fillRect(x - 35, y - 7, 70, 14)
-              : (v.fillRect(x - 35, y - 7, 30, 14),
-                v.fillRect(x + 5, y - 7, 30, 14));
-          }
-          v.fillStyle = PATTERN[i] === "1" ? "#b3262e" : "#fff";
-          v.fillRect(440 + c * 26, 55 + r * 26, 24, 24);
-          if (i === step) {
-            v.strokeStyle = "#b3262e";
-            v.lineWidth = 3;
-            v.strokeRect(440 + c * 26, 55 + r * 26, 24, 24);
-            v.strokeStyle = "#555";
+        const paper = v.createLinearGradient(0, 0, 600, 340);
+        paper.addColorStop(0, "#e8ddc8");
+        paper.addColorStop(1, "#cbb997");
+        v.fillStyle = paper;
+        v.fillRect(0, 0, 600, 340);
+
+        for (let line = 0; line < 20; line++) {
+          v.strokeStyle = line % 2 ? "rgba(83,62,40,.035)" : "rgba(255,255,255,.12)";
+          v.lineWidth = 1;
+          v.beginPath();
+          v.moveTo(0, line * 18 + 5);
+          v.lineTo(600, line * 18 + 5);
+          v.stroke();
+        }
+
+        const beam = v.createLinearGradient(0, 25, 0, 60);
+        beam.addColorStop(0, "#9b7047");
+        beam.addColorStop(0.5, "#c79a65");
+        beam.addColorStop(1, "#725037");
+        v.fillStyle = beam;
+        v.fillRect(28, 27, 370, 28);
+        v.fillRect(28, 286, 370, 28);
+        v.fillStyle = "#61452f";
+        v.fillRect(28, 27, 8, 287);
+        v.fillRect(390, 27, 8, 287);
+        v.fillStyle = "rgba(255,255,255,.34)";
+        v.fillRect(38, 31, 346, 3);
+        v.fillRect(38, 290, 346, 3);
+
+        for (let warp = 0; warp < 15; warp++) {
+          const x = 48 + warp * 23;
+          v.strokeStyle = "rgba(38,30,24,.25)";
+          v.lineWidth = 5;
+          v.beginPath();
+          v.moveTo(x + 1, 60);
+          v.lineTo(x + 1, 280);
+          v.stroke();
+          v.strokeStyle = warp % 3 === 0 ? "#332720" : "#514034";
+          v.lineWidth = 2.4;
+          v.beginPath();
+          v.moveTo(x, 60);
+          v.lineTo(x, 280);
+          v.stroke();
+          v.strokeStyle = "rgba(232,214,177,.48)";
+          v.lineWidth = 0.8;
+          v.beginPath();
+          v.moveTo(x - 1, 60);
+          v.lineTo(x - 1, 280);
+          v.stroke();
+        }
+
+        for (let index = 0; index < step; index++) {
+          const cell = loomCell(index);
+          const isOver = PATTERN[index] === "1";
+          const left = cell.x - 25;
+          const right = cell.x + 25;
+          v.lineCap = "round";
+          v.strokeStyle = "rgba(20,15,12,.28)";
+          v.lineWidth = 9;
+          v.beginPath();
+          v.moveTo(left, cell.y + 2);
+          v.lineTo(right, cell.y + 2);
+          v.stroke();
+          v.strokeStyle = isOver ? "#a84f38" : "#e6d6b7";
+          v.lineWidth = 6;
+          v.beginPath();
+          v.moveTo(left, cell.y);
+          v.lineTo(isOver ? right : cell.x - 7, cell.y);
+          v.moveTo(isOver ? right : cell.x + 7, cell.y);
+          v.lineTo(right, cell.y);
+          v.stroke();
+          if (!isOver) {
+            v.strokeStyle = "#382b22";
+            v.lineWidth = 2.4;
             v.beginPath();
-            v.moveTo(x - 45, y);
-            v.lineTo(x - 8, y);
+            v.moveTo(cell.x, cell.y - 8);
+            v.lineTo(cell.x, cell.y + 8);
             v.stroke();
-            v.strokeRect(x - 58, y - 4, 13, 8);
+          } else {
+            v.fillStyle = "rgba(238,193,130,.58)";
+            v.beginPath();
+            v.arc(cell.x, cell.y, 2, 0, Math.PI * 2);
+            v.fill();
           }
         }
-        $("#vMsg").textContent =
-          msg ||
-          (step === 25
-            ? "You finished the pattern!"
-            : "Follow the chart: red = over, white = under. Tap a button or swipe up/down.");
+
+        v.fillStyle = "#513e2d";
+        v.font = "600 10px 'Be Vietnam Pro', sans-serif";
+        v.textAlign = "left";
+        v.fillText("WARP THREADS", 43, 21);
+        v.textAlign = "center";
+        v.fillText("HORSE-TAIL THREAD", 213, 306);
+
+        if (step < PATTERN.length) {
+          const active = loomCell(step);
+          const glow = v.createRadialGradient(active.x, active.y, 4, active.x, active.y, 31);
+          glow.addColorStop(0, "rgba(246,204,120,.58)");
+          glow.addColorStop(1, "rgba(246,204,120,0)");
+          v.fillStyle = glow;
+          v.fillRect(active.x - 32, active.y - 32, 64, 64);
+          v.strokeStyle = "#f1bd61";
+          v.lineWidth = 2;
+          v.setLineDash([4, 3]);
+          v.strokeRect(active.x - 29, active.y - 17, 58, 34);
+          v.setLineDash([]);
+
+          const needleX = active.x - 31;
+          const needleY = active.y - 20;
+          v.save();
+          v.translate(needleX, needleY);
+          v.rotate(-0.2);
+          v.shadowColor = "rgba(30,22,17,.35)";
+          v.shadowBlur = 5;
+          v.strokeStyle = "#d8dce0";
+          v.lineWidth = 4;
+          v.lineCap = "round";
+          v.beginPath();
+          v.moveTo(-2, 15);
+          v.lineTo(34, -12);
+          v.stroke();
+          v.shadowBlur = 0;
+          v.strokeStyle = "#79838a";
+          v.lineWidth = 1;
+          v.beginPath();
+          v.moveTo(0, 14);
+          v.lineTo(34, -12);
+          v.stroke();
+          v.strokeStyle = "#a84f38";
+          v.lineWidth = 2;
+          v.beginPath();
+          v.moveTo(-2, 15);
+          v.quadraticCurveTo(-15, 23, -8, 31);
+          v.stroke();
+          v.restore();
+        }
+
+        v.fillStyle = "#293f39";
+        v.beginPath();
+        v.roundRect(411, 28, 171, 286, 9);
+        v.fill();
+        v.fillStyle = "#f1e7d2";
+        v.beginPath();
+        v.roundRect(419, 36, 155, 270, 6);
+        v.fill();
+        v.fillStyle = "#293f39";
+        v.font = "600 12px 'Be Vietnam Pro', sans-serif";
+        v.textAlign = "left";
+        v.fillText("PATTERN GUIDE", 434, 59);
+        v.fillStyle = "#876c4d";
+        v.font = "10px 'Be Vietnam Pro', sans-serif";
+        v.fillText("FOLLOW THE HIGHLIGHT", 434, 75);
+
+        const chartX = 441;
+        const chartY = 100;
+        const cellSize = 23;
+        const cellGap = 4;
+        for (let index = 0; index < PATTERN.length; index++) {
+          const column = index % 5;
+          const row = Math.floor(index / 5);
+          const x = chartX + column * (cellSize + cellGap);
+          const y = chartY + row * (cellSize + cellGap);
+          const isOver = PATTERN[index] === "1";
+          const isCurrent = index === step;
+          v.fillStyle = index < step ? "#d8cbb1" : "#e9dfcc";
+          v.beginPath();
+          v.roundRect(x, y, cellSize, cellSize, 4);
+          v.fill();
+          if (index < step) {
+            v.strokeStyle = isOver ? "#a84f38" : "#84745d";
+            v.lineWidth = 3;
+            v.beginPath();
+            v.moveTo(x + 5, y + 12);
+            v.lineTo(x + 18, y + 12);
+            v.stroke();
+            if (!isOver) {
+              v.strokeStyle = "#382b22";
+              v.lineWidth = 1.5;
+              v.beginPath();
+              v.moveTo(x + 11, y + 7);
+              v.lineTo(x + 11, y + 17);
+              v.stroke();
+            }
+          } else {
+            v.fillStyle = isOver ? "#a84f38" : "#c6b99f";
+            v.beginPath();
+            v.arc(x + 11.5, y + 11.5, 5, 0, Math.PI * 2);
+            v.fill();
+          }
+          if (isCurrent) {
+            v.strokeStyle = "#d39b3e";
+            v.lineWidth = 3;
+            v.strokeRect(x - 2, y - 2, cellSize + 4, cellSize + 4);
+          }
+        }
+        v.fillStyle = "#4d493d";
+        v.font = "10px 'Be Vietnam Pro', sans-serif";
+        v.fillText("RED  ·  OVER", 463, 256);
+        v.fillStyle = "#9c8a6c";
+        v.fillText("LIGHT  ·  UNDER", 493, 273);
+        v.fillStyle = "#a84f38";
+        v.beginPath();
+        v.arc(438, 252, 4, 0, Math.PI * 2);
+        v.fill();
+        v.fillStyle = "#c6b99f";
+        v.beginPath();
+        v.arc(438, 269, 4, 0, Math.PI * 2);
+        v.fill();
+
+        $("#weaveProgress").value = step;
+        $("#weaveCount").textContent = `${String(step).padStart(2, "0")} / 25`;
+        weaveButtons.forEach((button) => {
+          const isNext = step < PATTERN.length && button.dataset.v === PATTERN[step];
+          button.classList.toggle("is-next", isNext);
+          button.setAttribute("aria-pressed", String(isNext));
+        });
+        $("#vMsg").textContent = msg || weaveInstruction();
       }
       function stitch(n) {
-        if (step === 25) return;
+        if (step === PATTERN.length) return;
         if (PATTERN[step] === String(n)) {
           step++;
           drawWeave();
         } else
-          drawWeave("Not quite. Check the highlighted square and try again.");
+          drawWeave(
+            `Not quite. Stitch ${step + 1} needs to go ${PATTERN[step] === "1" ? "OVER" : "UNDER"}. Try again.`,
+          );
       }
       $$("[data-v]").forEach((b) => (b.onclick = () => stitch(b.dataset.v)));
       vc.onpointerdown = (e) => (startY = e.clientY);
@@ -920,6 +1575,159 @@
         drawWeave();
       };
       drawWeave();
+
+      // Experience 4: boil the finished hat with indigo leaves.
+      const ic = $("#indigoGame"),
+        indigo = ic.getContext("2d"),
+        indigoMessage = $("#iMsg"),
+        indigoAction = $("#iAction");
+      let indigoStage, boilStarted, boilFrame, boilTimer;
+      function drawIndigo(now = 0) {
+        indigo.clearRect(0, 0, 600, 340);
+        indigo.fillStyle = "#d8dccf";
+        indigo.fillRect(0, 0, 600, 340);
+        indigo.fillStyle = "#638276";
+        indigo.fillRect(0, 255, 600, 85);
+
+        indigo.fillStyle = "#815b3a";
+        indigo.beginPath();
+        indigo.moveTo(175, 115);
+        indigo.lineTo(425, 115);
+        indigo.lineTo(398, 286);
+        indigo.quadraticCurveTo(300, 322, 202, 286);
+        indigo.closePath();
+        indigo.fill();
+        indigo.fillStyle = "#a97947";
+        indigo.fillRect(164, 105, 272, 25);
+        indigo.fillStyle = "#263f4c";
+        indigo.beginPath();
+        indigo.ellipse(300, 145, 117, 24, 0, 0, Math.PI * 2);
+        indigo.fill();
+
+        const progress =
+          indigoStage >= 2
+            ? Math.min(1, (now - boilStarted) / 5000)
+            : indigoStage === 3 || indigoStage === 4
+              ? 1
+              : 0;
+        indigo.fillStyle = `rgba(36, 76, 80, ${0.22 + progress * 0.68})`;
+        indigo.beginPath();
+        indigo.ellipse(300, 145, 108, 16, 0, 0, Math.PI * 2);
+        indigo.fill();
+
+        if (indigoStage >= 1 && indigoStage < 4) {
+          indigo.save();
+          indigo.translate(300, indigoStage === 1 ? 89 : 151);
+          indigo.rotate(-0.04);
+          indigo.fillStyle = "#171411";
+          indigo.beginPath();
+          indigo.ellipse(0, 0, 68, 18, 0, 0, Math.PI * 2);
+          indigo.fill();
+          indigo.strokeStyle = "#51463b";
+          indigo.lineWidth = 3;
+          indigo.beginPath();
+          indigo.ellipse(0, 0, 46, 10, 0, 0, Math.PI * 2);
+          indigo.stroke();
+          indigo.restore();
+        } else if (indigoStage === 4) {
+          indigo.fillStyle = "#171411";
+          indigo.beginPath();
+          indigo.ellipse(300, 82, 72, 20, 0, 0, Math.PI * 2);
+          indigo.fill();
+          indigo.strokeStyle = "#51463b";
+          indigo.lineWidth = 3;
+          indigo.beginPath();
+          indigo.ellipse(300, 82, 49, 11, 0, 0, Math.PI * 2);
+          indigo.stroke();
+        }
+
+        if (indigoStage >= 2 && indigoStage <= 3) {
+          for (let bubble = 0; bubble < 9; bubble++) {
+            const phase = (now / 180 + bubble * 0.29) % 1;
+            const x = 225 + ((bubble * 43) % 150);
+            const y = 149 - phase * 70;
+            indigo.strokeStyle = `rgba(239, 248, 229, ${0.75 - phase * 0.5})`;
+            indigo.lineWidth = 2;
+            indigo.beginPath();
+            indigo.arc(x, y, 3 + (bubble % 3), 0, Math.PI * 2);
+            indigo.stroke();
+          }
+        }
+
+        indigo.fillStyle = "#302a24";
+        indigo.font = "15px 'Be Vietnam Pro', sans-serif";
+        indigo.textAlign = "center";
+        indigo.fillText("Indigo leaves", 95, 220);
+        indigo.fillStyle = "#42694a";
+        for (let leaf = 0; leaf < 5; leaf++) {
+          const x = 65 + leaf * 15;
+          indigo.beginPath();
+          indigo.ellipse(x, 183 - (leaf % 2) * 8, 12, 5, -0.5, 0, Math.PI * 2);
+          indigo.fill();
+        }
+        indigo.fillStyle = "#302a24";
+        indigo.fillText("Boiling pot", 300, 322);
+
+        if (indigoStage === 2) {
+          indigo.fillStyle = "#302a24";
+          indigo.fillText(`Boiling · ${Math.round(progress * 100)}%`, 300, 65);
+        }
+      }
+      function boilFrameLoop(now) {
+        if (indigoStage !== 2) return;
+        const progress = Math.min(1, (now - boilStarted) / 5000);
+        drawIndigo(now);
+        if (progress === 1) {
+          finishBoil(now);
+          return;
+        }
+        boilFrame = requestAnimationFrame(boilFrameLoop);
+      }
+      function finishBoil(now = performance.now()) {
+        if (indigoStage !== 2) return;
+        clearTimeout(boilTimer);
+        indigoStage = 3;
+        indigoMessage.textContent =
+          "The indigo treatment is complete. Lift the hat from the pot.";
+        indigoAction.textContent = "Lift finished hat";
+        indigoAction.disabled = false;
+        drawIndigo(now);
+      }
+      function resetIndigo() {
+        cancelAnimationFrame(boilFrame);
+        clearTimeout(boilTimer);
+        indigoStage = 0;
+        indigoMessage.textContent =
+          "Indigo leaves are ready. Place the woven hat into the pot.";
+        indigoAction.textContent = "Place hat in pot";
+        indigoAction.disabled = false;
+        drawIndigo();
+      }
+      indigoAction.onclick = () => {
+        if (indigoStage === 0) {
+          indigoStage = 1;
+          indigoMessage.textContent =
+            "The hat is in the pot with indigo leaves. Start the boil.";
+          indigoAction.textContent = "Start boiling";
+        } else if (indigoStage === 1) {
+          indigoStage = 2;
+          boilStarted = performance.now();
+          indigoMessage.textContent =
+            "Simulating the traditional boil, which takes more than an hour.";
+          indigoAction.disabled = true;
+          boilTimer = setTimeout(finishBoil, 5200);
+          boilFrame = requestAnimationFrame(boilFrameLoop);
+        } else if (indigoStage === 3) {
+          indigoStage = 4;
+          indigoMessage.textContent =
+            "Finished! The indigo deepens the black colour and helps preserve the hat’s shape.";
+          indigoAction.textContent = "Complete";
+          indigoAction.disabled = true;
+          drawIndigo();
+        }
+      };
+      $("#iReset").onclick = resetIndigo;
+      resetIndigo();
 
       // Câu hỏi cuối bài
       $$(".opt").forEach(
