@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nghệ thuật chế tác chiếc mũ truyền thống</title>
+<meta name="claude:search" content="Trải nghiệm nhẹ nhàng làm mũ truyền thống từ lông đuôi ngựa. Người xem chọn dụng cụ, giặt và phơi lông, cuốn sợi rồi đan họa tiết.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#e4e8e1;--ink:#1d2422;--card:#f6f7f2;--bamboo:#a8782f;--indigo:#27465c;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#151b1d;--ink:#e8ebe4;--card:#222b2d;--bamboo:#d6a859;--indigo:#9cc3da;--on:#10202a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#151b1d;--ink:#e8ebe4;--card:#222b2d;--bamboo:#d6a859;--indigo:#9cc3da;--on:#10202a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',sans-serif;text-align:center}
+main{max-width:480px;margin:auto;padding:24px 16px}
+h1,h2{font-family:Lora,serif;line-height:1.3;margin:0 0 8px}h1{font-size:1.5rem}h2{font-size:1.2rem;color:var(--indigo)}
+progress{width:100%;height:6px;accent-color:var(--bamboo)}
+button{font:inherit;cursor:pointer;border:2px solid transparent;border-radius:10px;background:var(--card);color:var(--ink);padding:10px}
+button.go{background:var(--indigo);color:var(--on);padding:10px 24px;margin-top:16px}
+button:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid b{display:block;font-size:2rem}
+.grid .ok{border-color:var(--bamboo)}
+.stage{position:relative;height:200px;background:var(--card);border-radius:16px;overflow:hidden}
+svg{width:100%;height:100%}
+#weave{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;touch-action:none;background:var(--card);padding:8px;border-radius:16px}
+#weave button{aspect-ratio:1;padding:0;border-radius:4px;background:var(--bg)}
+#weave .mark{border:2px dashed var(--bamboo)}
+#weave .done{border:0;background:repeating-linear-gradient(45deg,#17130f 0 3px,#6b5a49 3px 5px)}
+</style>
+</head>
+<body>
+<main>
+<h1>Nghệ thuật chế tác chiếc mũ truyền thống</h1>
+<progress id="bar" max="4" value="0" aria-label="Tiến độ"></progress>
+<section id="app" aria-live="polite"></section>
+</main>
+<script>
+const app=document.getElementById('app'),bar=document.getElementById('bar');
+const q=s=>app.querySelector(s);
+function screen(i,title,hint,body,next){
+  bar.value=i;
+  app.innerHTML=`<h2>${title}</h2><p id="hint">${hint}</p>${body}<button class="go" id="next" disabled>Tiếp tục</button>`;
+  q('#next').onclick=next;
+}
+const ready=text=>{q('#hint').textContent=text;q('#next').disabled=false};
+
+function tools(){
+  const list=[['🐎','Lông đuôi ngựa',1],['📱','Điện thoại',0],['🪡','Kim đan',1],['🔨','Búa',0],['🥣','Bát nước',1],['⚽','Quả bóng',0],['✂️','Kéo',1],['🍴','Nĩa',0],['🧢','Khuôn mũ',1]];
+  screen(0,'Chọn dụng cụ','Hãy nhặt 5 thứ cần để làm mũ.',`<div class="grid">${list.map(t=>`<button><b>${t[0]}</b>${t[1]}</button>`).join('')}</div>`,wash);
+  let n=0;
+  app.querySelectorAll('.grid button').forEach((b,i)=>b.onclick=()=>{
+    if(!list[i][2]){q('#hint').textContent=list[i][1]+' không dùng để làm mũ. Thử món khác nhé.';b.disabled=true;return}
+    if(b.classList.contains('ok'))return;
+    b.classList.add('ok');
+    ++n<5?q('#hint').textContent=`Đã nhặt ${n}/5 dụng cụ.`:ready('Đủ dụng cụ rồi!');
+  });
+}
+
+const cv='<canvas id="c" width="600" height="400" style="width:100%;border-radius:16px;touch-action:none"></canvas>';
+const rnd=i=>(Math.sin(i*91.7)*4375.5%1+1)%1;
+function line(g,pts,color,w){g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(pts[0],pts[1]);g.bezierCurveTo(...pts.slice(2));g.stroke()}
+function wood(g){g.fillStyle='#8a6038';g.fillRect(0,0,600,400);for(let i=0;i<70;i++){const y=rnd(i)*400;line(g,[0,y,200,y+9,400,y-9,600,y],'rgba(50,28,10,.25)',1+rnd(i+3)*2)}}
+function tail(g,t,wet){for(let i=0;i<220;i++){const a=rnd(i)-.5,b=rnd(i+500)-.5,s=Math.sin(t/600+i%7)*(wet?2:7);
+  line(g,[70,200+a*18,200,200+a*(wet?40:100)+s,360,200+b*(wet?60:150)-s,500+rnd(i+9)*60,200+b*(wet?70:170)+s],i%11?'#15100c':wet?'#8d8178':'#5a4a3e',.5+rnd(i+2))}
+  g.fillStyle='#b98a4a';g.fillRect(60,185,22,30)}
+function loop(c,draw){const f=t=>{if(!c.isConnected)return;draw(t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function pos(c,e){const r=c.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*400/r.height]}
+
+function wash(){
+  screen(1,'Xử lý lông đuôi ngựa','Lông còn bám bụi. Chạm vào khung để đổ nước.',cv,wind);
+  const c=q('#c'),g=c.getContext('2d');let step=0,water=0,dry=0,foam=[];
+  const dirt=Array.from({length:45},(_,i)=>[110+rnd(i)*380,145+rnd(i+60)*110]);
+  c.onpointerdown=e=>{
+    if(step==0){step=1;q('#hint').textContent='Vò nhẹ: giữ và kéo qua lại trên lông.'}
+    else if(step==2){step=3;q('#hint').textContent='Đang phơi dưới nắng…'}
+  };
+  c.onpointermove=e=>{if(step!=1||!e.buttons||water<1)return;const[x,y]=pos(c,e);
+    foam.push([x+Math.random()*30-15,y+Math.random()*30-15,3+Math.random()*7,40]);
+    for(let i=dirt.length;i--;)if(Math.hypot(dirt[i][0]-x,dirt[i][1]-y)<40)dirt.splice(i,1);
+    if(dirt.length<4){dirt.length=0;step=2;q('#hint').textContent='Sạch rồi! Chạm để đem phơi.'}};
+  loop(c,t=>{
+    wood(g);if(step>0&&step<3)water=Math.min(1,water+.02);
+    if(step>=3){water=0;dry=Math.min(1,dry+.005);const s=g.createRadialGradient(560,0,10,560,0,500);s.addColorStop(0,'rgba(255,220,120,.8)');s.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=s;g.fillRect(0,0,600,400);if(dry==1&&step==3){step=4;ready('Lông đã khô, đen và bóng.')}}
+    tail(g,t,step>0&&dry<.6);
+    g.fillStyle='rgba(150,125,85,.9)';dirt.forEach(d=>{g.beginPath();g.arc(...d,3,0,7);g.fill()});
+    if(water){g.fillStyle=`rgba(90,160,185,${water*.4})`;g.beginPath();g.ellipse(300,200,285,175,0,0,7);g.fill();
+      for(let i=0;i<3;i++){const r=(t/15+i*70)%210;g.strokeStyle=`rgba(255,255,255,${.3*(1-r/210)})`;g.lineWidth=2;g.beginPath();g.ellipse(300,200,r*1.3,r*.8,0,0,7);g.stroke()}}
+    foam=foam.filter(f=>--f[3]>0);g.fillStyle='rgba(255,255,255,.6)';foam.forEach(f=>{g.beginPath();g.arc(f[0],f[1],f[2],0,7);g.fill()});
+  });
+}
+
+function wind(){
+  screen(2,'Chọn và cuốn sợi','Chọn số sợi, rồi giữ vào khung để cuốn.',cv+'<p><label>Số sợi: <output id="num">6</output><br><input type="range" id="range" min="2" max="12" value="6"></label></p>',weave);
+  const c=q('#c'),g=c.getContext('2d'),r=q('#range');let n=6,p=0,hold=false,dip=0;
+  r.oninput=()=>q('#num').value=n=+r.value;
+  c.onpointerdown=()=>hold=true;c.onpointerup=c.onpointerleave=c.onpointercancel=()=>hold=false;
+  loop(c,t=>{
+    if(hold&&p<1){p=Math.min(1,p+.006);r.disabled=true}
+    if(p==1&&dip<1){dip=Math.min(1,dip+.008);q('#hint').textContent='Đang nhúng cuộn lông vào bát nước…';if(dip==1)ready(`Đã cuốn ${n} sợi và nhúng nước.`)}
+    wood(g);
+    g.fillStyle='#e9e4d8';g.beginPath();g.ellipse(300,220,230,150,0,0,7);g.fill();
+    g.fillStyle='#8fb9c4';g.beginPath();g.ellipse(300,220,205,128,0,0,7);g.fill();
+    const y=90+130*dip,turns=p*5;
+    for(let i=0;i<n;i++){const o=i*3;
+      if(p<1)line(g,[0,40+i*7,90,60+o,150,y,220+o,y],'#15100c',1.4);
+      g.strokeStyle=i%4?'#15100c':'#5a4a3e';g.lineWidth=1.6;g.beginPath();g.ellipse(300+o/2-9,y+(i%3)*2,80-o,48-o/2,i*.04,0,Math.min(1,turns/5)*6.283);g.stroke()}
+    if(dip>.3){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;for(let i=0;i<3;i++){const s=(t/20+i*35)%100;g.beginPath();g.ellipse(300,y,90+s,55+s*.6,0,0,7);g.stroke()}}
+  });
+}
+
+function weave(){
+  screen(3,'Đan họa tiết','Giữ kim và kéo ngang hết hàng đang sáng, đổi chiều ở hàng sau.',cv,finish);
+  const c=q('#c'),g=c.getContext('2d'),N=10;let row=0,x=60,reach=60,on=false;
+  const ry=j=>45+j*34,over=(i,j)=>{const d=Math.abs(i-9.5)/2+Math.abs(j-4.5);return d<2||(d>3.5&&d<5.5)?1:(i+j)%2};
+  c.onpointerdown=e=>{const[px,py]=pos(c,e);if(row<N&&Math.abs(px-reach)<70&&Math.abs(py-ry(row))<45){on=true;c.setPointerCapture(e.pointerId)}};
+  c.onpointerup=c.onpointercancel=()=>on=false;
+  c.onpointermove=e=>{if(!on)return;const dir=row%2?-1:1;x=Math.max(60,Math.min(540,pos(c,e)[0]));
+    if((x-reach)*dir>0)reach=x;
+    if(dir>0?reach>=540:reach<=60){on=false;row++;x=reach;if(row==N)ready('Họa tiết đã hiện ra!');else q('#hint').textContent=`Đã đan ${row}/${N} hàng.`}};
+  const strand=(x1,y1,x2,y2)=>{line(g,[x1,y1,x1,y1,x2,y2,x2,y2],'#15100c',9);line(g,[x1-1,y1-2,x1-1,y1-2,x2-1,y2-2,x2-1,y2-2],'rgba(190,165,140,.45)',2)};
+  loop(c,()=>{
+    wood(g);g.fillStyle='#d8c8a4';g.fillRect(45,20,510,360);
+    for(let i=0;i<20;i++)strand(72+i*24,22,72+i*24,378);
+    for(let j=0;j<=Math.min(row,N-1);j++){
+      const y=ry(j),a=j<row?60:Math.min(j%2?reach:60,reach),b=j<row?540:Math.max(j%2?540:60,j%2?540:reach);
+      if(j==row){g.fillStyle='rgba(255,230,140,.4)';g.fillRect(45,y-17,510,34)}
+      if(b-a<2)continue;
+      strand(a,y,b,y);
+      for(let i=0;i<20;i++){const cx=72+i*24;if(cx>a&&cx<b&&!over(i,j))strand(cx,y-9,cx,y+9)}
+    }
+    if(row<N){const y=ry(row),d=row%2?-1:1;line(g,[reach-d*25,y,reach,y,reach,y,reach+d*30,y],'#e8e8ee',6);g.strokeStyle='#555';g.lineWidth=2;g.beginPath();g.ellipse(reach-d*17,y,6,2,0,0,7);g.stroke()}
+  });
+}
+
+function finish(){
+  bar.value=4;
+  app.innerHTML=`<h2>Tạo hình và hoàn thiện</h2><p id="hint">Bắt đầu quấn các lọn thành khối mũ.</p><canvas id="c" width="600" height="640" style="width:100%;border-radius:16px"></canvas><button class="go" id="act">Quấn mũ</button><div id="end" hidden>
+  <h2>Thời gian làm một chiếc mũ</h2><p>[Điền thời gian thực tế]</p>
+  <h2>Lời cô Gôn</h2><blockquote>[Điền nguyên văn lời cô Gôn về kỹ năng, kinh nghiệm và bí quyết làm nghề]</blockquote>
+  <button class="go" id="again">Làm lại từ đầu</button></div>`;
+  const c=q('#c'),g=c.getContext('2d'),act=q('#act');let step=0,p=[0,0,0];
+  const steps=[['Cài trâm và diềm hạt','Các lọn đen xếp tầng thành khối mũ.'],['Thả tua cườm','Đã cài hai trâm bạc và diềm hạt màu.'],['','Chiếc mũ đã hoàn thiện.']];
+  act.onclick=()=>{const s=steps[step++];q('#hint').textContent=s[1];if(step<3)act.textContent=s[0];else{act.remove();q('#end').hidden=false}};
+  q('#again').onclick=tools;
+  const colors=['#8fe34a','#ff8fb0','#f0357a','#35d3bd','#d8ee2f'];
+  const dot=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+  function rope(pts){line(g,pts,'#050506',27);line(g,pts,'#232327',21);g.setLineDash([2,6]);line(g,pts,'#46464d',14);g.setLineDash([])}
+  function body(k){
+    g.fillStyle='#101013';g.beginPath();g.moveTo(110,570);g.bezierCurveTo(70,420,200,360,245,210);g.quadraticCurveTo(305,180,370,210);g.bezierCurveTo(400,350,540,400,490,570);g.quadraticCurveTo(300,470,110,570);g.fill();
+    const n=Math.ceil(13*k);
+    for(let i=0;i<n;i++){const t=i/12,y=525-t*270,w=185-t*130;rope([300-w,y+25-t*10,300-w*.5,y-45,300+w*.5,y-40,300+w,y+30])}
+    if(k>.7)for(const d of[0,22]){rope([255+d*.4,205,230+d,330,110+d,370,120+d,545-d]);rope([350-d*.4,205,370-d,330,490-d,370,480-d,545-d])}
+  }
+  function pins(a){g.globalAlpha=a;for(const[x1,y,x2]of[[75,235,535],[390,300,560]]){line(g,[x1,y,x1,y,x2,y-14,x2,y-14],'#62666c',9);line(g,[x1,y-2,x1,y-2,x2,y-16,x2,y-16],'#e4e8ee',3)}g.globalAlpha=1}
+  function band(a){
+    g.globalAlpha=a;
+    for(let x=140;x<=460;x+=11){const y=65+Math.pow((x-300)/160,4)*22;dot(x,y,11,'#f8f8f4');dot(x,y+14,10,'#8fdcd8');if(x%2==0)dot(x,y+17,3,colors[x/2%5])}
+    for(let r=0;r<6;r++)for(let i=0;i<34;i++){const x=152+i*9,tri=Math.abs((i%7)-3),col=tri<=(r<3?r:5-r)?colors[Math.floor(i/7)%5]:'#f4f4f4';dot(x+(r%2)*4,100+r*8+Math.pow((x-300)/160,4)*18,4.2,col)}
+    g.globalAlpha=1;
+  }
+  function flower(x,y){for(let a=0;a<5;a++)dot(x+8*Math.cos(a*1.256),y+8*Math.sin(a*1.256),7,'rgba(225,240,240,.85)');dot(x,y,4,'#fff')}
+  function tassels(k,t){
+    for(let i=0;i<19;i++){const x=155+i*16,side=Math.abs(i-9)/9,len=(5+side*side*15+rnd(i)*3)*k,sw=Math.sin(t/500+i)*3;
+      for(let j=0;j<len;j++){const bx=x+sw*j/10,by=150+j*9;dot(bx,by,4,j%6==1?colors[(i+j)%5]:'#f6f6f2')}
+      if(k==1)flower(x+sw*len/10,150+len*9)}
+    for(let i=0;i<7;i++){const s=Math.sin(t/700+i)*8;line(g,[150,120,110+i*4,190,110+i*7+s,260,70+i*11+s,150+270*k],i%3?'#ff6fa5':'#a8ecb0',4)}
+  }
+  loop(c,t=>{
+    for(let i=0;i<3;i++)if(step>i)p[i]=Math.min(1,p[i]+.012);
+    const bg=g.createLinearGradient(0,0,0,640);bg.addColorStop(0,'#c9d2cf');bg.addColorStop(1,'#68776b');g.fillStyle=bg;g.fillRect(0,0,600,640);
+    g.fillStyle='rgba(30,25,15,.25)';g.beginPath();g.ellipse(300,585,200,28,0,0,7);g.fill();
+    if(p[0])body(p[0]);
+    if(p[1]){for(let x=220;x<390;x+=9)line(g,[x,130,x,160,x,190,x,215],'#d9dcda',3);pins(p[1]);band(p[1])}
+    if(p[2])tassels(p[2],t);
+  });
+}
+
+tools();
+</script>
+</body>
+</html>
