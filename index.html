@@ -24,10 +24,14 @@
         padding: 0;
       }
       html {
+        width: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
         scroll-behavior: smooth;
         scroll-padding-top: 60px;
       }
       body {
+        width: 100%;
         background: var(--bg);
         color: var(--ink);
         font:
@@ -56,7 +60,7 @@
         background: var(--hair);
         display: flex;
         justify-content: center; /* căn giữa các mục theo chiều ngang */
-        gap: 22px;
+        gap: 120px;
         padding: 12px 5vw;
         overflow-x: auto;
         white-space: nowrap;
@@ -182,7 +186,7 @@
           );
       }
       figure img {
-        height: clamp(260px, 60vh, 600px);
+        height: clamp(260px, 400px, 600px);
       }
       figcaption {
         font-size: 13px;
@@ -655,27 +659,6 @@
         text-align: center;
       }
 
-      .side-player {
-        --len: min(300px, 70vh); /* chiều dài thanh khi nằm dọc */
-        position: fixed;
-        left: 6px;
-        top: 50%;
-        translate: 0 -50%;
-        z-index: 20;
-        width: 44px;
-        height: var(--len);
-      }
-      .side-player audio {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: var(--len);
-        height: 44px;
-        transform-origin: top left;
-        transform: translateY(var(--len)) rotate(-90deg);
-        border-radius: 22px;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-      }
       .photo-band {
         position: relative;
         overflow: hidden;
@@ -1621,22 +1604,65 @@
           padding: 28px 22px;
         }
       }
+
+      /* ===== Section kết: full chiều ngang, nền basil green ===== */
+      .end-sec {
+        background: #526531; /* basil green phủ kín toàn bộ chiều ngang */
+        padding: 0;
+      }
+      .end-card {
+        position: relative;
+        max-width: none;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        color: #fff;
+        text-align: center;
+        padding: 64px 24px 56px;
+      }
+      /* dải hoa văn dệt ở mép trên, chạy suốt chiều ngang */
+      .end-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 14px;
+        background:
+          repeating-linear-gradient(45deg, #f1e9d2 0 3px, transparent 3px 8px),
+          repeating-linear-gradient(-45deg, #f1e9d2 0 3px, transparent 3px 8px);
+        opacity: 0.85;
+      }
+      .end-card h2 {
+        font-family: Fraunces, serif;
+        font-weight: 400;
+        font-size: clamp(1.9rem, 5vw, 3.6rem);
+        line-height: 1.2;
+        color: #fff;
+        margin-bottom: 18px;
+      }
+      .end-card p {
+        margin: 0;
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .end-card {
+          padding: 52px 18px 44px;
+        }
+      }
     </style>
     <script>
-      // Tính chiều cao một màn hình. Trong Wix, khung HTML cao bằng cả trang nên phải dựa vào màn hình người xem.
+      // Size the opening section from the iframe viewport, not the physical screen.
       (() => {
-        const BROWSER_BARS = 140; // thanh địa chỉ, tab... Phần cuối bị khuất thì TĂNG số này (vd. trang Wix có header riêng: 220)
         const setFit = () => {
-          const h =
-            window.self === window.top
-              ? innerHeight
-              : Math.min(
-                  innerHeight || Infinity,
-                  screen.availHeight - BROWSER_BARS,
-                );
+          const h = window.innerHeight || document.documentElement.clientHeight;
           document.documentElement.style.setProperty(
             "--fit",
-            Math.max(480, h) + "px",
+            Math.min(900, Math.max(480, h)) + "px",
           );
         };
         setFit();
@@ -1646,19 +1672,9 @@
   </head>
   <body>
     <div id="bar"></div>
-    <div class="side-player">
-      <audio
-        id="music"
-        controls
-        loop
-        preload="auto"
-        aria-label="Dao folk music"
-        src="https://music.wixstatic.com/mp3/e68ec3_92460fd002c842fdb30ecd097218a296.mp3"
-      ></audio>
-    </div>
     <nav>
       <a href="#more">The hat</a><a href="#making">Making</a
-      ><a href="#material">Material</a><a href="#craft">Keeping the craft</a
+      ><a href="#game">Game</a><a href="#material">Material</a
       ><a href="#quiz">Quiz</a>
     </nav>
 
@@ -1827,7 +1843,11 @@
         </div>
       </div>
     </section>
-    <section class="steps-index" aria-label="The four steps of making a hat">
+    <section
+      class="steps-index"
+      id="making"
+      aria-label="The four steps of making a hat"
+    >
       <div class="si-card">
         <div class="si-list">
           <p class="si-kicker">The making of the horsehair hat</p>
@@ -2093,6 +2113,7 @@
 
     <section
       class="mat-compare"
+      id="material"
       aria-label="Children's, women's and men's headwear"
     >
       <div class="mc-in">
@@ -2125,7 +2146,7 @@
           <figure class="mc-card">
             <!-- image-mu-nam: link bạn gửi đang trùng ảnh mũ trẻ em, thay link đúng vào đây -->
             <img
-              src="https://static.wixstatic.com/media/e68ec3_a39f3b5700e04f8ca068ea9d98e0eea2~mv2.jpg"
+              src="https://static.wixstatic.com/media/e68ec3_3897e9308ede437eba323389f094e249~mv2.webp"
               alt="Men's horsehair hat of the Dao Đầu Bằng people"
             />
             <figcaption>Men's horsehair hat</figcaption>
@@ -2134,7 +2155,11 @@
       </div>
     </section>
 
-    <section class="quotes-sec" aria-label="Voices from the community">
+    <section
+      class="quotes-sec"
+      id="craft"
+      aria-label="Voices from the community"
+    >
       <div class="qs-grid">
         <!-- QUOTE 1: Tẩn Hoàng Anh -->
         <div class="qc">
@@ -2283,12 +2308,12 @@
         </div>
       </div>
     </section>
-
-    <div class="weave"></div>
-    <footer>
-      <p class="big">The Journey of a Horsehair Hat</p>
-      <p>BCTT group · Lai Châu</p>
-    </footer>
+    <section class="end-sec" aria-label="Credits">
+      <div class="end-card">
+        <h2>The Journey of a Horsehair Hat</h2>
+        <p>BCTT group · Lai Châu</p>
+      </div>
+    </section>
 
     <script>
       // ĐIỀN LINK CỦA NHÓM Ở ĐÂY
@@ -2388,29 +2413,26 @@
           box.appendChild(photoEl(u, i, "pb-extra-img")),
         );
       })();
-      // Nhạc nền: tự phát khi vào trang
+      // Nhạc nền: chỉ chạy nếu trang còn thẻ <audio id="music">
       const music = $("#music");
-      music.volume = 0.5;
-
-      // Lần chạm đầu tiên ở bất kỳ đâu: bật tiếng
-      const unlockSound = (e) => {
-        ["pointerdown", "keydown", "touchend"].forEach((ev) =>
-          removeEventListener(ev, unlockSound),
-        );
-        if (e.target === music) return; // người dùng đang thao tác trên thanh audio, để họ tự quyết
-        music.muted = false;
-        music.play().catch(() => {});
-      };
-
-      // Thử phát có tiếng; nếu bị chặn thì phát tắt tiếng rồi chờ người dùng chạm
-      music.play().catch(() => {
-        music.muted = true;
-        music.play().catch(() => {});
-        ["pointerdown", "keydown", "touchend"].forEach((ev) =>
-          addEventListener(ev, unlockSound),
-        );
-      });
-
+      if (music) {
+        music.volume = 0.5;
+        const unlockSound = (e) => {
+          ["pointerdown", "keydown", "touchend"].forEach((ev) =>
+            removeEventListener(ev, unlockSound),
+          );
+          if (e.target === music) return;
+          music.muted = false;
+          music.play().catch(() => {});
+        };
+        music.play().catch(() => {
+          music.muted = true;
+          music.play().catch(() => {});
+          ["pointerdown", "keydown", "touchend"].forEach((ev) =>
+            addEventListener(ev, unlockSound),
+          );
+        });
+      }
       // Cập nhật ranh giới giữa ảnh mũ trẻ em và mũ người lớn
       const ba = $("#ba"),
         baRange = $("#ba input");
@@ -4581,9 +4603,7 @@
         indigoMessage.textContent =
           "Finished! The indigo deepens the black colour and helps preserve the hat’s shape.";
         indigoAction.hidden = true;
-        indigoMessage.textContent =
-          "The hat is dyed. Now add the finishing decorations.";
-        $("#iDecor").hidden = false; // phải trang trí xong mới hoàn thành
+        $("#iNext").hidden = false; // hiện nút Finish →
         drawIndigo();
       }
       function resetIndigo() {
@@ -4667,8 +4687,7 @@
         x.beginPath();
         x.ellipse(360, 500, 210, 22, 0, 0, Math.PI * 2);
         x.fill();
-        paintDeco(1);
-        x.drawImage(decoCanvas, 45, 5, 631, 548);
+        x.drawImage(hatDyed, 117, 55, 486, 441); // mũ chàm, không trang trí
       }
 
       // Quiz cuối bài: chọn một đáp án rồi bấm Submit
@@ -4678,28 +4697,6 @@
           ? `You chose: ${pick.value}. Thank you for sharing your view!`
           : "Please choose an option first.";
       };
-
-      // Tell the Wix HTML component how tall this document needs to be.
-      let reportedHeight = 0;
-      const reportHeight = () => {
-        const height = Math.ceil(
-          Math.max(
-            document.documentElement.scrollHeight,
-            document.body.scrollHeight,
-            document.documentElement.offsetHeight,
-            document.body.offsetHeight,
-          ),
-        );
-        if (height === reportedHeight) return;
-        reportedHeight = height;
-        window.parent.postMessage({ type: "resize", height }, "*");
-      };
-      const heightObserver = new ResizeObserver(reportHeight);
-      heightObserver.observe(document.documentElement);
-      heightObserver.observe(document.body);
-      window.addEventListener("load", reportHeight);
-      window.addEventListener("resize", reportHeight);
-      requestAnimationFrame(() => requestAnimationFrame(reportHeight));
 
       // ===== Đàn ngựa phi bằng ảnh GIF =====
       // Muốn dùng GIF gốc nét hơn: tải lên Wix Media rồi dán link vào đây. Đổi GIF khác thì thay link này.
@@ -5092,6 +5089,76 @@
         showStep(1);
       };
       showStep(1);
+
+      // Wix nhúng trang vào iframe nên link neo (#...) không tự cuộn được → tự cuộn bằng JS
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const target = document.getElementById(a.getAttribute("href").slice(1));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "start",
+        });
+      });
+    </script>
+    <script>
+      // ===== CO / PHÓNG VỪA KHÍT KHUNG HTML (Wix) =====
+      // Nội dung luôn vừa chiều rộng khung. Chiều cao: nếu khung cao hơn nội dung thì phóng to cho lấp đầy.
+      // MIN_SCALE = 1: không bao giờ thu nhỏ; nội dung dài hơn khung thì cuộn dọc trong khung.
+      (() => {
+        const MIN_SCALE = 1; // thu nhỏ tối thiểu (1 = không thu nhỏ)
+        const MAX_SCALE = 3; // phóng to tối đa 3 lần khi khung cao hơn nội dung
+        const html = document.documentElement,
+          body = document.body;
+        html.style.height = "100%";
+        html.style.overflow = "hidden";
+        html.style.background = getComputedStyle(body).backgroundColor;
+        body.style.transformOrigin = "0 0";
+        body.style.minHeight = "0";
+        function fit() {
+          const W = html.clientWidth,
+            H = window.innerHeight;
+          if (!W || !H) return;
+          const measure = (s) => {
+            body.style.width = W / s + "px";
+            return body.scrollHeight * s; // chiều cao nhìn thấy khi phóng với tỉ lệ s
+          };
+          let s = MIN_SCALE;
+          if (measure(MIN_SCALE) <= H) {
+            // nội dung ngắn hơn khung: tìm tỉ lệ lớn nhất mà nội dung vẫn nằm gọn trong chiều cao khung
+            let lo = MIN_SCALE,
+              hi = MAX_SCALE;
+            if (measure(hi) <= H) s = hi;
+            else {
+              for (let i = 0; i < 14; i++) {
+                const mid = (lo + hi) / 2;
+                if (measure(mid) <= H) lo = mid;
+                else hi = mid;
+              }
+              s = lo;
+            }
+          }
+          const h = measure(s);
+          if (!h) return;
+          body.style.transform = s !== 1 ? `scale(${s})` : "";
+          html.style.overflowY = h > H + 2 ? "auto" : "hidden"; // dài hơn khung thì cho cuộn
+        }
+        let t;
+        const later = () => {
+          clearTimeout(t);
+          t = setTimeout(fit, 60);
+        };
+        addEventListener("resize", later);
+        addEventListener("load", later);
+        if (window.ResizeObserver) new ResizeObserver(later).observe(body);
+        setTimeout(fit, 600);
+        setTimeout(fit, 2000);
+        fit();
+      })();
     </script>
   </body>
 </html>

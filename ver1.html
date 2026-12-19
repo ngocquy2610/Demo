@@ -1,0 +1,5093 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Journey of a Horsehair Hat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Be+Vietnam+Pro:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f0eee3;
+        --ink: #252820;
+        --indigo: #29483f;
+        --hair: #171d19;
+        --red: #a64b35;
+        --card: #faf8ef;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 60px;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          300 17px/1.8 "Be Vietnam Pro",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      blockquote,
+      .big {
+        font-family: Fraunces, serif;
+        line-height: 1.2;
+      }
+      img {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+        background: #2a355c;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+        background: var(--hair);
+        display: flex;
+        justify-content: center; /* căn giữa các mục theo chiều ngang */
+        gap: 120px;
+        padding: 12px 5vw;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      nav a,
+      nav button {
+        color: #fff;
+        text-decoration: none;
+        font:
+          400 14px "Be Vietnam Pro",
+          sans-serif;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      #bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--red);
+        z-index: 10;
+      }
+      header {
+        overflow: hidden;
+        position: relative;
+        height: 600px;
+        background: var(--hair);
+        color: #fff;
+        display: flex;
+        align-items: flex-end;
+        padding: 48px 6vw;
+      }
+      header img,
+      header canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      header img {
+        opacity: 0.45;
+      }
+      header div {
+        position: relative;
+        max-width: 850px;
+        pointer-events: none;
+      }
+      h1 {
+        font-size: clamp(2.6rem, 7vw, 5.6rem);
+      }
+      .wrap {
+        max-width: 720px;
+        margin: auto;
+        padding: 36px 22px;
+      }
+      .info-quiz-layout {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 36px;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 36px 22px;
+        align-items: start;
+      }
+      .info-quiz-layout > .wrap {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+      .wide {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 0 22px;
+      }
+      p {
+        margin-bottom: 18px;
+      }
+      .lead {
+        font-size: 1.3rem;
+      }
+      .hero-player {
+        display: block;
+        width: min(330px, 82vw);
+        height: 42px;
+        margin: 18px auto 0;
+        pointer-events: auto;
+      }
+      .marquee {
+        overflow: hidden;
+        background: var(--indigo);
+        color: #fff;
+        padding: 18px 0;
+        margin-top: 40px;
+      }
+      .marquee h2 {
+        display: flex;
+        width: max-content;
+        animation: run 25s linear infinite;
+        font-size: clamp(1.6rem, 4vw, 2.8rem);
+      }
+      .marquee span {
+        padding-right: 70px;
+        white-space: nowrap;
+      }
+      @keyframes run {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .weave {
+        height: 18px;
+        background:
+          repeating-linear-gradient(
+            45deg,
+            var(--red) 0 4px,
+            transparent 4px 12px
+          ),
+          repeating-linear-gradient(
+            -45deg,
+            var(--indigo) 0 4px,
+            transparent 4px 12px
+          );
+      }
+      figure img {
+        height: clamp(260px, 400px, 600px);
+      }
+      figcaption {
+        font-size: 13px;
+        opacity: 0.7;
+        padding: 6px 0;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      blockquote {
+        font-size: 1.5rem;
+        background: var(--indigo);
+        color: #fff;
+        padding: 34px;
+      }
+      blockquote cite {
+        display: block;
+        font:
+          400 14px "Be Vietnam Pro",
+          sans-serif;
+        margin-top: 16px;
+      }
+      button.btn {
+        font:
+          400 15px "Be Vietnam Pro",
+          sans-serif;
+        padding: 9px 18px;
+        border: 2px solid var(--indigo);
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button.btn[aria-selected="true"],
+      button.btn:hover {
+        background: var(--indigo);
+        color: #fff;
+      }
+      :focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 2px;
+      }
+      .panel {
+        max-width: 1000px;
+        margin: 0 auto 56px;
+        padding: 38px 24px 56px;
+        border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+      }
+      .step-label {
+        margin-bottom: 8px;
+        color: var(--red);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .panel img {
+        height: 320px;
+        margin-bottom: 20px;
+      }
+      .panel h3 {
+        font-size: 1.7rem;
+        margin-bottom: 12px;
+      }
+      .game {
+        border: 2px dashed var(--red);
+        padding: 18px;
+        text-align: center;
+      }
+      .game h4 {
+        font-family: Fraunces, serif;
+        font-size: 1.35rem;
+        margin-bottom: 6px;
+      }
+      .game-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .strand-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .strand-options button {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+      }
+      .strand-options button[aria-pressed="true"] {
+        outline: 2px solid var(--indigo);
+        background: var(--indigo);
+        color: #fff;
+      }
+      .hair-swatch {
+        flex: 0 0 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #171411;
+        box-shadow: inset 6px 0 0 #3f342b;
+      }
+      .hair-swatch.brown {
+        background: #81512c;
+        box-shadow: inset 6px 0 0 #bc8650;
+      }
+      .game-status {
+        min-height: 2.8em;
+      }
+      .weave-progress {
+        display: grid;
+        grid-template-columns: auto minmax(80px, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        max-width: 600px;
+        margin: 0 auto 10px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .weave-progress progress {
+        width: 100%;
+        height: 8px;
+        accent-color: var(--red);
+      }
+      .weave-legend {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin: -4px 0 12px;
+        font-size: 12px;
+      }
+      .weave-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .weave-swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ad583d;
+      }
+      .weave-swatch.under {
+        background: #e6d9bb;
+        border: 1px solid #aa9875;
+      }
+      .weave-controls button.is-next {
+        background: var(--indigo);
+        color: #fff;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--indigo) 25%, transparent);
+        translate: 0 -2px;
+      }
+      .game canvas {
+        width: 100%;
+        max-width: 600px;
+        touch-action: none;
+        background: #dfe3ee;
+        display: block;
+        margin: 0 auto 12px;
+      }
+      .stat {
+        text-align: center;
+        padding: 40px 22px;
+      }
+      .big {
+        font-size: clamp(2.4rem, 7vw, 4.6rem);
+        color: var(--red);
+      }
+      .box {
+        background: var(--card);
+        border-top: 6px solid var(--red);
+        padding: 30px;
+      }
+      .opt {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 8px;
+      }
+      .video {
+        aspect-ratio: 16/9;
+        background: var(--hair);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .video iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .quote-feature {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+        align-items: stretch;
+      }
+      .quote-feature blockquote {
+        height: 100%;
+      }
+      .quote-video {
+        width: 100%;
+        min-width: 0;
+        aspect-ratio: 16 / 9;
+        background: var(--hair);
+      }
+      .quote-video video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .quote-explanation {
+        grid-column: 1 / -1;
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      footer {
+        background: var(--hair);
+        color: #fff;
+        text-align: center;
+        padding: 40px 20px;
+      }
+      @media (max-width: 720px) {
+        header {
+          height: 520px;
+          padding: 32px 6vw;
+        }
+        .info-quiz-layout {
+          grid-template-columns: 1fr;
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .quote-feature {
+          grid-template-columns: 1fr;
+        }
+        .quote-explanation {
+          grid-column: auto;
+        }
+        .strand-options {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          margin-bottom: 32px;
+          padding: 28px 4px 38px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .marquee h2 {
+          animation: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      header {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      header img {
+        opacity: 0.82;
+        transform: scale(1.1);
+        will-change: translate;
+        filter: brightness(0.7) saturate(0.9);
+      }
+      header div {
+        text-shadow: 0 2px 18px #000;
+      }
+      .cover-credit {
+        position: absolute;
+        right: 18px;
+        bottom: 14px;
+        z-index: 2;
+        color: #fff;
+        font-size: 12px;
+        text-shadow: 0 1px 8px #000;
+      }
+      .cover-credit a {
+        color: inherit;
+      }
+      .hook {
+        max-width: 900px;
+        text-align: center;
+        padding: 60px 22px;
+      }
+      .hook p {
+        font:
+          italic 400 clamp(1rem, 2vw, 1.5rem)/1.5 Fraunces,
+          serif;
+      }
+      .hook:before,
+      .hook:after {
+        content: "";
+        display: block;
+        width: 90px;
+        height: 4px;
+        background: var(--red);
+        margin: 0 auto 26px;
+      }
+      .hook:after {
+        margin: 8px auto 0;
+      }
+      .stat .frame,
+      .box .frame {
+        display: inline-block;
+        border: 3px solid var(--red);
+        outline: 1px solid var(--red);
+        outline-offset: 8px;
+        background: var(--card);
+        padding: 22px 40px;
+        margin: 12px 0 26px;
+        box-shadow: 12px 12px 0 var(--indigo);
+      }
+      .frame .big {
+        margin: 0;
+      }
+      .frame p {
+        margin: 0;
+        max-width: 420px;
+      }
+      .box {
+        text-align: center;
+      }
+      .steps {
+        display: block;
+        overflow: visible;
+        height: auto;
+      }
+      .hill {
+        display: block;
+        width: 100%;
+        height: 70px;
+        margin: 40px 0 -1px;
+        fill: var(--indigo);
+      }
+      .marquee {
+        margin-top: 0;
+      }
+      .marquee:nth-of-type(even) h2 {
+        animation-direction: reverse;
+      }
+      .rv {
+        opacity: 0;
+        translate: 0 50px;
+        transition:
+          opacity 0.8s,
+          translate 0.8s,
+          scale 0.8s;
+      }
+      blockquote.rv {
+        translate: -70px 0;
+      }
+      figure.rv {
+        scale: 0.88;
+      }
+      .stat.rv {
+        scale: 0.7;
+      }
+      .rv.in {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+      figure {
+        overflow: hidden;
+      }
+      figure img {
+        transition: transform 6s;
+      }
+      figure.in img {
+        transform: scale(1.08);
+      }
+      .weave {
+        animation: slide 3s linear infinite;
+      }
+      @keyframes slide {
+        to {
+          background-position: 48px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .weave {
+          animation: none;
+        }
+      }
+      /* Thanh kéo so sánh mũ trẻ em và mũ người lớn */
+      .ba {
+        --pos: 50%;
+        position: relative;
+        aspect-ratio: 3 / 2;
+        margin: 28px 0 8px;
+        overflow: hidden;
+        background: var(--hair);
+        user-select: none;
+      }
+      .ba-img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+      }
+      .ba-after {
+        clip-path: inset(0 0 0 var(--pos));
+      }
+      .ba-tag {
+        position: absolute;
+        bottom: 12px;
+        padding: 4px 12px;
+        background: rgba(23, 29, 25, 0.75);
+        color: #fff;
+        font-size: 13px;
+        pointer-events: none;
+      }
+      .ba-tag-l {
+        left: 12px;
+      }
+      .ba-tag-r {
+        right: 12px;
+      }
+      .ba-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--pos);
+        width: 3px;
+        margin-left: -1.5px;
+        background: #fff;
+        pointer-events: none;
+      }
+      .ba-handle {
+        position: absolute;
+        top: 50%;
+        left: var(--pos);
+        width: 44px;
+        height: 44px;
+        margin: -22px 0 0 -22px;
+        border-radius: 50%;
+        background: var(--red);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 16px;
+        pointer-events: none;
+      }
+      .ba input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: ew-resize;
+        touch-action: pan-y;
+      }
+      .ba:focus-within .ba-handle {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+      .ba-cap {
+        font-size: 13px;
+        opacity: 0.7;
+        text-align: center;
+      }
+
+      .side-player {
+        --len: min(300px, 70vh); /* chiều dài thanh khi nằm dọc */
+        position: fixed;
+        left: 6px;
+        top: 50%;
+        translate: 0 -50%;
+        z-index: 20;
+        width: 44px;
+        height: var(--len);
+      }
+      .side-player audio {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--len);
+        height: 44px;
+        transform-origin: top left;
+        transform: translateY(var(--len)) rotate(-90deg);
+        border-radius: 22px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      }
+      .photo-band {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate; /* giữ lớp ảnh nằm trong khối này */
+        background: #1f3a31; /* màu nền xanh đậm, lộ ra qua ảnh mờ */
+        color: #fff;
+        padding: 56px 3vw;
+      }
+      /* Lớp ảnh nền: mờ + tối */
+      .photo-band::before {
+        content: "";
+        position: absolute;
+        inset: -20px; /* tràn ra ngoài một chút để rìa không bị trắng khi làm nhòe */
+        z-index: -2;
+        background: url("https://static.wixstatic.com/media/e68ec3_c151c8835110488cbc7ff2928126c54d~mv2.jpg")
+          center / cover no-repeat;
+        filter: blur(4px) brightness(0.6); /* blur: độ nhòe, brightness: độ tối */
+        opacity: 0.55; /* độ đậm của ảnh */
+      }
+      /* Giữ lại hoa văn sọc chéo như cũ, nằm trên ảnh */
+      .photo-band::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.05) 0 2px,
+          transparent 2px 6px
+        );
+        pointer-events: none;
+      }
+      .photo-band-in {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2 cột */
+        gap: 44px; /* khoảng cách giữa các ô */
+        align-items: center; /* căn giữa theo chiều dọc trong mỗi hàng */
+      }
+      .pb-text p {
+        margin: 0;
+        font-size: 1.5rem; /* trước là 1.05rem: tăng số này để chữ to hơn */
+        line-height: 1.9;
+        text-align: justify; /* căn đều hai bên */
+        hyphens: auto; /* tự ngắt từ cuối dòng, giúp tránh khoảng trắng quá thưa */
+      }
+      .pb-text h2 {
+        margin-bottom: 16px;
+      }
+
+      /* Khung trắng kiểu ảnh polaroid, dùng chung cho ô ảnh trên và dưới */
+      .pb-frame {
+        background: #f1f1ee;
+        padding: 12px 12px 0;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      }
+      .pb-cap {
+        margin: 0;
+        padding: 10px 0;
+        color: var(--ink);
+        font-size: 12px;
+        font-style: italic;
+        text-align: center;
+        opacity: 0.7;
+        line-height: 1.4;
+      }
+
+      /* Loạt ảnh: các slide xếp ngang, vuốt/cuộn được và tự "bám" vào từng ảnh */
+      .pb-carousel {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+      }
+      .pb-track {
+        display: flex;
+        height: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .pb-track::-webkit-scrollbar {
+        display: none;
+      }
+      .pb-slide {
+        flex: 0 0 100%;
+        height: 100%;
+        scroll-snap-align: center;
+        object-fit: cover;
+      }
+      .pb-empty {
+        display: grid;
+        place-items: center;
+        background: #cfd3c6;
+        color: #5b604f;
+        border: 2px dashed #8c917f;
+        font-size: 15px;
+      }
+      .pb-nav {
+        position: absolute;
+        top: 50%;
+        translate: 0 -50%;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(23, 29, 25, 0.65);
+        color: #fff;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .pb-nav:hover {
+        background: var(--red);
+      }
+      .pb-prev {
+        left: 8px;
+      }
+      .pb-next {
+        right: 8px;
+      }
+      .pb-dots {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+      }
+      .pb-dots i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+      }
+      .pb-dots i.on {
+        background: var(--red);
+      }
+
+      /* Ô ảnh dưới phải: --n = số ảnh, --ar = tỉ lệ khung (JS gán) */
+      .pb-extra {
+        display: grid;
+        grid-template-columns: repeat(var(--n, 2), 1fr);
+        gap: 10px;
+      }
+      .pb-extra > * {
+        width: 100%;
+        aspect-ratio: var(--ar, 3 / 4);
+        object-fit: cover;
+      }
+
+      @media (max-width: 720px) {
+        .photo-band-in {
+          grid-template-columns: 1fr; /* điện thoại: xếp dọc theo thứ tự ảnh → text 1 → text 2 → ảnh */
+          gap: 28px;
+        }
+      }
+      .herd {
+        position: relative;
+        height: clamp(110px, 16vw, 170px);
+        overflow: hidden;
+      }
+      .herd canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* ===== Dãy ảnh chạy dưới tiêu đề ===== */
+      .strip {
+        position: relative;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0 clamp(12px, 3.1vw, 49px);
+      }
+      .strip-view {
+        overflow: hidden;
+      }
+      .strip-track {
+        display: flex;
+        width: max-content;
+        will-change: transform;
+      }
+      .strip-item {
+        flex: none;
+        box-sizing: border-box;
+        margin-right: 10px;
+        width: clamp(180px, 17.2vw, 268px);
+        aspect-ratio: 4 / 3;
+      }
+      img.strip-item {
+        object-fit: cover;
+        display: block;
+      }
+      .strip-empty {
+        display: grid;
+        place-items: center;
+        border: 2px dashed rgba(255, 255, 255, 0.75);
+        background: rgba(120, 130, 135, 0.55);
+        color: #fff;
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+      }
+      .strip-next {
+        position: absolute;
+        right: clamp(20px, 5vw, 78px);
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        border: 0;
+        border-radius: 50%;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.65);
+        color: #444;
+        font-size: 28px;
+        line-height: 1;
+      }
+      .strip-next:hover {
+        background: #fff;
+      }
+      /* không để các quy tắc chung của header (ảnh bìa, khối chữ) tác động vào dãy ảnh */
+      header {
+        flex-direction: column;
+        justify-content: flex-end;
+        height: auto;
+        min-height: 600px;
+      }
+      header .strip {
+        max-width: none;
+        width: calc(100% + 12vw);
+        margin: 18px -6vw 0;
+        flex: none;
+        pointer-events: auto;
+      }
+      header .strip div {
+        max-width: none;
+        pointer-events: auto;
+      }
+      header .strip img.strip-item {
+        position: static;
+        inset: auto;
+        width: clamp(180px, 17.2vw, 268px);
+        height: auto;
+        opacity: 1;
+        transform: none;
+        will-change: auto;
+      }
+
+      /* ===== Do you know? và Quiz: hai khung cao bằng nhau ===== */
+      .info-quiz-layout {
+        align-items: stretch;
+      }
+      .info-quiz-layout > .wrap {
+        display: flex;
+        flex-direction: column;
+      }
+      .info-quiz-layout .box {
+        flex: 1;
+      }
+      .info-quiz-layout #quiz {
+        justify-content: center; /* căn giữa nội dung quiz theo chiều dọc */
+        text-align: center;
+        background: var(--card);
+        border-top: 6px solid var(--red);
+        padding: 30px;
+      }
+      .info-quiz-layout #quiz .opt {
+        text-align: center;
+        padding: 10px 14px;
+      }
+      .info-quiz-layout #answer {
+        margin: 0;
+      }
+      .info-quiz-layout #answer:not(:empty) {
+        margin-top: 8px;
+      }
+      .info-quiz-layout .frame .big {
+        font-size: clamp(1.6rem, 3vw, 2.4rem);
+      }
+
+      /* ===== Đàn ngựa GIF ===== */
+      #herd {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      #herd canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #herd img {
+        position: absolute;
+        left: 0;
+        max-width: none;
+        background: none;
+        object-fit: contain;
+        will-change: transform;
+      }
+      #herd img.far {
+        opacity: 0.8;
+      }
+      /* Ảnh nền mờ 30% sau đoạn "Through weeks of patient sorting..." */
+      .hook-bg {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate; /* giữ lớp ảnh nằm trong khung này, không chui ra sau phần khác */
+      }
+      .hook-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1; /* nằm sau chữ */
+        background: url("https://static.wixstatic.com/media/e68ec3_4b82a9ae6174430c8d439e291f0f96d7~mv2.jpg")
+          center / cover no-repeat;
+        opacity: 0.3; /* độ đậm của ảnh: 0.3 = 30% */
+      }
+      /* ===== Bảng tổng hợp các bước ===== */
+      .steps-index {
+        padding: 56px 3vw;
+        background: var(--bg);
+      }
+      .si-card {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: minmax(300px, 0.8fr) 1.4fr;
+        background: var(--card);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+      }
+      .si-list {
+        padding: 36px 32px 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .si-kicker {
+        margin: 0 0 6px;
+        color: var(--red);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .si-title {
+        font-size: 1.8rem;
+        margin-bottom: 18px;
+      }
+      .si-list ol {
+        list-style: none;
+        flex: 1;
+      }
+      .si-list li {
+        border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+      }
+      .si-item {
+        display: flex;
+        gap: 16px;
+        align-items: baseline;
+        padding: 16px 0;
+        color: var(--ink);
+        font-family: Fraunces, serif;
+        font-size: 1.15rem;
+        line-height: 1.35;
+      }
+      .si-item span {
+        font:
+          400 13px "Be Vietnam Pro",
+          sans-serif;
+        letter-spacing: 0.08em;
+        color: var(--red);
+      }
+      .si-foot {
+        margin: 14px 0 0;
+        font-size: 12px;
+        opacity: 0.6;
+        font-style: italic;
+      }
+      .si-photo img {
+        height: 100%;
+        min-height: 340px;
+        object-fit: cover;
+      }
+      @media (max-width: 720px) {
+        .si-card {
+          grid-template-columns: 1fr;
+        }
+        .si-photo img {
+          min-height: 220px;
+        }
+      }
+      /* ===== 4 bước so le ===== */
+      .steps-zigzag {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: #1a2d26;
+        color: #fff;
+        padding: 64px 3vw;
+      }
+      .steps-zigzag::before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        z-index: -1;
+        background: url("https://static.wixstatic.com/media/e68ec3_4b82a9ae6174430c8d439e291f0f96d7~mv2.jpg")
+          center / cover no-repeat;
+        filter: blur(5px) brightness(0.45); /* blur: độ mờ, brightness: độ tối */
+        opacity: 0.8;
+      }
+      .sz-in {
+        max-width: 1100px;
+        margin: auto;
+        display: grid;
+        gap: 56px;
+      }
+      .sz-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .sz-flip .sz-photo {
+        order: 2; /* đảo ảnh sang phải, chữ sang trái */
+      }
+      .sz-photo {
+        background: #f1f1ee;
+        padding: 10px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+      }
+      .sz-photo img {
+        aspect-ratio: 4 / 3;
+        background: #cfd3c6; /* màu xám hiện ra khi ảnh chưa có link */
+      }
+      .sz-text h3 {
+        font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+        font-variant: small-caps;
+        letter-spacing: 0.04em;
+        margin-bottom: 12px;
+      }
+      .sz-text p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        font-style: italic;
+        text-align: justify;
+        hyphens: auto;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 720px) {
+        .sz-row {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .sz-flip .sz-photo {
+          order: 0; /* điện thoại: luôn ảnh trên, chữ dưới */
+        }
+      }
+
+      /* Mục lục: bấm được, rê chuột thì sáng lên */
+      .si-item {
+        text-decoration: none;
+        cursor: pointer;
+        opacity: 0.6;
+        transition:
+          opacity 0.25s,
+          padding-left 0.25s;
+      }
+      .si-item:hover {
+        opacity: 1;
+        padding-left: 6px;
+      }
+
+      /* ===== Game 5 bước ===== */
+      .game-sec {
+        padding: 56px 3vw;
+        background: var(--bg);
+      }
+      .game-sec [hidden] {
+        display: none !important;
+      }
+      .gs-in {
+        max-width: 760px;
+        margin: auto;
+        text-align: center;
+      }
+      .gs-kicker {
+        margin: 0 0 6px;
+        color: var(--red);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .gs-title {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        margin-bottom: 18px;
+      }
+      .gs-dots {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .gs-dots li {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        font-weight: 600;
+        border: 2px solid var(--indigo);
+        color: var(--indigo);
+        background: transparent;
+      }
+      .gs-dots li.ok {
+        background: var(--indigo);
+        color: #fff;
+        opacity: 0.6;
+      }
+      .gs-dots li.on {
+        background: var(--red);
+        border-color: var(--red);
+        color: #fff;
+      }
+      .game #iDecor {
+        background: var(--red);
+        border-color: var(--red);
+        color: #fff;
+      }
+      .game .gnext {
+        background: var(--indigo);
+        color: #fff;
+      }
+      .gs-soon {
+        margin: 18px auto;
+        padding: 60px 20px;
+        max-width: 600px;
+        border: 2px dashed #8c917f;
+        background: #cfd3c6;
+        color: #5b604f;
+      }
+      .gs-done {
+        position: relative;
+        overflow: hidden;
+      }
+      .gs-done h4 {
+        font-size: 2rem;
+        color: var(--red);
+      }
+      .gs-done .frame {
+        display: inline-block;
+        border: 3px solid var(--red);
+        outline: 1px solid var(--red);
+        outline-offset: 8px;
+        background: var(--card);
+        padding: 22px 30px;
+        margin: 18px 0 26px;
+        box-shadow: 12px 12px 0 var(--indigo);
+      }
+      .gs-done .frame .big {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+      }
+      .gs-done .frame p {
+        margin: 0;
+      }
+      /* Pháo giấy */
+      .confetti {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .confetti i {
+        position: absolute;
+        top: -14px;
+        width: 9px;
+        height: 14px;
+        animation: confetti-fall linear forwards;
+      }
+      @keyframes confetti-fall {
+        to {
+          transform: translateY(520px) rotate(540deg);
+          opacity: 0.2;
+        }
+      }
+      .gs-done #doneHat {
+        max-width: 340px;
+        background: none;
+        margin: 0 auto;
+      }
+
+      /* ===== Màn hình đầu: từ menu đến đàn ngựa nằm trọn trong 1 màn hình ===== */
+      .first-screen {
+        --h: calc(var(--fit, 100vh) - 50px); /* 50px là thanh menu */
+        height: var(--h);
+        display: flex;
+        flex-direction: column;
+      }
+      .first-screen header {
+        flex: 1 1 0;
+        min-height: 0;
+        height: auto;
+        justify-content: center;
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      .first-screen header > div:not(.strip) {
+        max-width: 1200px;
+      }
+      .first-screen h1 {
+        font-size: min(7vw, calc(var(--h) * 0.1), 5.6rem);
+        min-height: 0;
+      }
+      .first-screen .lead {
+        font-size: clamp(0.85rem, calc(var(--h) * 0.028), 1.3rem);
+        line-height: 1.5;
+        margin: 0;
+      }
+      .first-screen header .strip {
+        margin-top: calc(var(--h) * 0.025);
+      }
+      .first-screen header .strip .strip-item,
+      .first-screen header .strip img.strip-item {
+        width: calc(var(--h) * 0.32);
+        height: calc(var(--h) * 0.24);
+      }
+      .first-screen .weave {
+        flex: none;
+        height: 12px;
+      }
+      .first-screen .hook-bg {
+        flex: none;
+      }
+      .first-screen .hook {
+        padding: calc(var(--h) * 0.018) 22px;
+      }
+      .first-screen .hook p {
+        font-size: clamp(0.85rem, min(calc(var(--h) * 0.028), 4vw), 1.5rem);
+        line-height: 1.4;
+        margin: 0;
+      }
+      .first-screen .hook:before {
+        height: 3px;
+        margin-bottom: calc(var(--h) * 0.012);
+      }
+      .first-screen .hook:after {
+        height: 3px;
+        margin-top: calc(var(--h) * 0.012);
+      }
+      .first-screen .herd {
+        height: calc(var(--h) * 0.17);
+      }
+
+      /* ===== So sánh mũ trẻ em, nữ và nam ===== */
+      .mat-compare {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: #1a2d26;
+        color: #fff;
+        padding: 64px 3vw;
+      }
+      .mat-compare::before {
+        content: "";
+        position: absolute;
+        inset: -20px; /* tràn ra ngoài để rìa không bị trắng khi làm nhòe */
+        z-index: -1;
+        background: url("https://static.wixstatic.com/media/e68ec3_4c39b4f607d24e7baf69214b10b9a532~mv2.jpg")
+          center / cover no-repeat;
+        filter: blur(5px) brightness(0.45); /* blur: độ mờ, brightness: độ tối */
+        opacity: 0.85;
+      }
+      .mc-in {
+        max-width: 1100px;
+        margin: auto;
+      }
+      .mc-text {
+        max-width: 820px;
+        margin: 0 auto 44px;
+        text-align: center;
+        font:
+          italic 400 clamp(1.1rem, 2.2vw, 1.55rem) / 1.6 Fraunces,
+          serif;
+      }
+      .mc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+        align-items: start;
+      }
+      .mc-card {
+        background: #f1f1ee;
+        padding: 10px 10px 0;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+      }
+      .mc-card img {
+        height: auto; /* bỏ chiều cao mặc định của figure img */
+        aspect-ratio: 4 / 3;
+        background: #cfd3c6;
+      }
+      .mc-card figcaption {
+        color: var(--ink);
+        opacity: 0.8;
+        font:
+          italic 400 15px/1.4 Fraunces,
+          serif;
+        text-align: center;
+        padding: 12px 0;
+      }
+      @media (max-width: 720px) {
+        .mc-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+      }
+
+      /* ===== 3 thẻ quote ===== */
+      .quotes-sec {
+        padding: 64px 3vw;
+        background: var(--bg);
+      }
+      .qs-grid {
+        max-width: 1500px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+        align-items: stretch; /* 3 thẻ cao bằng nhau */
+      }
+      .qc {
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border: 2px solid var(--indigo);
+        border-radius: 28px;
+        padding: 16px 16px 26px;
+        box-shadow: 10px 10px 0 var(--indigo);
+      }
+      .qc-media {
+        border-radius: 20px; /* khung bo tròn bên trong thẻ */
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+        background: var(--hair);
+      }
+      .qc-media img,
+      .qc-media video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* đổi thành contain nếu muốn thấy trọn khung video */
+      }
+      .qc-text {
+        flex: 1;
+        margin: 22px 8px 16px;
+        font:
+          italic 400 1.15rem/1.6 Fraunces,
+          serif;
+      }
+      .qc-by {
+        margin: 0 8px;
+        padding-top: 14px;
+        border-top: 3px solid var(--red);
+        font-size: 13px;
+        line-height: 1.5;
+        opacity: 0.85;
+      }
+      .qc-by b {
+        display: block;
+        color: var(--red);
+        font-size: 14px;
+        letter-spacing: 0.04em;
+      }
+      @media (max-width: 720px) {
+        .qs-grid {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+      }
+
+      /* ===== Information box + Quiz ===== */
+      .iq-sec {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: #1a2d26;
+        color: #fff;
+        padding: 80px 3vw;
+      }
+      .iq-sec::before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        z-index: -1;
+        background: url("https://static.wixstatic.com/media/e68ec3_83d61eaf4596450c8ad9217cbb0e6df7~mv2.jpg")
+          center 40% / cover no-repeat;
+        filter: blur(3px) brightness(0.6); /* blur: độ mờ, brightness: độ tối */
+      }
+      .iq-in {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      /* Hộp thông tin kính mờ */
+      .iq-info {
+        padding: 38px 42px;
+        border-radius: 14px;
+        background: rgba(41, 72, 63, 0.62);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        text-align: center;
+      }
+      .iq-info h2 {
+        font:
+          700 1.3rem "Be Vietnam Pro",
+          sans-serif;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      .iq-info p {
+        font:
+          400 1.2rem/1.7 Fraunces,
+          serif;
+        margin: 0 0 16px;
+      }
+      .iq-stat strong {
+        display: block;
+        font:
+          700 clamp(1.6rem, 3vw, 2.3rem) Fraunces,
+          serif;
+        color: #f1c7a8;
+        margin-bottom: 4px;
+      }
+      .iq-info .iq-stat {
+        margin-bottom: 0;
+        font-size: 1.05rem;
+      }
+
+      /* Thẻ quiz trắng */
+      .iq-quiz {
+        background: #fff;
+        color: var(--ink);
+        border-radius: 14px;
+        padding: 30px 28px 26px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      }
+      .iq-quiz h2 {
+        font:
+          700 1.2rem/1.35 Fraunces,
+          serif;
+        margin-bottom: 18px;
+      }
+      .iq-opt {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        border: 1px solid #e3e3e3;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        line-height: 1.4;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .iq-opt:hover {
+        border-color: var(--indigo);
+      }
+      .iq-opt input {
+        position: absolute;
+        opacity: 0;
+      }
+      .iq-check {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid #9aa1a0;
+        border-radius: 4px;
+        display: grid;
+        place-items: center;
+      }
+      .iq-opt input:checked + .iq-check {
+        background: var(--indigo);
+        border-color: var(--indigo);
+      }
+      .iq-opt input:checked + .iq-check::after {
+        content: "✓";
+        color: #fff;
+        font-size: 12px;
+        line-height: 1;
+      }
+      .iq-opt:has(input:checked) {
+        border-color: var(--indigo);
+        background: #f2f6f4;
+      }
+      .iq-opt input:focus-visible + .iq-check {
+        outline: 3px solid var(--red);
+        outline-offset: 2px;
+      }
+      .iq-submit {
+        margin-top: 8px;
+        padding: 11px 24px;
+        border: 0;
+        border-radius: 6px;
+        background: var(--indigo);
+        color: #fff;
+        font:
+          600 0.95rem "Be Vietnam Pro",
+          sans-serif;
+        cursor: pointer;
+      }
+      .iq-submit:hover {
+        background: var(--red);
+      }
+      .iq-quiz #answer {
+        margin: 14px 0 0;
+        min-height: 1.5em;
+        font-size: 0.95rem;
+        color: var(--indigo);
+      }
+      @media (max-width: 720px) {
+        .iq-in {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .iq-info {
+          padding: 28px 22px;
+        }
+      }
+    </style>
+    <script>
+      // Tính chiều cao một màn hình. Trong Wix, khung HTML cao bằng cả trang nên phải dựa vào màn hình người xem.
+      (() => {
+        const BROWSER_BARS = 140; // thanh địa chỉ, tab... Phần cuối bị khuất thì TĂNG số này (vd. trang Wix có header riêng: 220)
+        const setFit = () => {
+          const h =
+            window.self === window.top
+              ? innerHeight
+              : Math.min(
+                  innerHeight || Infinity,
+                  screen.availHeight - BROWSER_BARS,
+                );
+          document.documentElement.style.setProperty(
+            "--fit",
+            Math.min(900, Math.max(480, h)) + "px",
+          );
+        };
+        setFit();
+        addEventListener("resize", setFit);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="bar"></div>
+    <div class="side-player">
+      <audio
+        id="music"
+        controls
+        loop
+        preload="auto"
+        aria-label="Dao folk music"
+        src="https://music.wixstatic.com/mp3/e68ec3_92460fd002c842fdb30ecd097218a296.mp3"
+      ></audio>
+    </div>
+    <nav>
+      <a href="#more">The hat</a><a href="#making">Making</a
+      ><a href="#material">Material</a><a href="#craft">Keeping the craft</a
+      ><a href="#quiz">Quiz</a>
+    </nav>
+
+    <div class="first-screen">
+      <header>
+        <img
+          id="hero"
+          src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Mountain_road_at_M%C3%A3_P%C3%AD_L%C3%A8ng_Pass%2C_H%C3%A0_Giang_Province%2C_Vietnam.jpg"
+          alt="Mountain road at Mã Pí Lèng Pass in Hà Giang"
+        />
+        <canvas id="hairs" aria-hidden="true"></canvas>
+        <div>
+          <h1>THE HORSEHAIR HAT</h1>
+          <p class="lead">From Horsehair to Head: Dao Đầu Bằng Hat Craft</p>
+        </div>
+
+        <!-- ===== DÃY ẢNH: đặt ngay dưới phần title ===== -->
+        <div class="strip" id="strip">
+          <div class="strip-view"><div class="strip-track"></div></div>
+          <button class="strip-next" type="button" aria-label="Ảnh tiếp theo">
+            &#8250;
+          </button>
+        </div>
+
+        <script>
+          (() => {
+            // ▼▼▼ DÁN LINK ẢNH VÀO GIỮA HAI DẤU NHÁY. Muốn thêm ảnh thì thêm dòng "" , ▼▼▼
+            const IMAGES = [
+              "wix:image://v1/e68ec3_a39f3b5700e04f8ca068ea9d98e0eea2~mv2.jpg/m%C5%A9%20tr%E1%BA%BB%20con.JPG#originWidth=6000&originHeight=4000", // ảnh 1
+              "wix:image://v1/e68ec3_c028daec44624affa2855682bc1be49f~mv2.jpg/snaptik.vn_7708723064334224646_11.jpg#originWidth=3214&originHeight=2160", // ảnh 2
+              "wix:image://v1/e68ec3_78bdda0023f745158939877c6c451248~mv2.webp/tu-cai.webp#originWidth=1400&originHeight=788", // ảnh 3
+              "wix:image://v1/e68ec3_b21c25a3872a43c9b5bb3cb13052b526~mv2.jpg/snaptik.vn_7708723064334224646_9.jpg#originWidth=3214&originHeight=2160", // ảnh 4
+              "wix:image://v1/e68ec3_e4b1aa275641483490d0e5f412d7f9bb~mv2.webp/weaving.webp#originWidth=1400&originHeight=933", // ảnh 5
+              "wix:image://v1/e68ec3_4c39b4f607d24e7baf69214b10b9a532~mv2.jpg/snaptik.vn_7708723064334224646_4.jpg#originWidth=3214&originHeight=2160", // ảnh 6
+            ];
+            const SPEED = 50; // tốc độ chạy (pixel/giây), số lớn = nhanh hơn
+
+            const root = document.getElementById("strip"),
+              view = root.querySelector(".strip-view"),
+              track = root.querySelector(".strip-track"),
+              calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+            let loop = 0,
+              x = 0,
+              jump = 0,
+              last = 0,
+              hover = false;
+
+            function item(url, i) {
+              const el = document.createElement(url ? "img" : "div");
+              el.className = "strip-item";
+              if (url) {
+                el.src = url.startsWith("wix:image://v1/")
+                  ? `https://static.wixstatic.com/media/${url.slice("wix:image://v1/".length).split("/")[0]}`
+                  : url;
+                el.alt = "Ảnh " + (i + 1);
+              } else {
+                el.className += " strip-empty";
+                el.textContent = "Ảnh " + (i + 1);
+              }
+              return el;
+            }
+
+            function build() {
+              track.textContent = "";
+              const addSet = () =>
+                IMAGES.forEach((u, i) => track.appendChild(item(u, i)));
+              addSet();
+              const step = track.firstChild.offsetWidth + 10;
+              loop = step * IMAGES.length; // chiều dài một vòng
+              // nhân bản đủ để luôn kín màn hình, nối vòng không bị hở
+              for (let n = Math.ceil(view.offsetWidth / loop) + 1; n > 0; n--)
+                addSet();
+            }
+
+            function frame(t) {
+              const dt = Math.min((t - last) / 1000, 0.05);
+              last = t;
+              if (!hover && !calm) x += SPEED * dt; // phải → trái
+              const move = jump * Math.min(1, dt * 8); // trượt êm khi bấm nút
+              x += move;
+              jump -= move;
+              track.style.transform = `translate3d(${-(x % loop)}px,0,0)`;
+              requestAnimationFrame(frame);
+            }
+
+            view.addEventListener("mouseenter", () => (hover = true)); // rê chuột vào thì dừng
+            view.addEventListener("mouseleave", () => (hover = false));
+            root.querySelector(".strip-next").addEventListener("click", () => {
+              jump += track.firstChild.offsetWidth + 10;
+            });
+            addEventListener("resize", build);
+            build();
+            requestAnimationFrame(frame);
+          })();
+        </script>
+      </header>
+      <div class="weave"></div>
+      <section class="hook-bg">
+        <div class="wrap hook">
+          <p>
+            Through weeks of patient sorting, twisting, and hand-weaving, Dao
+            Đầu Bằng artisans transform raw horse-tail hair into a timeless
+            men's hat steeped in ancestral skill
+          </p>
+        </div>
+
+        <!-- Đàn ngựa nằm ngay dưới chữ, cùng chung ảnh nền -->
+        <div
+          class="herd"
+          aria-label="A herd of horses running across the plain"
+        >
+          <div id="herd" aria-hidden="true"></div>
+        </div>
+      </section>
+    </div>
+    <section class="photo-band" id="more">
+      <div class="photo-band-in">
+        <!-- Ô 1 (trên trái): loạt ảnh, JS tự tạo slide, nút và chấm -->
+        <div class="pb-frame">
+          <div class="pb-carousel" id="pbSeries">
+            <div class="pb-track"></div>
+            <button
+              class="pb-nav pb-prev"
+              type="button"
+              aria-label="Previous photo"
+            >
+              &#8249;
+            </button>
+            <button
+              class="pb-nav pb-next"
+              type="button"
+              aria-label="Next photo"
+            >
+              &#8250;
+            </button>
+            <div class="pb-dots"></div>
+          </div>
+          <p class="pb-cap">Source: BCTT</p>
+        </div>
+
+        <!-- Ô 2 (trên phải): Text 1 -->
+        <div class="pb-text">
+          <h2>More than an accessory</h2>
+          <p>
+            Recognisable by its flat top and dark surface, the men's horsehair
+            hat is a distinctive feature of Dao Đầu Bằng attire, reflecting the
+            community's cultural identity and traditions.
+          </p>
+        </div>
+
+        <!-- Ô 3 (dưới trái): Text 2 -->
+        <div class="pb-text">
+          <p>
+            The hat also has a place in the community's customs and life stages.
+            For the people who make and wear it, the hat brings together a
+            distinctive appearance, practical knowledge and cultural meaning.
+            But before it takes its familiar shape, artisans must first find the
+            right material and work through a series of careful steps.
+          </p>
+        </div>
+
+        <!-- Ô 4 (dưới phải): 1–2 ảnh cạnh nhau, JS tự tạo -->
+        <div class="pb-frame">
+          <div class="pb-extra" id="pbExtra"></div>
+          <p class="pb-cap">Source: BCTT</p>
+        </div>
+      </div>
+    </section>
+    <section class="steps-index" aria-label="The four steps of making a hat">
+      <div class="si-card">
+        <div class="si-list">
+          <p class="si-kicker">The making of the horsehair hat</p>
+          <h2 class="si-title">From horse tail to hat</h2>
+          <ol>
+            <li>
+              <a class="si-item" href="#sz-1"
+                ><span>01</span>Sourcing and selecting the tail hair</a
+              >
+            </li>
+            <li>
+              <a class="si-item" href="#sz-2"
+                ><span>02</span>Washing and drying the horse-tail hair</a
+              >
+            </li>
+            <li>
+              <a class="si-item" href="#sz-3"
+                ><span>03</span>Weaving and shaping the hat</a
+              >
+            </li>
+            <li>
+              <a class="si-item" href="#sz-4"
+                ><span>04</span>Boiling with indigo leaves</a
+              >
+            </li>
+          </ol>
+        </div>
+        <div class="si-photo">
+          <img
+            src="https://static.wixstatic.com/media/e68ec3_e4b1aa275641483490d0e5f412d7f9bb~mv2.webp"
+            alt="Artisan weaving a horsehair hat"
+          />
+        </div>
+      </div>
+    </section>
+    <section class="steps-zigzag" aria-label="The four steps in detail">
+      <div class="sz-in">
+        <!-- STEP 01: ảnh trái, chữ phải -->
+        <article class="sz-row" id="sz-1">
+          <figure class="sz-photo">
+            <!-- image-step-1: dán link ảnh bước 1 vào src -->
+            <img
+              src="https://static.wixstatic.com/media/e68ec3_473bc9f693ae4fd98cc0d3fc9a4ba74f~mv2.png"
+              alt="Selecting horse-tail hair"
+            />
+          </figure>
+          <div class="sz-text">
+            <h3>Step 01 – Sourcing and selecting the tail hair</h3>
+            <p>
+              Artisans choose long, black horse-tail hair, preferably around
+              50–60 cm or longer. Short strands and hair with unsuitable colours
+              are rejected because they are not suitable for weaving the hat.
+            </p>
+            <p>
+              The amount of usable hair also determines how many hats can be
+              made from a horse's tail. According to Quây, one tail can
+              generally provide enough material for one men's hat.
+            </p>
+          </div>
+        </article>
+
+        <!-- STEP 02: chữ trái, ảnh phải -->
+        <article class="sz-row sz-flip" id="sz-2">
+          <figure class="sz-photo">
+            <!-- image-step-2: dán link ảnh bước 2 vào src -->
+            <img
+              src="https://static.wixstatic.com/media/e68ec3_56a8b73637524eb284936ece43879b5e~mv2.jpg"
+              alt="Washing and drying horse-tail hair"
+            />
+          </figure>
+          <div class="sz-text">
+            <h3>Step 02 – Washing and drying the horse-tail hair</h3>
+            <p>
+              Once selected, the horse-tail hair is carefully washed to remove
+              dirt and impurities, then spread out to dry completely before
+              weaving. This preparation ensures the strands are clean and ready
+              for the next stage.
+            </p>
+          </div>
+        </article>
+
+        <!-- STEP 03: ảnh trái, chữ phải -->
+        <article class="sz-row" id="sz-3">
+          <figure class="sz-photo">
+            <!-- image-step-3: dán link ảnh bước 3 vào src -->
+            <img
+              src="https://static.wixstatic.com/media/e68ec3_e03fbca0b60c48f4be7356213fee8e2f~mv2.jpg"
+              alt="Weaving and shaping the hat"
+            />
+          </figure>
+          <div class="sz-text">
+            <h3>Step 03 – Weaving and shaping the hat</h3>
+            <p>
+              After cleaning and drying, the artisan begins weaving the
+              horse-tail hair into a hat, using around 6 to 8 strands in each
+              turn. The patterns are planned from the beginning and must be
+              followed throughout the process.
+            </p>
+          </div>
+        </article>
+
+        <!-- STEP 04: chữ trái, ảnh phải -->
+        <article class="sz-row sz-flip" id="sz-4">
+          <figure class="sz-photo">
+            <!-- image-step-4: dán link ảnh bước 4 vào src -->
+            <img
+              src="https://static.wixstatic.com/media/e68ec3_b77155e31d3a4c3782c8bc148febba30~mv2.avif"
+              alt="Boiling the hat with indigo leaves"
+            />
+          </figure>
+          <div class="sz-text">
+            <h3>Step 04 – Boiling with indigo leaves</h3>
+            <p>
+              After weaving, the hat is boiled with indigo leaves for over an
+              hour to deepen its black colour and help prevent shrinking. If
+              mould appears later, boiling it again can restore its condition.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== GAME 5 BƯỚC ===== -->
+    <section
+      class="game-sec"
+      id="game"
+      aria-label="Interactive game: from horsehair to head"
+    >
+      <div class="gs-in">
+        <p class="gs-kicker">Interactive game</p>
+        <h2 class="gs-title">From horsehair to head</h2>
+        <ol class="gs-dots" id="gsDots">
+          <li>1</li>
+          <li>2</li>
+          <li>3</li>
+          <li>4</li>
+          <li>5</li>
+        </ol>
+
+        <!-- BƯỚC 1 + 2: dùng chung canvas, JS đổi tiêu đề và chữ -->
+        <div class="game gpanel" id="gpWash">
+          <h4 id="wTitle">Step 1 · Collect the horsehair</h4>
+          <p id="wText">
+            Pull out horsehair to collect materials for hat-making.
+          </p>
+          <p id="wMsg" class="game-status" aria-live="polite"></p>
+          <canvas
+            id="wash"
+            width="600"
+            height="340"
+            aria-label="Pull hair from the horse's tail, drag it into the water, wash it in circles, then move it to the drying tray"
+          ></canvas>
+          <div class="game-actions">
+            <button class="btn" id="wReset" type="button">Start over</button>
+            <button class="btn gnext" id="wNext" type="button" hidden>
+              Next step →
+            </button>
+          </div>
+        </div>
+
+        <!-- BƯỚC 3: chọn và kết nối sợi lông -->
+        <div class="game gpanel" id="gp3" hidden>
+          <h4>Step 3 · Connect the strands</h4>
+          <p>
+            Gather and connect 7–8 strands of horsehair to prepare for weaving.
+          </p>
+          <p id="tMsg" class="game-status" aria-live="polite"></p>
+          <canvas
+            id="sortGame"
+            width="600"
+            height="340"
+            aria-label="Drag 7 to 8 long black horsehair strands from the left tray to the right tray"
+          ></canvas>
+          <div class="game-actions">
+            <button class="btn" id="tReset" type="button">Start over</button>
+            <button class="btn" id="tTie" type="button" hidden>
+              Tie the bundle
+            </button>
+            <button class="btn gnext" id="tNext" type="button" hidden>
+              Next step →
+            </button>
+          </div>
+        </div>
+
+        <!-- BƯỚC 4: đan -->
+        <div class="game gpanel" id="gp4" hidden>
+          <h4>Step 4 · Weave the hat</h4>
+          <p>
+            Weave the horsehair strands following the traditional pattern to
+            shape the hat.
+          </p>
+          <p id="vMsg" class="game-status" aria-live="polite"></p>
+          <div class="weave-progress">
+            <span>WEAVE</span>
+            <progress
+              id="weaveProgress"
+              max="10"
+              value="0"
+              aria-label="Weaving progress"
+            ></progress>
+            <output id="weaveCount">00 / 10</output>
+          </div>
+          <canvas
+            id="weaveGame"
+            width="600"
+            height="340"
+            aria-label="Drag the needle back and forth to weave the hat row by row. Arrow keys also work."
+          ></canvas>
+          <div class="game-actions weave-controls">
+            <button class="btn" id="vReset" type="button">Start over</button>
+            <button class="btn gnext" id="vNext" type="button" hidden>
+              Next step →
+            </button>
+          </div>
+        </div>
+
+        <!-- BƯỚC 5: nhuộm chàm -->
+        <div class="game gpanel" id="gp5" hidden>
+          <h4>Step 5 · Indigo finishing</h4>
+          <p>Boil the hat in indigo leaf water to complete the process.</p>
+          <p id="iMsg" class="game-status" aria-live="polite"></p>
+          <canvas
+            id="indigoGame"
+            width="600"
+            height="340"
+            aria-label="Place the woven hat in the indigo pot, let it boil, then lift out the finished hat"
+          ></canvas>
+          <div class="game-actions">
+            <button class="btn" id="iAction" type="button">
+              Place hat in pot
+            </button>
+            <button class="btn" id="iDecor" type="button" hidden>
+              ✿ Decorate the hat
+            </button>
+            <button class="btn" id="iReset" type="button">Start over</button>
+            <button class="btn gnext" id="iNext" type="button" hidden>
+              Finish →
+            </button>
+          </div>
+        </div>
+
+        <!-- MÀN HÌNH HOÀN THÀNH -->
+        <div class="game gpanel gs-done" id="gpDone" hidden>
+          <div class="confetti" id="confetti" aria-hidden="true"></div>
+          <h4>CRAFTING COMPLETED!</h4>
+          <p>You've made a Dao Đầu Bằng horsehair hat!</p>
+          <canvas
+            id="doneHat"
+            width="720"
+            height="560"
+            aria-label="Your finished indigo horsehair hat"
+          ></canvas>
+          <div class="frame">
+            <div class="big">1,500,000–2,000,000 VND</div>
+            <p>Estimated value of a finished hat.</p>
+          </div>
+          <div class="game-actions">
+            <button class="btn" id="gAgain" type="button">Play again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="mat-compare"
+      aria-label="Children's, women's and men's headwear"
+    >
+      <div class="mc-in">
+        <p class="mc-text">
+          Horse-tail hair is prized for durability, form, and practical use
+          rather than appearance alone, remaining traditional for men’s hats
+          while women’s headwear relies on other materials - such as synthetics
+          that risk shrinking or thinning once washed.
+        </p>
+
+        <div class="mc-grid">
+          <figure class="mc-card">
+            <!-- image-mu-tre-em -->
+            <img
+              src="https://static.wixstatic.com/media/e68ec3_a39f3b5700e04f8ca068ea9d98e0eea2~mv2.jpg"
+              alt="Children's hat of the Dao Đầu Bằng people"
+            />
+            <figcaption>Children's hat</figcaption>
+          </figure>
+
+          <figure class="mc-card">
+            <!-- image-mu-nu -->
+            <img
+              src="https://static.wixstatic.com/media/e68ec3_2ea24a3fd1a647ee8bb5b40887304a1a~mv2.jpg"
+              alt="Women's headwear of the Dao Đầu Bằng people"
+            />
+            <figcaption>Women's headwear</figcaption>
+          </figure>
+
+          <figure class="mc-card">
+            <!-- image-mu-nam: link bạn gửi đang trùng ảnh mũ trẻ em, thay link đúng vào đây -->
+            <img
+              src="https://static.wixstatic.com/media/e68ec3_3897e9308ede437eba323389f094e249~mv2.webp"
+              alt="Men's horsehair hat of the Dao Đầu Bằng people"
+            />
+            <figcaption>Men's horsehair hat</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="quotes-sec" aria-label="Voices from the community">
+      <div class="qs-grid">
+        <!-- QUOTE 1: Tẩn Hoàng Anh -->
+        <div class="qc">
+          <div class="qc-media">
+            <img
+              src="https://raw.githubusercontent.com/ngocquy2610/Demo/bac01e86e8502018cef393e92c69d6d727e58792/assets/T%E1%BA%A9n%20Ho%C3%A0ng%20Anh%201.png"
+              alt="Tẩn Hoàng Anh"
+            />
+          </div>
+          <p class="qc-text">
+            “Children's hats are shorter, and the patterns on top are different
+            from those on adult hats.”
+          </p>
+          <p class="qc-by">
+            <b>Tẩn Hoàng Anh, 21</b>
+            A young member of the Dao Đầu Bằng community
+          </p>
+        </div>
+
+        <!-- QUOTE 2: Lù Thị Tròn -->
+        <div class="qc">
+          <div class="qc-media">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              aria-label="Lù Thị Tròn speaking about the practical uses of the hat"
+            >
+              <source
+                src="https://video.wixstatic.com/video/e68ec3_908e26cad6b84f3ba04ccbe6750cb49c/file"
+                type="video/mp4"
+              />
+            </video>
+            <!-- Muốn dùng ảnh thay cho video: xoá thẻ <video> ở trên và bỏ comment dòng dưới
+        <img src="https://raw.githubusercontent.com/ngocquy2610/Demo/694d10a4aeefe9932d94ce998cb1999a6cf53782/assets/l%C3%B9%20th%E1%BB%8B%20tr%C3%B2n%201.png" alt="Lù Thị Tròn" />
+        -->
+          </div>
+          <p class="qc-text">
+            “The hat is useful in the forest, protecting wearers from rain and
+            wind. It can also shield a fire from the wind and withstand heat.”
+          </p>
+          <p class="qc-by">
+            <b>Lù Thị Tròn</b>
+            Traditional horsehair hat artisan
+          </p>
+        </div>
+
+        <!-- QUOTE 3: Hoàng Văn Tuấn -->
+        <div class="qc">
+          <div class="qc-media">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              aria-label="Hoàng Văn Tuấn speaking about traditional clothing"
+            >
+              <source
+                src="https://video.wixstatic.com/video/e68ec3_d36c4362d46149ba801b57e0174c90a2/file"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+          <p class="qc-text">
+            “Traditional clothing is closely connected to our customs and
+            cultural identity.”
+          </p>
+          <p class="qc-by">
+            <b>Hoàng Văn Tuấn</b>
+            Local commune official
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wide yt-wrap">
+      <div class="video" id="video">
+        Field report video<br />(add the YouTube ID in the script)
+      </div>
+    </div>
+
+    <section class="iq-sec" id="quiz" aria-label="Information and quiz">
+      <div class="iq-in">
+        <!-- Bên trái: hộp thông tin -->
+        <div class="iq-info">
+          <h2>Information box</h2>
+          <p>
+            Tủ Cải is an important initiation ceremony in the spiritual and
+            cultural life of the Dao Đầu Bằng people, marking a boy’s transition
+            into adulthood and his recognition within the community.
+          </p>
+          <p class="iq-stat">
+            <strong>13–14 years old</strong>
+            The traditional age for boys to undergo the ceremony, according to
+            local accounts. From then on, boys begin wearing the distinctive
+            men’s horsehair hat.
+          </p>
+        </div>
+
+        <!-- Bên phải: quiz -->
+        <div class="iq-quiz">
+          <h2>Which stage do you think is the most difficult?</h2>
+
+          <label class="iq-opt">
+            <input
+              type="radio"
+              name="stage"
+              value="Sourcing and purchasing horse-tail hair"
+            />
+            <span class="iq-check"></span>Sourcing and purchasing horse-tail
+            hair
+          </label>
+          <label class="iq-opt">
+            <input
+              type="radio"
+              name="stage"
+              value="Washing and drying the horse-tail hair"
+            />
+            <span class="iq-check"></span>Washing and drying the horse-tail hair
+          </label>
+          <label class="iq-opt">
+            <input
+              type="radio"
+              name="stage"
+              value="Preparing the materials for hat-making"
+            />
+            <span class="iq-check"></span>Preparing the materials for hat-making
+          </label>
+          <label class="iq-opt">
+            <input
+              type="radio"
+              name="stage"
+              value="Handling, joining and arranging the strands"
+            />
+            <span class="iq-check"></span>Handling, joining and arranging the
+            strands
+          </label>
+          <label class="iq-opt">
+            <input type="radio" name="stage" value="Weaving the hat" />
+            <span class="iq-check"></span>Weaving the hat
+          </label>
+
+          <button class="iq-submit" id="iqSubmit" type="button">
+            Submit Answer →
+          </button>
+          <p id="answer" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // ĐIỀN LINK CỦA NHÓM Ở ĐÂY
+      const YOUTUBE_ID = "wH2W2guUpdk"; // ví dụ 'XpMZGjQiOoM'
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)];
+
+      // Video YouTube: chạy ngay từ đầu, tách riêng để lỗi ở đoạn khác không làm mất video
+      (() => {
+        const box = document.getElementById("video");
+        if (!box || !YOUTUBE_ID) return;
+        // chấp nhận cả link đầy đủ lẫn chỉ ID
+        const id = (YOUTUBE_ID.match(
+          /(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/,
+        ) || [, YOUTUBE_ID])[1];
+        box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Field report" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        const link = document.createElement("a");
+        link.href = `https://www.youtube.com/watch?v=${id}`;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Video not playing? Watch on YouTube ↗";
+        link.style.cssText =
+          "display:block;text-align:center;font-size:13px;margin-top:8px;color:inherit";
+        box.after(link);
+      })();
+      // ▼▼▼ DÁN LINK ẢNH WIX VÀO GIỮA HAI DẤU NHÁY ▼▼▼
+      // Ô trên trái: loạt ảnh mũ và văn hóa (5 slot; muốn thêm/bớt thì thêm/bớt dòng)
+      const PHOTO_SERIES = [
+        "wix:image://v1/e68ec3_99bbf8921e2a4071a68e456e9c1fd580~mv2.jpg/B%E1%BA%A3n%20sao%20c%E1%BB%A7a%20DSCF4120.JPG#originWidth=6000&originHeight=4000", // ảnh 1
+        "wix:image://v1/e68ec3_924f014d28404489afad832653275fba~mv2.jpg/B%E1%BA%A3n%20sao%20c%E1%BB%A7a%20IMG_1242.JPG#originWidth=3984&originHeight=2656", // ảnh 2
+        "wix:image://v1/e68ec3_6d8d685a426b4a32a6278a17d579a90a~mv2.webp/B%E1%BA%A3n%20sao%20c%E1%BB%A7a%20tu_cai_la_nghi_le_quan_trong_trong_doi_song_tam_linh_cua_nguoi_dan_ong_dao_dau_bang_o_huyen_tam_duong_lai_chau_va_bat_ky_nguoi_dan_ong_nao_cung_phai_trai_qua.webp#originWidth=1200&originHeight=800", // ảnh 3
+        "wix:image://v1/e68ec3_c9128fc4db2b4392aef53a078fd72582~mv2.jpg/B%E1%BA%A3n%20sao%20c%E1%BB%A7a%20Nam%20gi%E1%BB%9Bi%20%C4%91%E1%BB%99i%20M%C5%A9%20trong%20l%E1%BB%85%20T%E1%BB%A7%20c%E1%BA%A3i.jpg#originWidth=1920&originHeight=1080", // ảnh 4
+        "wix:image://v1/e68ec3_8e448a302ecb4d61b38202870d73ec34~mv2.jpg/B%E1%BA%A3n%20sao%20c%E1%BB%A7a%20DSCF4050.JPG#originWidth=6000&originHeight=4000", // ảnh 5
+      ];
+      // Ô dưới phải: 1 hoặc 2 ảnh cạnh nhau (muốn 1 ảnh thì xoá 1 dòng)
+      const PHOTO_EXTRA = [
+        "wix:image://v1/e68ec3_b2ff4c08cd1c42348f6cf31ee95fdcc8~mv2.jpg/c%C3%B4%20Qu%C3%A2y.jpg#originWidth=1083&originHeight=763", // ảnh A
+        // "", // ảnh B
+      ];
+      // ▲▲▲ Link dạng "wix:image://v1/..." hay link https thường đều dùng được ▲▲▲
+
+      // Đổi link wix:image://v1/... thành link tải được; link thường giữ nguyên
+      const wixUrl = (u) =>
+        u.startsWith("wix:image://v1/")
+          ? `https://static.wixstatic.com/media/${u.slice("wix:image://v1/".length).split("/")[0]}`
+          : u;
+
+      // Tạo 1 ảnh, hoặc khung "Add image" nếu chưa có link
+      function photoEl(url, i, cls) {
+        const el = document.createElement(url ? "img" : "div");
+        el.className = cls;
+        if (url) {
+          el.src = wixUrl(url);
+          el.alt = "Dao Đầu Bằng horsehair hat and culture, photo " + (i + 1);
+          el.loading = "lazy";
+        } else {
+          el.className += " pb-empty";
+          el.textContent = "Add image " + (i + 1);
+        }
+        return el;
+      }
+
+      // Ô loạt ảnh: tạo slide, chấm tròn, nút trước/sau
+      (() => {
+        const root = $("#pbSeries"),
+          track = root.querySelector(".pb-track"),
+          dots = root.querySelector(".pb-dots");
+        PHOTO_SERIES.forEach((u, i) => {
+          track.appendChild(photoEl(u, i, "pb-slide"));
+          dots.appendChild(document.createElement("i"));
+        });
+        const current = () => Math.round(track.scrollLeft / track.clientWidth);
+        const paint = () =>
+          [...dots.children].forEach((d, i) =>
+            d.classList.toggle("on", i === current()),
+          );
+        const go = (i) => {
+          const n = PHOTO_SERIES.length;
+          track.scrollTo({
+            left: ((i + n) % n) * track.clientWidth,
+            behavior: "smooth",
+          }); // hết ảnh thì quay vòng
+        };
+        track.addEventListener("scroll", paint);
+        root.querySelector(".pb-prev").onclick = () => go(current() - 1);
+        root.querySelector(".pb-next").onclick = () => go(current() + 1);
+        paint();
+      })();
+
+      // Ô 1–2 ảnh cạnh nhau: 1 ảnh thì khung ngang, 2 ảnh thì khung đứng cho cân đối
+      (() => {
+        const box = $("#pbExtra"),
+          n = PHOTO_EXTRA.length;
+        box.style.setProperty("--n", n);
+        box.style.setProperty("--ar", n > 1 ? "3 / 4" : "4 / 3");
+        PHOTO_EXTRA.forEach((u, i) =>
+          box.appendChild(photoEl(u, i, "pb-extra-img")),
+        );
+      })();
+      // Nhạc nền: tự phát khi vào trang
+      const music = $("#music");
+      music.volume = 0.5;
+
+      // Lần chạm đầu tiên ở bất kỳ đâu: bật tiếng
+      const unlockSound = (e) => {
+        ["pointerdown", "keydown", "touchend"].forEach((ev) =>
+          removeEventListener(ev, unlockSound),
+        );
+        if (e.target === music) return; // người dùng đang thao tác trên thanh audio, để họ tự quyết
+        music.muted = false;
+        music.play().catch(() => {});
+      };
+
+      // Thử phát có tiếng; nếu bị chặn thì phát tắt tiếng rồi chờ người dùng chạm
+      music.play().catch(() => {
+        music.muted = true;
+        music.play().catch(() => {});
+        ["pointerdown", "keydown", "touchend"].forEach((ev) =>
+          addEventListener(ev, unlockSound),
+        );
+      });
+
+      // Cập nhật ranh giới giữa ảnh mũ trẻ em và mũ người lớn
+      const ba = $("#ba"),
+        baRange = $("#ba input");
+      if (ba && baRange) {
+        // chỉ chạy khi trang còn thanh kéo so sánh; thiếu thì bỏ qua, không làm dừng script
+        const setBa = () => ba.style.setProperty("--pos", baRange.value + "%");
+        baRange.oninput = setBa;
+        setBa();
+      }
+
+      addEventListener(
+        "scroll",
+        () =>
+          ($("#bar").style.width =
+            (scrollY / (document.body.scrollHeight - innerHeight)) * 100 + "%"),
+      );
+
+      // Sợi lông ngựa ở ảnh bìa, lay theo chuột
+      const hc = $("#hairs"),
+        h = hc.getContext("2d");
+      let mx = 0.5;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function hairs(t = 0) {
+        const W = (hc.width = hc.offsetWidth),
+          H = (hc.height = hc.offsetHeight);
+        for (let i = 0; i < 90; i++) {
+          const x = (i / 90) * W,
+            sway = Math.sin(t / 1400 + i * 0.3) * 30 + (mx - 0.5) * 160;
+          h.strokeStyle = i % 9 ? "rgba(5,6,10,.65)" : "rgba(190,200,230,.35)";
+          h.beginPath();
+          h.moveTo(x, 0);
+          h.quadraticCurveTo(
+            x + sway,
+            H * 0.4,
+            x + sway * 0.4,
+            H * (0.35 + ((i * 37) % 50) / 100),
+          );
+          h.stroke();
+        }
+        if (!calm) requestAnimationFrame(hairs);
+      }
+      hairs();
+      $("header").onpointermove = (e) => (mx = e.clientX / innerWidth);
+
+      // Hiện dần khi cuộn + ảnh bìa parallax
+      if (!calm) {
+        const io = new IntersectionObserver(
+          (list) =>
+            list.forEach((x) => {
+              x.target.classList.toggle("in", x.isIntersecting);
+            }),
+          { threshold: 0.08 },
+        );
+        $$(".wrap > p, .split > p, blockquote, figure, .stat, .box").forEach(
+          (el) => {
+            el.classList.add("rv");
+            io.observe(el);
+          },
+        );
+        addEventListener("scroll", () => {
+          if (scrollY < innerHeight)
+            $("#hero").style.translate = `0 ${scrollY * 0.25}px`;
+        });
+      }
+
+      // Trò chơi chọn sợi cũ: chỉ chạy nếu trang còn khung này (đã bỏ thì bỏ qua, không làm dừng script)
+      if ($("#sourcingGame")) {
+        // Experience 1: select long, black strands.
+        const sourceChoices = $$("#sourcingGame [data-suitable]");
+        const sourceStatus = $("#sMsg");
+        const resetSourcing = () => {
+          sourceChoices.forEach((choice) =>
+            choice.setAttribute("aria-pressed", "false"),
+          );
+          sourceStatus.textContent =
+            "Select the long, black strands suitable for weaving.";
+        };
+        sourceChoices.forEach((choice) => {
+          choice.onclick = () => {
+            choice.setAttribute(
+              "aria-pressed",
+              choice.getAttribute("aria-pressed") !== "true",
+            );
+            const count = sourceChoices.filter(
+              (item) => item.getAttribute("aria-pressed") === "true",
+            ).length;
+            sourceStatus.textContent = `${count} strands selected. Choose only long, black hair.`;
+          };
+        });
+        $("#sCheck").onclick = () => {
+          const correct = sourceChoices.every(
+            (choice) =>
+              (choice.getAttribute("aria-pressed") === "true") ===
+              (choice.dataset.suitable === "true"),
+          );
+          sourceStatus.textContent = correct
+            ? "Correct. Long black strands around 50–60 cm are ready for weaving."
+            : "Not quite. Keep the long, black strands and leave out short or brown hair.";
+        };
+        $("#sReset").onclick = resetSourcing;
+      }
+
+      // ===== GAME: bước 1 (giật lông) + bước 2 (rửa và phơi) dùng chung một canvas =====
+      const wc = $("#wash"),
+        w = wc.getContext("2d");
+      const basin = { x: 300, y: 205 }, // chậu dời sang giữa để chừa chỗ cho ngựa
+        tray = { x: 500, y: 210 }; // khay phơi dời sang phải theo chậu
+      const tailGrip = { x: 164, y: 214 }; // điểm trên đuôi ngựa mà người chơi nắm vào
+      const PULL_DISTANCE = 55; // phải kéo xa chừng này thì lông mới rời đuôi
+      let washPhase = 1; // 1 = giật lông (bước 1), 2 = rửa và phơi (bước 2)
+      let washStage, // -1 = lông còn trên đuôi ngựa; 0..4 giữ nguyên như cũ
+        hairPos,
+        pullStart, // vị trí lúc bắt đầu nắm đuôi
+        pullPos, // vị trí con trỏ khi đang kéo đuôi (null = không kéo)
+        scrubTurn,
+        lastAngle,
+        dragging,
+        dryStarted,
+        dryFrame,
+        dryTimer;
+      // Bước 1 phóng to ngựa và đưa ra giữa: điểm (92, 266) của hình gốc nằm tại (300, 315)
+      const HORSE_VIEW = { k: 1.5, x: 300 - 92 * 1.5, y: 315 - 266 * 1.5 };
+      // đổi tọa độ con trỏ về tọa độ của hình ngựa (chỉ dùng cho bước 1)
+      const toHorse = (p) =>
+        washPhase === 1
+          ? {
+              x: (p.x - HORSE_VIEW.x) / HORSE_VIEW.k,
+              y: (p.y - HORSE_VIEW.y) / HORSE_VIEW.k,
+            }
+          : p;
+      const point = (e, canvas) => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) * 600) / rect.width,
+          y: ((e.clientY - rect.top) * 340) / rect.height,
+        };
+      };
+      const near = (a, b, distance) =>
+        Math.hypot(a.x - b.x, a.y - b.y) < distance;
+
+      // Điểm thứ t (0..1) trên đường cong Bezier một chiều
+      const bezier = (a, b, c, d, t) =>
+        a * (1 - t) ** 3 +
+        3 * b * t * (1 - t) ** 2 +
+        3 * c * t ** 2 * (1 - t) +
+        d * t ** 3;
+      // 4 điểm điều khiển của sợi lông thứ i (tọa độ lúc còn trên ngựa)
+      const strandPoints = (i) => [
+        [143, 170 + (i % 4)], // gốc đuôi
+        [166 + (i % 5) * 3, 164 + i], // điểm uốn 1
+        [156 + i, 214], // điểm uốn 2
+        [148 + i * 1.6, 250 + (i % 3) * 7], // ngọn đuôi
+      ];
+      // Vẽ bộ lông đuôi, dời đi (dx, dy) nhưng giữ nguyên hình dạng
+      function drawTail(dx = 0, dy = 0) {
+        w.save(); // lưu trạng thái canvas
+        w.translate(dx, dy); // dời toàn bộ bộ lông
+        w.lineCap = "round";
+        for (let j = 0; j < 66; j++) {
+          // 3 lớp sợi chồng lệch nhau cho đuôi dày
+          const i = j % 22,
+            off = (Math.floor(j / 22) - 1) * 2.6;
+          const [p0, p1, p2, p3] = strandPoints(i).map(([x, y], k) => [
+            x + (off * k) / 2,
+            y,
+          ]);
+          w.lineWidth = j < 22 ? 1.8 : 1;
+          w.strokeStyle = i % 6 ? "#1d1713" : "#4a382b"; // xen vài sợi sáng hơn
+          w.beginPath();
+          w.moveTo(...p0);
+          w.bezierCurveTo(...p1, ...p2, ...p3);
+          w.stroke();
+        }
+        w.restore(); // trả canvas về như cũ
+      }
+
+      // Con ngựa nâu chi tiết: vẽ một lần vào canvas ẩn, sau đó game chỉ việc dán lại
+      function buildGameHorse() {
+        const K2 = 1.6; // độ nét
+        const cv = document.createElement("canvas");
+        cv.width = 450 * K2;
+        cv.height = 338 * K2;
+        let g = cv.getContext("2d");
+        g.scale(K2, K2);
+        let seed = 7;
+        const R = (a = 0, b = 1) =>
+          a + (b - a) * ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+        // đường cong mượt qua các điểm; điểm có phần tử thứ 3 = góc nhọn
+        function shape(p) {
+          const n = p.length,
+            path = new Path2D();
+          path.moveTo(p[0][0], p[0][1]);
+          for (let i = 0; i < n; i++) {
+            const a = p[(i - 1 + n) % n],
+              b = p[i],
+              c = p[(i + 1) % n],
+              d = p[(i + 2) % n];
+            const k1 = b[2] ? 0 : 1 / 6,
+              k2 = c[2] ? 0 : 1 / 6;
+            path.bezierCurveTo(
+              b[0] + (c[0] - a[0]) * k1,
+              b[1] + (c[1] - a[1]) * k1,
+              c[0] - (d[0] - b[0]) * k2,
+              c[1] - (d[1] - b[1]) * k2,
+              c[0],
+              c[1],
+            );
+          }
+          path.closePath();
+          return path;
+        }
+        // đốm sáng/tối mềm hình elip
+        function soft(x, y, rx, ry, ang, rgb, a) {
+          g.save();
+          g.translate(x, y);
+          g.rotate((ang * Math.PI) / 180);
+          g.scale(rx, ry);
+          const q = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+          q.addColorStop(0, `rgba(${rgb},${a})`);
+          q.addColorStop(0.55, `rgba(${rgb},${a * 0.55})`);
+          q.addColorStop(1, `rgba(${rgb},0)`);
+          g.fillStyle = q;
+          g.beginPath();
+          g.arc(0, 0, 1, 0, 7);
+          g.fill();
+          g.restore();
+        }
+        const L = "255,226,196",
+          D = "28,6,0",
+          K = "8,5,4";
+        function inside(path, fn) {
+          g.save();
+          g.clip(path);
+          fn();
+          g.restore();
+        }
+        // lông mượt: nét cong theo bộ xương, toả nhẹ
+        function strands(pts, n, spread, w, cols) {
+          for (let i = 0; i < n; i++) {
+            const j = () => R(-1, 1);
+            const a = j(),
+              b = j();
+            g.strokeStyle = cols[Math.floor(R(0, cols.length))];
+            g.lineWidth = R(0.15, w);
+            g.beginPath();
+            g.moveTo(
+              pts[0][0] + a * spread * 0.25,
+              pts[0][1] + b * spread * 0.25,
+            );
+            g.bezierCurveTo(
+              pts[1][0] + a * spread * 0.6 + j() * 3,
+              pts[1][1] + b * spread * 0.6 + j() * 3,
+              pts[2][0] + a * spread + j() * 5,
+              pts[2][1] + b * spread + j() * 5,
+              pts[3][0] + a * spread * 1.2 + j() * 8,
+              pts[3][1] + b * spread + j() * 8,
+            );
+            g.stroke();
+          }
+        }
+        const hairCols = [
+          "#050303",
+          "#0d0807",
+          "#17100d",
+          "#241712",
+          "#3a261d",
+        ];
+
+        function hoof(p) {
+          const h = shape(p);
+          const q = g.createLinearGradient(p[0][0], p[0][1], p[2][0], p[2][1]);
+          q.addColorStop(0, "#3b2f27");
+          q.addColorStop(0.5, "#8b7764");
+          q.addColorStop(1, "#4a3b30");
+          g.fillStyle = q;
+          g.fill(h);
+        }
+        // chân: nâu ở trên, chuyển đen ở dưới
+        function leg(pts, y0, y1, far, fade, detail) {
+          const s = shape(pts),
+            q = g.createLinearGradient(0, y0, 0, y1);
+          q.addColorStop(0, far ? "#4a1d0b" : "#8a3a14");
+          q.addColorStop(0.45, far ? "#2c140b" : "#4a2010");
+          q.addColorStop(0.75, "#140c09");
+          q.addColorStop(1, "#0b0706");
+          if (far) {
+            g.fillStyle = q;
+            g.fill(s);
+            return s;
+          }
+          // chân gần: vẽ ra lớp riêng rồi làm mờ dần mép trên
+          const o = document.createElement("canvas");
+          o.width = 450 * K2;
+          o.height = 338 * K2;
+          const c = o.getContext("2d");
+          c.scale(K2, K2);
+          c.fillStyle = q;
+          c.fill(s);
+          const main = g;
+          g = c;
+          if (detail) inside(s, detail);
+          g = main;
+          c.globalCompositeOperation = "destination-out";
+          const f = c.createLinearGradient(0, fade[0], 0, fade[1]);
+          f.addColorStop(0, "rgba(0,0,0,1)");
+          f.addColorStop(1, "rgba(0,0,0,0)");
+          c.fillStyle = f;
+          c.fillRect(0, 0, 450, fade[1]);
+          // phần chân nằm ngoài thân phải đặc hoàn toàn
+          const out = new Path2D();
+          out.rect(0, 0, 450, 338);
+          out.addPath(body);
+          g.save();
+          g.clip(out, "evenodd");
+          g.fillStyle = q;
+          g.fill(s);
+          if (detail) inside(s, detail);
+          g.restore();
+          g.drawImage(o, 0, 0, 450, 338);
+          return s;
+        }
+
+        /* ---------- Chân phía xa ---------- */
+        let s = leg(
+          [
+            [112, 170],
+            [143, 180],
+            [133, 215],
+            [118, 245],
+            [115, 262],
+            [116, 290],
+            [122, 300],
+            [132, 309, 1],
+            [115, 313, 1],
+            [109, 300],
+            [104, 290],
+            [102, 262],
+            [100, 246],
+            [108, 222],
+            [105, 195],
+          ],
+          185,
+          290,
+          true,
+        );
+        inside(s, () => {
+          soft(108, 265, 3, 32, 3, L, 0.18);
+          soft(133, 205, 8, 35, 25, D, 0.6);
+        });
+        hoof([
+          [116, 305, 1],
+          [130, 305, 1],
+          [137, 317, 1],
+          [118, 318, 1],
+        ]);
+        s = leg(
+          [
+            [272, 170],
+            [304, 185],
+            [318, 218],
+            [327, 238],
+            [341, 262],
+            [356, 285],
+            [364, 292],
+            [365, 298, 1],
+            [353, 303, 1],
+            [346, 292],
+            [332, 272],
+            [316, 250],
+            [305, 240],
+            [293, 220],
+            [275, 200],
+          ],
+          190,
+          285,
+          true,
+        );
+        inside(s, () => {
+          soft(330, 255, 3, 35, -36, L, 0.2);
+        });
+        hoof([
+          [353, 297, 1],
+          [366, 294, 1],
+          [374, 306, 1],
+          [355, 309, 1],
+        ]);
+
+        /* ---------- Thân, cổ ---------- */
+        const body = shape([
+          [313, 39],
+          [328, 37],
+          [340, 45],
+          [350, 62],
+          [362, 75],
+          [370, 86],
+          [370, 97],
+          [363, 104],
+          [353, 104],
+          [345, 97],
+          [336, 93],
+          [322, 89],
+          [313, 80],
+          [308, 95],
+          [305, 118],
+          [307, 145],
+          [309, 172],
+          [302, 190],
+          [286, 199],
+          [262, 198],
+          [235, 207],
+          [205, 209],
+          [176, 205],
+          [153, 194],
+          [132, 203],
+          [108, 198],
+          [94, 177],
+          [90, 152],
+          [97, 135],
+          [111, 125],
+          [136, 117],
+          [163, 121],
+          [190, 126],
+          [213, 118],
+          [232, 100],
+          [252, 75],
+          [278, 52],
+          [298, 41],
+        ]);
+        const bq = g.createLinearGradient(190, 100, 215, 215);
+        bq.addColorStop(0, "#a4461a");
+        bq.addColorStop(0.45, "#8d3813");
+        bq.addColorStop(1, "#3d1608");
+        g.fillStyle = bq;
+        g.fill(body);
+        inside(body, () => {
+          // khối tối
+          soft(205, 212, 85, 24, -3, D, 0.85);
+          soft(304, 165, 17, 52, 3, D, 0.85);
+          soft(285, 192, 30, 18, 0, D, 0.6);
+          soft(303, 108, 12, 48, 22, D, 0.7);
+          soft(184, 175, 19, 45, 28, D, 0.5);
+          soft(91, 172, 16, 40, -8, D, 0.75);
+          soft(246, 150, 11, 52, 33, D, 0.55);
+          soft(280, 95, 13, 50, 38, D, 0.35);
+          soft(130, 172, 10, 35, -38, D, 0.45);
+          // khối sáng của cơ bắp
+          soft(122, 143, 34, 23, -20, "235,120,45", 0.75);
+          soft(266, 166, 20, 34, 30, "225,105,40", 0.65);
+          soft(195, 152, 48, 27, 5, "215,95,32", 0.55);
+          soft(268, 90, 13, 48, 40, "230,115,45", 0.7);
+          // ánh bóng của bộ lông
+          soft(118, 134, 28.5, 7.5, -25, L, 0.54);
+          soft(112, 150, 9, 21.25, 25, L, 0.29);
+          soft(150, 126, 33, 4.375, 5, L, 0.36);
+          soft(163, 160, 31.5, 11.25, -12, L, 0.45);
+          soft(160, 157, 13.5, 5, -20, "255,250,240", 0.5);
+          soft(188, 170, 25.5, 5, 20, L, 0.25);
+          soft(219, 146, 9, 32.5, -12, L, 0.36);
+          soft(240, 122, 7.5, 37.5, 35, L, 0.47);
+          soft(260, 92, 7.5, 45, 40, L, 0.43);
+          soft(280, 137, 7.5, 37.5, -28, L, 0.43);
+          soft(262, 170, 10.5, 23.75, 35, L, 0.32);
+          soft(297, 125, 4.5, 33.75, 8, L, 0.22);
+          soft(230, 190, 42, 5, -8, L, 0.16);
+          // sợi lông ngắn
+          for (let i = 0; i < 9000; i++) {
+            const x = R(90, 370),
+              y = R(37, 210),
+              a = x > 215 && y < 165 ? 2.25 : 0.25 + (x < 130 ? 1 : 0);
+            g.strokeStyle =
+              R() < 0.5 ? "rgba(255,190,130,.10)" : "rgba(30,5,0,.12)";
+            g.lineWidth = 0.3;
+            g.beginPath();
+            g.moveTo(x, y);
+            g.lineTo(x + Math.cos(a) * 3.5, y + Math.sin(a) * 3.5);
+            g.stroke();
+          }
+          // đường cơ
+          const line = (a, c, b, col, w) => {
+            g.strokeStyle = col;
+            g.lineWidth = w;
+            g.lineCap = "round";
+            g.beginPath();
+            g.moveTo(...a);
+            g.quadraticCurveTo(...c, ...b);
+            g.stroke();
+          };
+          line([310, 88], [283, 120], [283, 175], "rgba(35,8,0,.25)", 2);
+          line([222, 122], [262, 140], [268, 188], "rgba(35,8,0,.18)", 2.5);
+          line([150, 193], [125, 170], [128, 140], "rgba(35,8,0,.16)", 2.5);
+          // đầu
+          soft(362, 95, 17, 15, 35, K, 0.85);
+          soft(327, 73, 15, 19, -25, "215,100,38", 0.6);
+          soft(343, 63, 5, 23, -42, L, 0.4);
+          soft(319, 84, 17, 6, 28, D, 0.6);
+          soft(347, 85, 18, 4, 42, D, 0.45);
+        });
+
+        /* ---------- Chân phía gần ---------- */
+        s = leg(
+          [
+            [125, 160],
+            [167, 168],
+            [163, 205],
+            [167, 232],
+            [182, 258],
+            [196, 285],
+            [207, 299],
+            [216, 304, 1],
+            [201, 312, 1],
+            [194, 300],
+            [180, 284],
+            [165, 265],
+            [150, 252],
+            [145, 236],
+            [136, 215],
+            [122, 190],
+          ],
+          180,
+          275,
+          false,
+          [155, 222],
+          () => {
+            soft(147, 192, 11, 33, -18, "220,105,40", 0.6);
+            soft(150, 214, 4, 27, -22, L, 0.3);
+            soft(132, 190, 10, 32, -22, D, 0.5);
+            soft(174, 258, 2.5, 30, -36, L, 0.2);
+            soft(154, 246, 5, 8, 0, L, 0.15);
+          },
+        );
+        hoof([
+          [201, 305, 1],
+          [213, 302, 1],
+          [217, 315, 1],
+          [197, 317, 1],
+        ]);
+        s = leg(
+          [
+            [262, 150],
+            [295, 166],
+            [294, 190],
+            [307, 205],
+            [311, 216],
+            [306, 229],
+            [298, 240],
+            [294, 254],
+            [288, 264],
+            [280, 269, 1],
+            [273, 259, 1],
+            [283, 251],
+            [289, 236],
+            [294, 223],
+            [282, 213],
+            [264, 203],
+            [247, 188],
+            [248, 165],
+          ],
+          178,
+          235,
+          false,
+          [160, 212],
+          () => {
+            soft(285, 200, 4, 24, -52, L, 0.3);
+            soft(304, 216, 4, 7, 0, L, 0.2);
+            soft(290, 240, 2, 17, 20, L, 0.2);
+          },
+        );
+        // hoà phần đùi trước vào thân
+        inside(body, () => {
+          soft(272, 172, 24, 30, 30, "150,62,22", 0.75);
+          soft(266, 166, 11, 25, 32, L, 0.35);
+          soft(249, 188, 8, 24, -40, D, 0.45);
+        });
+        hoof([
+          [278, 257, 1],
+          [288, 265, 1],
+          [275, 275, 1],
+          [268, 262, 1],
+        ]);
+
+        /* ---------- Đầu: tai, mắt, mũi, miệng ---------- */
+        function ear(p, c) {
+          g.fillStyle = c;
+          g.fill(shape(p));
+        }
+        ear(
+          [
+            [313, 42],
+            [317, 31],
+            [325, 20, 1],
+            [326, 32],
+            [323, 42],
+          ],
+          "#3c170a",
+        );
+        ear(
+          [
+            [327, 40],
+            [332, 32],
+            [341, 22, 1],
+            [341, 35],
+            [336, 44],
+          ],
+          "#6a2a10",
+        );
+        ear(
+          [
+            [331, 38],
+            [335, 31],
+            [339, 27, 1],
+            [338, 36],
+            [335, 40],
+          ],
+          "#170b07",
+        );
+        soft(331, 57, 10, 7, 20, D, 0.7);
+        g.fillStyle = "#0c0604";
+        g.beginPath();
+        g.ellipse(332, 58, 4.6, 2.9, 0.4, 0, 7);
+        g.fill();
+        g.strokeStyle = "#2a1007";
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(325, 55);
+        g.quadraticCurveTo(332, 50, 339, 59);
+        g.stroke();
+        g.fillStyle = "#fff";
+        g.beginPath();
+        g.arc(333.6, 56.8, 0.9, 0, 7);
+        g.fill();
+        g.fillStyle = "#000";
+        g.beginPath();
+        g.ellipse(364, 90, 2.8, 4.6, -0.6, 0, 7);
+        g.fill();
+        g.strokeStyle = "rgba(150,115,100,.8)";
+        g.lineWidth = 0.9;
+        g.beginPath();
+        g.ellipse(363.5, 90, 4, 6, -0.6, 2, 5.2);
+        g.stroke();
+        g.strokeStyle = "#000";
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(369, 98);
+        g.quadraticCurveTo(360, 99, 351, 96);
+        g.stroke();
+
+        /* ---------- Bờm ---------- */
+        for (let i = 0; i < 34; i++) {
+          const t = i / 33;
+          const x =
+              (1 - t) * (1 - t) * 318 + 2 * (1 - t) * t * 262 + t * t * 226,
+            y = (1 - t) * (1 - t) * 38 + 2 * (1 - t) * t * 52 + t * t * 108;
+          strands(
+            [
+              [x, y],
+              [x - 14, y - 13 + t * 8],
+              [x - 30, y - 4],
+              [x - R(34, 58) + t * 18, y + R(-16, 14)],
+            ],
+            30,
+            5,
+            0.7,
+            hairCols,
+          );
+        }
+        strands(
+          [
+            [322, 39],
+            [331, 37],
+            [338, 47],
+            [339, 62],
+          ],
+          70,
+          3,
+          0.6,
+          hairCols,
+        );
+
+        return cv;
+      }
+      let gameHorse;
+
+      // Vẽ con ngựa (quay đầu sang trái, đuôi hướng về phía chậu nước)
+      function drawHorse() {
+        const mane = "#1d1713"; // màu đuôi
+        gameHorse ||= buildGameHorse();
+        w.fillStyle = "rgba(60,45,25,.22)"; // bóng dưới chân
+        w.beginPath();
+        w.ellipse(92, 266, 86, 8, 0, 0, Math.PI * 2);
+        w.fill();
+        w.save();
+        w.translate(198, 98); // vị trí ngựa trong khung game
+        w.scale(-0.53, 0.53); // lật ngang và thu nhỏ
+        w.imageSmoothingQuality = "high";
+        w.drawImage(gameHorse, 0, 0, 450, 338);
+        w.restore();
+
+        if (washStage === -1) {
+          // Đang kéo thì đuôi nhích theo tay một chút, chưa rời hẳn
+          const dx = pullPos ? (pullPos.x - pullStart.x) * 0.5 : 0;
+          const dy = pullPos ? (pullPos.y - pullStart.y) * 0.5 : 0;
+          drawTail(dx, dy);
+        } else {
+          // Đã lấy lông: chỉ còn một mẩu đuôi ngắn
+          w.strokeStyle = mane;
+          w.lineWidth = 2;
+          for (let i = 0; i < 7; i++) {
+            w.beginPath();
+            w.moveTo(143, 170 + (i % 3));
+            w.quadraticCurveTo(156, 171 + i, 151 + i * 2, 190 + (i % 2) * 4);
+            w.stroke();
+          }
+        }
+
+        // Trước khi nhổ: viền nét đứt chỉ chỗ cần kéo
+        if (washStage === -1 && !pullPos) {
+          w.strokeStyle = "#a64b35";
+          w.lineWidth = 2;
+          w.setLineDash([5, 4]); // bật nét đứt
+          w.beginPath();
+          w.ellipse(tailGrip.x, tailGrip.y, 24, 46, -0.15, 0, Math.PI * 2);
+          w.stroke();
+          w.setLineDash([]); // tắt nét đứt
+        }
+      }
+
+      // Hình elip dùng chung cho chậu và khay
+      function oval(x, y, rx, ry, fill, from = 0, to = Math.PI * 2) {
+        w.beginPath();
+        w.ellipse(x, y, rx, ry, 0, from, to);
+        if (fill) {
+          w.fillStyle = fill;
+          w.fill();
+        }
+      }
+      function shade(x0, y0, x1, y1, stops) {
+        const q = w.createLinearGradient(x0, y0, x1, y1);
+        stops.forEach((c, i) => q.addColorStop(i / (stops.length - 1), c));
+        return q;
+      }
+
+      // Chậu gỗ ghép thanh, đai đồng, nước trong
+      function drawBasin() {
+        const x = basin.x,
+          top = 188,
+          low = 242;
+        oval(x + 4, low + 30, 112, 20, "rgba(60,40,20,.25)"); // bóng đổ
+
+        // thân chậu
+        const body = new Path2D();
+        body.moveTo(x - 108, top);
+        body.quadraticCurveTo(x - 106, 222, x - 88, low);
+        body.ellipse(x, low, 88, 38, 0, Math.PI, 0, true);
+        body.quadraticCurveTo(x + 106, 222, x + 108, top);
+        body.closePath();
+        w.fillStyle = shade(x - 108, 0, x + 108, 0, [
+          "#4a2d18",
+          "#8a5a30",
+          "#b98550",
+          "#8a5a30",
+          "#3f2614",
+        ]);
+        w.fill(body);
+        w.save();
+        w.clip(body);
+        // khe giữa các thanh gỗ và vân gỗ
+        for (let i = 1; i < 12; i++) {
+          const c = Math.cos((i * Math.PI) / 12);
+          w.strokeStyle = "rgba(40,20,8,.55)";
+          w.lineWidth = 1.4;
+          w.beginPath();
+          w.moveTo(x - c * 108, top);
+          w.quadraticCurveTo(x - c * 104, 232, x - c * 88, 290);
+          w.stroke();
+          w.strokeStyle = "rgba(255,220,170,.18)";
+          w.lineWidth = 0.8;
+          for (const d of [5, 11]) {
+            w.beginPath();
+            w.moveTo(x - c * 108 + d, top + 30 + d);
+            w.quadraticCurveTo(x - c * 100 + d, 245, x - c * 90 + d, 285);
+            w.stroke();
+          }
+        }
+        // hai đai đồng
+        [
+          [214, 103, 45],
+          [244, 91, 40],
+        ].forEach(([y, rx, ry]) => {
+          w.strokeStyle = shade(x - rx, 0, x + rx, 0, [
+            "#4d3b20",
+            "#d8b877",
+            "#5a4526",
+          ]);
+          w.lineWidth = 7;
+          w.beginPath();
+          w.ellipse(x, y, rx, ry, 0, 0, Math.PI);
+          w.stroke();
+        });
+        w.restore();
+
+        // miệng chậu và lòng trong
+        oval(
+          x,
+          top,
+          108,
+          52,
+          shade(x, top - 52, x, top + 52, ["#d9ac72", "#a8743f"]),
+        );
+        oval(
+          x,
+          top,
+          96,
+          44,
+          shade(x, top - 44, x, top + 20, ["#3d2412", "#7a5030"]),
+        );
+
+        // mặt nước
+        w.save();
+        oval(x, top, 96, 44);
+        w.clip();
+        const water = w.createRadialGradient(
+          x - 25,
+          top - 5,
+          5,
+          x,
+          top + 6,
+          100,
+        );
+        water.addColorStop(0, "#cdeae6");
+        water.addColorStop(0.45, "#78b4b5");
+        water.addColorStop(1, "#2f6a72");
+        oval(x, top + 9, 93, 40, water);
+        w.lineWidth = 1.5;
+        [
+          [20, 8, 0.6],
+          [42, 17, 0.4],
+          [66, 28, 0.25],
+        ].forEach(([rx, ry, alpha]) => {
+          w.strokeStyle = `rgba(255,255,255,${alpha})`;
+          oval(x, top + 9, rx, ry, null, 0.3, 2.6);
+          w.stroke();
+          oval(x, top + 9, rx, ry, null, 3.5, 5.9);
+          w.stroke();
+        });
+        oval(x - 45, top - 2, 24, 5, "rgba(255,255,255,.45)"); // ánh sáng phản chiếu
+        oval(x - 14, top - 9, 7, 2, "rgba(255,255,255,.55)");
+        w.restore();
+      }
+
+      // Khay tre đan (nia) để phơi lông
+      function drawTray() {
+        const x = tray.x,
+          y = tray.y;
+        oval(x + 3, y + 18, 90, 40, "rgba(60,40,20,.22)"); // bóng đổ
+        oval(x, y + 7, 86, 48, "#6e4a22"); // thành khay
+        oval(
+          x,
+          y,
+          86,
+          48,
+          shade(x - 86, y - 48, x + 86, y + 48, ["#e2bd78", "#9a6c32"]),
+        );
+        w.save();
+        oval(x, y, 74, 39);
+        w.clip();
+        w.fillStyle = "#b48a48";
+        w.fillRect(x - 80, y - 45, 160, 90);
+        // nan đan lóng đôi
+        for (let row = 0, py = y - 42; py < y + 42; row++, py += 6)
+          for (let px = x - 90 + (row % 4) * 6; px < x + 80; px += 24) {
+            w.fillStyle = shade(0, py, 0, py + 5, ["#f3d99c", "#c99d58"]);
+            w.fillRect(px, py, 17, 5);
+          }
+        const dent = w.createRadialGradient(x, y + 6, 20, x, y, 80);
+        dent.addColorStop(0, "rgba(90,55,20,0)");
+        dent.addColorStop(1, "rgba(90,55,20,.55)"); // lòng khay trũng xuống
+        w.fillStyle = dent;
+        w.fillRect(x - 80, y - 45, 160, 90);
+        w.restore();
+        // vành tre và dây mây quấn
+        w.strokeStyle = "#7d5426";
+        w.lineWidth = 1.5;
+        oval(x, y, 74, 39);
+        w.stroke();
+        for (let i = 0; i < 28; i++) {
+          const t = (i / 28) * Math.PI * 2,
+            c = Math.cos(t),
+            d = Math.sin(t);
+          w.beginPath();
+          w.moveTo(x + c * 76, y + d * 40);
+          w.lineTo(x + Math.cos(t + 0.07) * 85, y + Math.sin(t + 0.07) * 47);
+          w.stroke();
+        }
+      }
+
+      function drawWash() {
+        w.clearRect(0, 0, 600, 340);
+        w.fillStyle = "#d8dccf";
+        w.fillRect(0, 0, 600, 340);
+        w.fillStyle = "#c6b895";
+        w.fillRect(0, washPhase === 1 ? 295 : 260, 600, 80);
+        w.save(); // từ đây đến lúc vẽ xong bó lông, bước 1 dùng khung phóng to
+        if (washPhase === 1) {
+          w.translate(HORSE_VIEW.x, HORSE_VIEW.y);
+          w.scale(HORSE_VIEW.k, HORSE_VIEW.k);
+          drawHorse(); // chỉ bước 1 có ngựa
+        }
+        w.restore();
+
+        // Chậu nước và khay phơi chỉ xuất hiện ở bước 2
+        if (washPhase === 2) {
+          drawBasin();
+          drawTray();
+        }
+
+        w.fillStyle = "#f3d880";
+        w.beginPath();
+        w.arc(545, 45, 23, 0, Math.PI * 2);
+        w.fill();
+        w.fillStyle = "#302a24";
+        w.font = "15px 'Be Vietnam Pro', sans-serif";
+        w.textAlign = "center";
+        if (washPhase === 1) w.fillText("Horse", 300, 334); // nhãn con ngựa
+        if (washPhase === 2) {
+          w.fillText("Horsehair", 90, 315);
+          w.fillText("Water basin", basin.x, 315);
+          w.fillText("Drying tray", tray.x, 280);
+        }
+
+        // Quầng nắng vẽ trước để lông trên khay vẫn đen rõ
+        if (washStage === 3 || washStage === 4) {
+          const sun =
+            washStage === 4
+              ? 1
+              : Math.min(1, (performance.now() - dryStarted) / 3500);
+          w.fillStyle = "rgba(250,220,130,.34)";
+          w.beginPath();
+          w.arc(tray.x, tray.y - 8, 24 + sun * 24, 0, Math.PI * 2);
+          w.fill();
+        }
+
+        // Chỉ vẽ búi lông và bụi sau khi đã nhổ khỏi đuôi
+        if (washStage >= 0) {
+          // Bộ lông đã nhổ giữ đúng hình đuôi ngựa, tâm đặt tại hairPos
+          const dx = hairPos.x - tailGrip.x,
+            dy = hairPos.y - tailGrip.y;
+          w.save();
+          if (washPhase === 1) {
+            w.translate(HORSE_VIEW.x, HORSE_VIEW.y);
+            w.scale(HORSE_VIEW.k, HORSE_VIEW.k);
+          }
+          drawTail(dx, dy);
+
+          const dirtCount =
+            washStage === 1
+              ? Math.ceil(28 * (1 - Math.min(1, scrubTurn / (Math.PI * 4))))
+              : washStage < 2
+                ? 28
+                : 0;
+          w.fillStyle = "#795a34";
+          for (let i = 0; i < dirtCount; i++) {
+            w.beginPath();
+            // Hạt bụi nằm ngay trên các sợi lông
+            const [p0, p1, p2, p3] = strandPoints((i * 7) % 22);
+            const t = 0.2 + ((i * 13) % 17) / 22;
+            w.arc(
+              dx + bezier(p0[0], p1[0], p2[0], p3[0], t),
+              dy + bezier(p0[1], p1[1], p2[1], p3[1], t),
+              2 + (i % 3),
+              0,
+              Math.PI * 2,
+            );
+            w.fill();
+          }
+          w.restore();
+        }
+        if (washStage === 3 || washStage === 4) {
+          const progress =
+            washStage === 4
+              ? 1
+              : Math.min(1, (performance.now() - dryStarted) / 3500);
+          w.fillStyle = "#302a24";
+          w.fillText(`Drying ${Math.round(progress * 100)}%`, tray.x, 325);
+        }
+      }
+      function dryingFrame() {
+        if (washStage !== 3) return;
+        const progress = Math.min(1, (performance.now() - dryStarted) / 3500);
+        drawWash();
+        if (progress === 1) {
+          finishDrying();
+          return;
+        }
+        dryFrame = requestAnimationFrame(dryingFrame);
+      }
+      function finishDrying() {
+        if (washStage !== 3) return;
+        clearTimeout(dryTimer);
+        washStage = 4;
+        $("#wMsg").textContent =
+          "The hair is clean and completely dry, ready for weaving.";
+        $("#wNext").hidden = false; // phơi xong: hiện nút sang bước tiếp
+        drawWash();
+      }
+      function resetWash() {
+        cancelAnimationFrame(dryFrame);
+        clearTimeout(dryTimer);
+        washStage = washPhase === 1 ? -1 : 0; // bước 2 bắt đầu khi đã có bó lông trong tay
+        hairPos = washPhase === 1 ? { ...tailGrip } : { x: 90, y: 205 };
+        pullPos = null;
+        scrubTurn = 0;
+        lastAngle = null;
+        dragging = false;
+        $("#wNext").hidden = true;
+        $("#wMsg").textContent =
+          washPhase === 1
+            ? "Grab the horse's tail and pull to collect the hair."
+            : "Drag the dusty bundle into the basin.";
+        drawWash();
+      }
+      wc.onpointerdown = (event) => {
+        const cursor = toHorse(point(event, wc));
+        if (washStage === -1) {
+          dragging = near(cursor, tailGrip, 48); // chỉ kéo được khi nắm đúng đuôi
+          if (dragging) pullStart = pullPos = cursor;
+        } else if ((washStage === 0 && washPhase === 2) || washStage === 2) {
+          dragging = near(cursor, hairPos, 65);
+        } else if (washStage === 1) {
+          dragging = near(cursor, basin, 100);
+          if (dragging)
+            lastAngle = Math.atan2(cursor.y - basin.y, cursor.x - basin.x);
+        }
+        if (dragging) {
+          event.preventDefault();
+          wc.setPointerCapture(event.pointerId);
+        }
+      };
+      wc.onpointermove = (event) => {
+        if (!dragging) return;
+        const cursor = toHorse(point(event, wc));
+        if (washStage === -1) {
+          pullPos = cursor; // đuôi nhích theo tay
+          if (!near(cursor, pullStart, PULL_DISTANCE)) {
+            washStage = 0; // lông đã rời đuôi: xong bước 1
+            pullPos = null;
+            hairPos = { x: tailGrip.x + 60, y: tailGrip.y }; // bó lông nằm yên trong khu thu thập
+            dragging = false;
+            $("#wMsg").textContent =
+              "Collected! You have gathered the horsehair.";
+            $("#wNext").hidden = false;
+          }
+        } else if (washStage === 0 || washStage === 2) {
+          hairPos = cursor;
+        } else if (washStage === 1 && near(cursor, basin, 105)) {
+          const angle = Math.atan2(cursor.y - basin.y, cursor.x - basin.x);
+          if (lastAngle !== null) {
+            scrubTurn += Math.abs(
+              Math.atan2(
+                Math.sin(angle - lastAngle),
+                Math.cos(angle - lastAngle),
+              ),
+            );
+          }
+          lastAngle = angle;
+          hairPos = {
+            x: basin.x + Math.cos(angle) * 36,
+            y: basin.y + Math.sin(angle) * 28,
+          };
+          if (scrubTurn >= Math.PI * 4) {
+            washStage = 2;
+            dragging = false;
+            hairPos = { ...basin };
+            $("#wMsg").textContent =
+              "Clean! Drag the bundle from the basin to the drying tray.";
+          } else {
+            $("#wMsg").textContent =
+              `Keep moving in circles to wash the hair (${Math.min(100, Math.round((scrubTurn / (Math.PI * 4)) * 100))}%).`;
+          }
+        }
+        drawWash();
+      };
+      wc.onpointerup = wc.onpointercancel = () => {
+        pullPos = null; // thả tay khi chưa đủ xa: đuôi bật về chỗ cũ
+        if (washStage === 0 && dragging && near(hairPos, basin, 100)) {
+          washStage = 1;
+          hairPos = { ...basin };
+          $("#wMsg").textContent =
+            "Hold and move around the basin in circles to wash.";
+        } else if (washStage === 2 && dragging && near(hairPos, tray, 80)) {
+          washStage = 3;
+          hairPos = { ...tray };
+          dryStarted = performance.now();
+          $("#wMsg").textContent =
+            "The hair is on the tray. Let it dry in the sun.";
+          dryTimer = setTimeout(finishDrying, 3700);
+          dryFrame = requestAnimationFrame(dryingFrame);
+        }
+        dragging = false;
+        lastAngle = null;
+        drawWash();
+      };
+      $("#wReset").onclick = resetWash;
+      resetWash();
+
+      // ===== GAME bước 4: kéo kim qua lại, mũ hiện dần từng hàng =====
+      const vc = $("#weaveGame");
+      let v = vc.getContext("2d"); // let: bước 5 mượn để chụp lại chiếc mũ vừa đan
+      const ROWS = 10; // số lượt kéo kim để xong mũ
+      const ROW_H = 22; // chiều cao mỗi hàng
+      const FROM_TOP = true; // true: đan từ đỉnh xuống; false: từ vành lên
+      const HAT = { cx: 200, half: 125, top: 60, bottom: 280 };
+      const LEFT = HAT.cx - HAT.half - 14, // điểm cuối bên trái của kim
+        RIGHT = HAT.cx + HAT.half + 14; // điểm cuối bên phải của kim
+      const LENS = { x: 482, y: 150, r: 88 }; // kính lúp
+      // Hoa văn của từng hàng, tính từ đỉnh mũ xuống vành
+      const BANDS = [
+        "rib",
+        "rib",
+        "rib",
+        "rib",
+        "line",
+        "wave",
+        "line",
+        "wave",
+        "rib",
+        "line",
+      ];
+      const BAND_NAMES = {
+        rib: "vertical ribs",
+        wave: "zigzag band",
+        line: "raised border",
+      };
+      let rows, // số hàng đã đan xong
+        needleX, // vị trí mũi kim
+        side, // 1: đang đan sang phải, -1: sang trái
+        holding; // đang cầm kim hay không
+
+      const rowTop = (i) => HAT.top + (FROM_TOP ? i : ROWS - 1 - i) * ROW_H; // tọa độ y của hàng thứ i
+      const needleY = () => rowTop(Math.min(rows, ROWS - 1)) + ROW_H / 2;
+      // Tỉ lệ quãng đường đã kéo trong lượt hiện tại (0..1)
+      const travel = () =>
+        side === 1
+          ? (needleX - LEFT) / (RIGHT - LEFT)
+          : (RIGHT - needleX) / (RIGHT - LEFT);
+
+      // Đường viền chiếc mũ (đỉnh bo tròn, thân thẳng như ảnh mũ thật)
+      function hatPath() {
+        const l = HAT.cx - HAT.half,
+          r = HAT.cx + HAT.half;
+        v.beginPath();
+        v.moveTo(l + 4, 268);
+        v.lineTo(l, 135);
+        v.bezierCurveTo(l, 74, l + 60, 60, HAT.cx, 60);
+        v.bezierCurveTo(r - 60, 60, r, 74, r, 135);
+        v.lineTo(r - 4, 268);
+        v.quadraticCurveTo(HAT.cx, 292, l + 4, 268);
+        v.closePath();
+      }
+
+      // Vẽ một hàng mũi đan dày
+      function drawRow(i, spin) {
+        const band = BANDS[FROM_TOP ? i : ROWS - 1 - i];
+        const top = rowTop(i);
+        v.fillStyle = "#14151b"; // nền lông đen
+        v.fillRect(60, top, 280, ROW_H + 1);
+        for (let line = 0; line < 5; line++) {
+          const y = top + 2 + line * 4.4;
+          for (let k = 0; k < 46; k++) {
+            // u chạy từ -1 đến 1; sin làm mũi đan dồn lại ở mép để tạo khối tròn
+            const u = (((((k / 46) * 2 + spin) % 2) + 2) % 2) - 1;
+            const x = HAT.cx + Math.sin((u * Math.PI) / 2) * HAT.half;
+            const width = 1 + 3.2 * Math.cos((u * Math.PI) / 2);
+            let light = (k + line) % 2; // so le trên / dưới
+            if (band === "rib") light = k % 2;
+            if (band === "wave") light = (k + Math.abs(line - 2)) % 4 < 2;
+            if (band === "line") light = line === 0 || line === 4 ? 0 : 1;
+            v.fillStyle = light ? "#3d404d" : "#22242d";
+            v.fillRect(x - width / 2, y, width, 3);
+          }
+        }
+        v.fillStyle = "rgba(255,255,255,.12)"; // gờ sáng giữa các hàng
+        v.fillRect(60, top, 280, 1);
+      }
+
+      function drawHat() {
+        const done = rows === ROWS;
+        const spin = (needleX - LEFT) / 1400; // mũ xoay nhẹ theo tay kéo
+
+        if (v.canvas === vc) {
+          v.fillStyle = "rgba(48,42,36,.18)"; // bóng dưới mũ
+          v.beginPath();
+          v.ellipse(HAT.cx, 286, 145, 14, 0, 0, Math.PI * 2);
+          v.fill();
+        }
+
+        v.save();
+        hatPath();
+        v.clip(); // mọi nét vẽ sau chỉ hiện bên trong hình mũ
+        v.fillStyle = "#e9dfc8"; // khuôn mũ chưa đan
+        v.fillRect(60, 50, 280, 250);
+        v.strokeStyle = "rgba(40,30,22,.5)"; // các sợi dọc dày
+        v.lineWidth = 1.2;
+        for (let k = -20; k <= 20; k++) {
+          v.beginPath();
+          v.moveTo(HAT.cx + k * 3, 58);
+          v.quadraticCurveTo(HAT.cx + k * 6.6, 90, HAT.cx + k * 6.4, 290);
+          v.stroke();
+        }
+        for (let i = 0; i < rows; i++) drawRow(i, spin); // các hàng đã xong
+        if (!done) {
+          // Hàng đang đan: chỉ hiện phần kim đã đi qua
+          v.save();
+          v.beginPath();
+          const start = side === 1 ? LEFT : needleX;
+          const width = side === 1 ? needleX - LEFT : RIGHT - needleX;
+          v.rect(start, rowTop(rows), width, ROW_H);
+          v.clip();
+          drawRow(rows, spin);
+          v.restore();
+        }
+        if (done) {
+          v.fillStyle = "#14151b"; // lấp phần vành cong dưới cùng
+          v.fillRect(60, 279, 280, 20);
+        }
+        // Bóng hai bên để mũ trông tròn
+        const shade = v.createLinearGradient(75, 0, 325, 0);
+        shade.addColorStop(0, "rgba(0,0,0,.45)");
+        shade.addColorStop(0.4, "rgba(255,255,255,.06)");
+        shade.addColorStop(1, "rgba(0,0,0,.5)");
+        v.fillStyle = shade;
+        v.fillRect(60, 50, 280, 250);
+        v.restore();
+
+        v.strokeStyle = "#302a24";
+        v.lineWidth = 2;
+        hatPath();
+        v.stroke();
+      }
+
+      // Vẽ cây kim và đuôi chỉ lông ngựa; hướng mũi kim theo chiều đang đan
+      function drawNeedle(x, y, dir) {
+        v.save();
+        v.translate(x, y);
+        v.scale(dir, 1);
+        v.lineCap = "round";
+        v.strokeStyle = "#171411"; // sợi lông nối sau kim
+        v.lineWidth = 2.5;
+        v.beginPath();
+        v.moveTo(-42, 0);
+        v.bezierCurveTo(-62, 4, -54, 26, -78, 22);
+        v.stroke();
+        v.strokeStyle = "rgba(0,0,0,.35)"; // bóng kim
+        v.lineWidth = 8;
+        v.beginPath();
+        v.moveTo(-44, 3);
+        v.lineTo(10, 3);
+        v.stroke();
+        v.strokeStyle = "#e4e8ea"; // thân kim
+        v.lineWidth = 6;
+        v.beginPath();
+        v.moveTo(-44, 0);
+        v.lineTo(4, 0);
+        v.stroke();
+        v.fillStyle = "#e4e8ea"; // mũi nhọn
+        v.beginPath();
+        v.moveTo(3, -3);
+        v.lineTo(18, 0);
+        v.lineTo(3, 3);
+        v.fill();
+        v.fillStyle = "#59646b"; // lỗ kim
+        v.fillRect(-40, -1, 9, 2);
+        v.restore();
+      }
+
+      // Kính lúp: cho thấy sợi ngang luồn trên rồi dưới các sợi dọc
+      function drawLens() {
+        const done = rows === ROWS;
+        const t = done ? 1 : travel();
+        const parity = rows % 2; // hàng sau đan so le với hàng trước
+        const x0 = LENS.x - LENS.r;
+        v.save();
+        v.beginPath();
+        v.arc(LENS.x, LENS.y, LENS.r, 0, Math.PI * 2);
+        v.clip();
+        v.fillStyle = "#e9dfc8";
+        v.fillRect(x0, LENS.y - LENS.r, LENS.r * 2, LENS.r * 2);
+
+        const warpX = (k) => x0 + 20 + k * 27; // sợi dọc thứ k
+        const warp = (k, y, h) => {
+          v.fillStyle = "#8a6a48";
+          v.fillRect(warpX(k) - 5, y, 10, h);
+          v.fillStyle = "rgba(255,255,255,.3)";
+          v.fillRect(warpX(k) - 3, y, 2, h);
+        };
+        for (let k = 0; k < 6; k++) warp(k, LENS.y - LENS.r, LENS.r * 2);
+
+        // Một sợi ngang tại độ cao y, dài từ a đến b
+        const weft = (y, a, b, odd) => {
+          v.fillStyle = "#1d1f27";
+          v.fillRect(a, y - 7, b - a, 14);
+          v.fillStyle = "rgba(255,255,255,.18)";
+          v.fillRect(a, y - 4, b - a, 2);
+          for (let k = 0; k < 6; k++) {
+            // sợi dọc nằm đè lên = sợi ngang đang luồn DƯỚI
+            if ((k + odd) % 2 && warpX(k) > a && warpX(k) < b)
+              warp(k, y - 8, 16);
+          }
+        };
+        weft(LENS.y + 24, x0, x0 + LENS.r * 2, (parity + 1) % 2);
+        weft(LENS.y + 48, x0, x0 + LENS.r * 2, parity);
+        weft(LENS.y + 72, x0, x0 + LENS.r * 2, (parity + 1) % 2);
+
+        const tip = x0 + 12 + t * (LENS.r * 2 - 30); // mũi kim trong kính lúp
+        const y = LENS.y - 2;
+        if (done) weft(y, x0, x0 + LENS.r * 2, parity);
+        else {
+          if (side === 1) weft(y, x0, tip, parity);
+          else weft(y, x0 + LENS.r * 2 - (tip - x0), x0 + LENS.r * 2, parity);
+          const x = side === 1 ? tip : x0 + LENS.r * 2 - (tip - x0);
+          drawNeedle(x, y, side);
+        }
+        v.restore();
+
+        v.strokeStyle = "#805b38"; // khung và tay cầm kính lúp
+        v.lineWidth = 8;
+        v.beginPath();
+        v.arc(LENS.x, LENS.y, LENS.r + 3, 0, Math.PI * 2);
+        v.moveTo(LENS.x + 66, LENS.y + 66);
+        v.lineTo(LENS.x + 98, LENS.y + 98);
+        v.stroke();
+
+        // Chữ OVER / UNDER theo sợi dọc mà mũi kim đang đi qua
+        const lensX = side === 1 ? tip : x0 + LENS.r * 2 - (tip - x0);
+        const k = Math.max(0, Math.min(5, Math.round((lensX - x0 - 20) / 27)));
+        v.fillStyle = "#302a24";
+        v.textAlign = "center";
+        v.font = "600 18px 'Be Vietnam Pro', sans-serif";
+        v.fillText(
+          done ? "Tightly woven" : (k + parity) % 2 ? "Under ↓" : "Over ↑",
+          LENS.x - 14,
+          280,
+        );
+      }
+
+      function drawWeave(msg) {
+        v.clearRect(0, 0, 600, 340);
+        v.fillStyle = "#d8dccf";
+        v.fillRect(0, 0, 600, 340);
+        drawHat();
+
+        const done = rows === ROWS;
+        v.fillStyle = "#302a24";
+        v.textAlign = "center";
+        v.font = "15px 'Be Vietnam Pro', sans-serif";
+        v.fillText("Close-up", LENS.x, 42);
+        const band =
+          BANDS[FROM_TOP ? Math.min(rows, 9) : ROWS - 1 - Math.min(rows, 9)];
+        v.fillText(
+          done ? "Your finished hat" : `Now weaving: ${BAND_NAMES[band]}`,
+          HAT.cx,
+          32,
+        );
+
+        if (!done) {
+          const y = needleY();
+          v.strokeStyle = "#a64b35"; // đường nét đứt dẫn hướng kéo
+          v.lineWidth = 2.5;
+          v.setLineDash([7, 6]);
+          v.beginPath();
+          v.moveTo(needleX, y);
+          v.lineTo(side === 1 ? RIGHT : LEFT, y);
+          v.stroke();
+          v.setLineDash([]);
+          v.fillStyle = "#a64b35"; // vòng tròn đích
+          v.beginPath();
+          v.arc(side === 1 ? RIGHT + 14 : LEFT - 14, y, 8, 0, Math.PI * 2);
+          v.fill();
+          if (!holding) {
+            v.lineWidth = 2; // vòng tròn mời cầm kim
+            v.beginPath();
+            v.arc(needleX - side * 12, y, 30, 0, Math.PI * 2);
+            v.stroke();
+          }
+          drawNeedle(needleX, y, side);
+        }
+        drawLens();
+
+        $("#weaveProgress").value = rows;
+        $("#weaveCount").textContent =
+          `${String(rows).padStart(2, "0")} / ${ROWS}`;
+        if (msg) $("#vMsg").textContent = msg;
+      }
+
+      // Xong một lượt: thêm một hàng và đổi chiều kim
+      function finishPass() {
+        rows++;
+        needleX = side === 1 ? RIGHT : LEFT;
+        side = -side;
+        if (rows === ROWS) {
+          holding = false;
+          $("#vNext").hidden = false; // đan xong: hiện nút sang bước tiếp
+          drawWeave("Well done! You have woven the whole hat.");
+        } else {
+          drawWeave(
+            `Row ${rows} of ${ROWS} done. Now pull the needle back ${side === 1 ? "to the right →" : "to the left ←"}`,
+          );
+        }
+      }
+      vc.onpointerdown = (e) => {
+        if (rows === ROWS) return;
+        const p = point(e, vc);
+        // cầm được kim khi bấm gần cây kim
+        holding = near(p, { x: needleX - side * 12, y: needleY() }, 55);
+        if (!holding)
+          return drawWeave("Grab the needle inside the red circle.");
+        e.preventDefault();
+        vc.setPointerCapture(e.pointerId);
+        drawWeave("Drag the needle across to the red dot.");
+      };
+      vc.onpointermove = (e) => {
+        if (!holding) return;
+        const x = Math.max(LEFT, Math.min(RIGHT, point(e, vc).x));
+        // kim chỉ tiến theo chiều đang đan, không tháo mũi đã đan
+        needleX = side === 1 ? Math.max(needleX, x) : Math.min(needleX, x);
+        if (travel() >= 0.98) finishPass();
+        else drawWeave();
+      };
+      vc.onpointerup = vc.onpointercancel = () => {
+        holding = false;
+        drawWeave();
+      };
+      // Bàn phím: mũi tên trái / phải đan một hàng
+      vc.tabIndex = 0;
+      vc.onkeydown = (e) => {
+        const key = side === 1 ? "ArrowRight" : "ArrowLeft";
+        if (e.key !== key || rows === ROWS) return;
+        e.preventDefault();
+        finishPass();
+      };
+      function resetWeave() {
+        rows = 0;
+        side = 1;
+        needleX = LEFT;
+        holding = false;
+        $("#vNext").hidden = true;
+        drawWeave(
+          "Grab the needle and drag it back and forth to weave the hat.",
+        );
+      }
+      $("#vReset").onclick = resetWeave;
+      resetWeave();
+
+      // ===== GAME bước 5: nhuộm chàm chiếc mũ vừa đan =====
+      const ic = $("#indigoGame"),
+        indigo = ic.getContext("2d"),
+        indigoMessage = $("#iMsg"),
+        indigoAction = $("#iAction");
+      const IDPR = Math.min(2, devicePixelRatio || 1);
+      ic.width = 600 * IDPR;
+      ic.height = 340 * IDPR;
+      ic.style.touchAction = "none";
+      const POT = { x: 290, y: 190 }, // tâm miệng nồi
+        STAND = { x: 508, y: 205 }, // giá gỗ đặt mũ
+        HW = 140, // bề rộng và cao của ảnh mũ trong cảnh
+        HH = 127;
+      // 0: mũ trên giá, 2: đang luộc, 3: chờ vớt, 4: hoàn thiện
+      let indigoStage, boilStarted, boilTimer, doneAt;
+      let hat, hatGrab, hatRaw, hatDyed;
+
+      // Chụp lại đúng chiếc mũ của bước 4 (đã đan đủ hàng) thành ảnh nền trong suốt
+      function snapshotHat() {
+        const c = document.createElement("canvas");
+        c.width = 540;
+        c.height = 490;
+        const keep = [v, rows, needleX, side];
+        v = c.getContext("2d");
+        v.setTransform(2, 0, 0, 2, -130, -100);
+        rows = ROWS;
+        needleX = LEFT;
+        side = 1;
+        drawHat();
+        [v, rows, needleX, side] = keep;
+        return c;
+      }
+      // phủ màu chỉ lên phần có mũ
+      function tintHat(src, color, gloss) {
+        const c = document.createElement("canvas");
+        c.width = src.width;
+        c.height = src.height;
+        const x = c.getContext("2d");
+        x.drawImage(src, 0, 0);
+        x.globalCompositeOperation = "source-atop";
+        x.fillStyle = color;
+        x.fillRect(0, 0, c.width, c.height);
+        if (gloss) {
+          const q = x.createLinearGradient(0, 0, c.width, 0);
+          q.addColorStop(0.2, "rgba(90,130,210,0)");
+          q.addColorStop(0.34, "rgba(120,160,235,.3)");
+          q.addColorStop(0.5, "rgba(90,130,210,0)");
+          x.fillStyle = q;
+          x.fillRect(0, 0, c.width, c.height);
+        }
+        return c;
+      }
+
+      const iOval = (x, y, rx, ry, fill, from = 0, to = Math.PI * 2) => {
+        indigo.beginPath();
+        indigo.ellipse(x, y, rx, ry, 0, from, to);
+        if (fill) {
+          indigo.fillStyle = fill;
+          indigo.fill();
+        }
+      };
+      const iGrad = (x0, x1, stops) => {
+        const q = indigo.createLinearGradient(x0, 0, x1, 0);
+        stops.forEach((c, i) => q.addColorStop(i / (stops.length - 1), c));
+        return q;
+      };
+      function leaf(x, y, len, ang, color) {
+        indigo.save();
+        indigo.translate(x, y);
+        indigo.rotate(ang);
+        indigo.fillStyle = color;
+        indigo.beginPath();
+        indigo.moveTo(0, 0);
+        indigo.quadraticCurveTo(len * 0.45, -len * 0.38, len, 0);
+        indigo.quadraticCurveTo(len * 0.45, len * 0.38, 0, 0);
+        indigo.fill();
+        indigo.strokeStyle = "rgba(210,235,190,.55)"; // gân lá
+        indigo.lineWidth = 0.9;
+        indigo.beginPath();
+        indigo.moveTo(0, 0);
+        indigo.lineTo(len * 0.9, 0);
+        for (let i = 1; i < 4; i++) {
+          indigo.moveTo(len * i * 0.22, 0);
+          indigo.lineTo(len * (i * 0.22 + 0.14), -len * 0.12);
+          indigo.moveTo(len * i * 0.22, 0);
+          indigo.lineTo(len * (i * 0.22 + 0.14), len * 0.12);
+        }
+        indigo.stroke();
+        indigo.restore();
+      }
+      function drawFire(t) {
+        iOval(POT.x, 312, 100, 16, "rgba(255,140,30,.28)");
+        [
+          [-60, 0],
+          [-32, 1],
+          [-6, 2],
+          [22, 3],
+          [50, 4],
+        ].forEach(([dx, i]) => {
+          const flick =
+            indigoStage === 4 ? 0.5 : 1 + Math.sin(t / 90 + i * 2) * 0.2;
+          [
+            ["#d9481c", 13, 40],
+            ["#f59a23", 9, 29],
+            ["#ffe27a", 5, 17],
+          ].forEach(([c, w0, h]) => {
+            const x = POT.x + dx + 4,
+              top = 316 - h * flick;
+            indigo.fillStyle = c;
+            indigo.beginPath();
+            indigo.moveTo(x - w0, 316);
+            indigo.quadraticCurveTo(
+              x - w0,
+              316 - h * 0.45,
+              x + Math.sin(t / 130 + i) * 4,
+              top,
+            );
+            indigo.quadraticCurveTo(x + w0, 316 - h * 0.45, x + w0, 316);
+            indigo.fill();
+          });
+        });
+        indigo.lineCap = "round"; // củi
+        [
+          [190, 322, 290, 308],
+          [390, 322, 292, 309],
+          [230, 326, 340, 318],
+        ].forEach(([x0, y0, x1, y1]) => {
+          indigo.strokeStyle = "#4b2b17";
+          indigo.lineWidth = 12;
+          indigo.beginPath();
+          indigo.moveTo(x0, y0);
+          indigo.lineTo(x1, y1);
+          indigo.stroke();
+          indigo.strokeStyle = "rgba(255,190,120,.25)";
+          indigo.lineWidth = 3;
+          indigo.stroke();
+        });
+      }
+      // ảnh mũ đặt tâm tại (x, y)
+      const putHat = (img, x, y, k = 1) =>
+        indigo.drawImage(
+          img,
+          x - (HW * k) / 2,
+          y - (HH * k) / 2,
+          HW * k,
+          HH * k,
+        );
+
+      // ----- Trang trí mũ: viền thêu, đồng bạc, quả bông, tua chỉ màu -----
+      let decoCanvas,
+        decoStart = 0; // 0 = chưa trang trí
+      // p = tiến độ 0..1: các món trang trí lần lượt hiện ra
+      function paintDeco(p) {
+        decoCanvas ||= Object.assign(document.createElement("canvas"), {
+          width: 760,
+          height: 660,
+        });
+        const d = decoCanvas.getContext("2d");
+        d.clearRect(0, 0, 760, 660);
+        let seed = 21;
+        const R = (a, b) =>
+          a + (b - a) * ((seed = (seed * 16807) % 2147483647) / 2147483647);
+        const part = (from, to) =>
+          Math.min(1, Math.max(0, (p - from) / (to - from)));
+        const line = (pts, color, width) => {
+          d.strokeStyle = color;
+          d.lineWidth = width;
+          d.lineCap = "round";
+          d.beginPath();
+          d.moveTo(...pts[0]);
+          d.bezierCurveTo(...pts[1], ...pts[2], ...pts[3]);
+          d.stroke();
+        };
+        const colors = [
+          "#e6377f",
+          "#2fbf71",
+          "#f4d03f",
+          "#2d6fd6",
+          "#f27b35",
+          "#8e44ad",
+          "#f5f0e6",
+          "#19b5c4",
+        ];
+
+        // tua chỉ màu rủ bên phải (nằm sau mũ)
+        const tassel = part(0.7, 1);
+        for (let i = 0; i < 46; i++) {
+          const y = R(190, 330),
+            ex = R(650, 750),
+            ey = y + R(60, 260),
+            c = colors[i % colors.length];
+          if (tassel > 0)
+            line(
+              [
+                [570, y],
+                [570 + 110 * tassel, y - 30],
+                [570 + (ex - 570) * tassel, y + 30 * tassel],
+                [570 + (ex - 570) * tassel, y + (ey - y) * tassel],
+              ],
+              c,
+              R(3, 6),
+            );
+          else R(3, 6);
+        }
+
+        d.drawImage(hatDyed, 90, 140);
+
+        // các dải thêu quanh vành, cong theo thân mũ
+        const band = part(0, 0.35);
+        d.save();
+        d.beginPath();
+        d.rect(100, 0, 520 * band, 660);
+        d.clip();
+        const curve = (y, color, width) =>
+          line(
+            [
+              [115, y],
+              [250, y + 34],
+              [470, y + 34],
+              [605, y],
+            ],
+            color,
+            width,
+          );
+        const at = (x, y) => y + 25 * (1 - ((x - 360) / 245) ** 2); // độ cong tại x
+        curve(455, "#10131f", 120);
+        curve(402, "#f4f1ea", 6);
+        curve(424, "#3aa856", 5);
+        for (let x = 118, i = 0; x < 604; x += 14, i++) {
+          // răng cưa vàng và tím
+          d.fillStyle = i % 2 ? "#f4d03f" : "#b063c9";
+          d.beginPath();
+          d.moveTo(x, at(x, 410));
+          d.lineTo(x + 7, at(x + 7, 424));
+          d.lineTo(x + 14, at(x + 14, 410));
+          d.fill();
+        }
+        curve(442, "#e0558b", 14);
+        curve(442, "#ffd9e6", 3);
+        curve(470, "#1f2f6b", 30);
+        for (let x = 124, i = 0; x < 600; x += 17, i++) {
+          // mũi thêu chữ thập trên nền xanh
+          const y = at(x, 470);
+          d.strokeStyle = i % 4 === 0 ? "#f4f1ea" : "#7fa7e8";
+          d.lineWidth = 2.5;
+          d.beginPath();
+          d.moveTo(x - 5, y - 6);
+          d.lineTo(x + 5, y + 6);
+          d.moveTo(x + 5, y - 6);
+          d.lineTo(x - 5, y + 6);
+          d.stroke();
+          if (i % 4 === 0) {
+            d.fillStyle = "#f4f1ea";
+            d.fillRect(x - 6, y - 7, 12, 14);
+          }
+        }
+        curve(498, "#e0558b", 13);
+        curve(514, "#f4f1ea", 7);
+        for (let x = 118; x < 604; x += 9) {
+          d.fillStyle = x % 2 ? "#2d6fd6" : "#3aa856";
+          d.fillRect(x, at(x, 523), 6, 9);
+        }
+        d.restore();
+
+        // ba đồng bạc
+        [220, 360, 500].forEach((x, i) => {
+          const k = part(0.3 + i * 0.08, 0.42 + i * 0.08);
+          if (!k) return;
+          const y = at(x, 340),
+            r = 58 * k * (i === 1 ? 1 : 0.94);
+          d.fillStyle = "rgba(0,0,0,.45)";
+          d.beginPath();
+          d.arc(x + 4, y + 7, r, 0, Math.PI * 2);
+          d.fill();
+          const q = d.createRadialGradient(
+            x - r * 0.35,
+            y - r * 0.4,
+            2,
+            x,
+            y,
+            r,
+          );
+          q.addColorStop(0, "#ffffff");
+          q.addColorStop(0.55, "#c3c8cc");
+          q.addColorStop(1, "#6f777e");
+          d.fillStyle = q;
+          d.beginPath();
+          d.arc(x, y, r, 0, Math.PI * 2);
+          d.fill();
+          d.strokeStyle = "rgba(70,78,88,.75)";
+          d.lineWidth = 2;
+          [0.86, 0.45].forEach((f) => {
+            d.beginPath();
+            d.arc(x, y, r * f, 0, Math.PI * 2);
+            d.stroke();
+          });
+          for (let j = 0; j < 24; j++) {
+            const a = (j / 24) * Math.PI * 2;
+            d.beginPath();
+            d.arc(
+              x + Math.cos(a) * r * 0.72,
+              y + Math.sin(a) * r * 0.72,
+              2,
+              0,
+              Math.PI * 2,
+            );
+            d.stroke();
+          }
+          for (let j = 0; j < 8; j++) {
+            const a = (j / 8) * Math.PI * 2;
+            d.beginPath();
+            d.moveTo(x, y);
+            d.lineTo(x + Math.cos(a) * r * 0.38, y + Math.sin(a) * r * 0.38);
+            d.stroke();
+          }
+        });
+
+        // quả bông len trên đỉnh mũ
+        const poms = [
+          [150, 205, "#2d6fd6"],
+          [200, 165, "#2fbf71"],
+          [265, 140, "#8e44ad"],
+          [455, 135, "#1a1a22"],
+          [520, 165, "#2d6fd6"],
+          [575, 210, "#f4d03f"],
+          [330, 125, "#f5f0e6"],
+          [400, 150, "#e6377f"],
+          [170, 260, "#f4d03f"],
+          [240, 205, "#1a1a22"],
+          [325, 195, "#e6377f"],
+          [495, 220, "#f27b35"],
+        ];
+        poms.forEach(([x, y, color], i) => {
+          const k = part(0.5 + i * 0.022, 0.62 + i * 0.022);
+          for (let j = 0; j < 150; j++) {
+            const a = R(0, Math.PI * 2),
+              len = R(28, 62),
+              bend = R(-0.35, 0.35),
+              pick = R(0, 1);
+            if (!k) continue;
+            const c = pick < 0.14 ? colors[(i + 3) % colors.length] : color,
+              ex = x + Math.cos(a) * len * k,
+              ey = y + Math.sin(a) * len * 0.85 * k;
+            line(
+              [
+                [x, y],
+                [
+                  x + Math.cos(a + bend) * len * 0.4 * k,
+                  y + Math.sin(a + bend) * len * 0.4 * k,
+                ],
+                [ex, ey],
+                [ex, ey],
+              ],
+              c,
+              4.5,
+            );
+            if (j % 3 === 0)
+              line(
+                [
+                  [x, y],
+                  [x, y],
+                  [ex, ey - 2],
+                  [ex, ey - 2],
+                ],
+                "rgba(255,255,255,.25)",
+                1.2,
+              );
+          }
+        });
+      }
+      function drawDecoCloseUp(t) {
+        const p = calm ? 1 : Math.min(1, (t - decoStart) / 2200);
+        paintDeco(p);
+        indigo.fillStyle = "rgba(30,34,28,.72)"; // làm tối cảnh phía sau
+        indigo.fillRect(0, 0, 600, 340);
+        const glow = indigo.createRadialGradient(300, 180, 30, 300, 180, 220);
+        glow.addColorStop(0, "rgba(255,225,140,.6)");
+        glow.addColorStop(1, "rgba(255,225,140,0)");
+        indigo.fillStyle = glow;
+        indigo.fillRect(0, 0, 600, 340);
+        indigo.drawImage(decoCanvas, 300 - 190, 2, 380, 330);
+      }
+      function decorateHat() {
+        decoStart = performance.now();
+        doneAt = decoStart; // pháo giấy bắt đầu từ lúc trang trí
+        $("#iDecor").hidden = true;
+        $("#iNext").hidden = false;
+        indigoMessage.textContent =
+          "Beautiful! Embroidered bands, silver coins and colourful tassels complete the hat.";
+        if (!indigoLoop) indigoLoop = requestAnimationFrame(animateIndigo);
+      }
+      $("#iDecor").onclick = decorateHat;
+
+      function drawIndigo(t = performance.now()) {
+        const g = indigo;
+        g.setTransform(IDPR, 0, 0, IDPR, 0, 0);
+        const wall = g.createLinearGradient(0, 0, 0, 270);
+        wall.addColorStop(0, "#c9cfc0");
+        wall.addColorStop(1, "#e3e0cd");
+        g.fillStyle = wall;
+        g.fillRect(0, 0, 600, 340);
+        g.fillStyle = "#9b8662"; // nền đất
+        g.fillRect(0, 270, 600, 70);
+        g.fillStyle = "rgba(70,50,30,.25)";
+        for (let i = 0; i < 90; i++)
+          g.fillRect((i * 97) % 600, 274 + ((i * 41) % 64), 3, 2);
+
+        const boil =
+          indigoStage === 2
+            ? Math.min(1, (t - boilStarted) / 5000)
+            : indigoStage > 2
+              ? 1
+              : 0;
+
+        // bó lá chàm trong rổ
+        iOval(88, 296, 66, 10, "rgba(50,35,20,.3)");
+        for (let i = 0; i < 34; i++)
+          leaf(
+            88 + Math.sin(i * 7) * 26,
+            258 - (i % 5) * 5,
+            30 + (i % 3) * 8,
+            -Math.PI / 2 + Math.sin(i * 2.3) * 1.35,
+            ["#2f5e3b", "#3f7a48", "#528d55"][i % 3],
+          );
+        g.fillStyle = iGrad(34, 142, ["#7a5128", "#c49456", "#6b4522"]);
+        g.beginPath();
+        g.moveTo(34, 248);
+        g.lineTo(142, 248);
+        g.lineTo(126, 298);
+        g.lineTo(50, 298);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = "rgba(60,35,15,.55)";
+        g.lineWidth = 2;
+        for (let y = 256; y < 296; y += 8) {
+          g.beginPath();
+          g.moveTo(38 + (y - 248) * 0.3, y);
+          g.lineTo(138 - (y - 248) * 0.3, y);
+          g.stroke();
+        }
+
+        // giá gỗ đặt mũ
+        iOval(STAND.x, 296, 70, 9, "rgba(50,35,20,.3)");
+        g.fillStyle = "#6d4727";
+        g.fillRect(STAND.x - 46, 272, 10, 24);
+        g.fillRect(STAND.x + 36, 272, 10, 24);
+        g.fillStyle = iGrad(STAND.x - 66, STAND.x + 66, [
+          "#8b5d34",
+          "#c4925a",
+          "#7a4f2b",
+        ]);
+        g.fillRect(STAND.x - 66, 264, 132, 12);
+
+        // đá kê, củi lửa, thân nồi gang
+        [
+          [190, 300],
+          [390, 300],
+        ].forEach(([x, y]) => iOval(x, y, 26, 18, "#6f6b62"));
+        drawFire(calm ? 0 : t);
+        const body = new Path2D();
+        body.moveTo(POT.x - 115, POT.y);
+        body.bezierCurveTo(POT.x - 128, 258, POT.x - 80, 298, POT.x, 298);
+        body.bezierCurveTo(
+          POT.x + 80,
+          298,
+          POT.x + 128,
+          258,
+          POT.x + 115,
+          POT.y,
+        );
+        body.closePath();
+        g.fillStyle = iGrad(POT.x - 120, POT.x + 120, [
+          "#14171a",
+          "#4a525a",
+          "#2b3036",
+          "#0c0e10",
+        ]);
+        g.fill(body);
+        g.strokeStyle = "rgba(255,255,255,.18)";
+        g.lineWidth = 5;
+        g.beginPath();
+        g.moveTo(POT.x - 92, 212);
+        g.quadraticCurveTo(POT.x - 90, 256, POT.x - 55, 278);
+        g.stroke();
+        g.strokeStyle = "#23272b"; // hai quai
+        g.lineWidth = 9;
+        [-1, 1].forEach((d) => {
+          g.beginPath();
+          g.ellipse(POT.x + d * 122, 214, 13, 18, 0, 0, Math.PI * 2);
+          g.stroke();
+        });
+
+        // miệng nồi và nước chàm (đậm dần khi luộc)
+        iOval(
+          POT.x,
+          POT.y,
+          122,
+          34,
+          iGrad(168, 412, ["#3a4148", "#88939c", "#1d2126"]),
+        );
+        const water = g.createRadialGradient(
+          POT.x - 30,
+          POT.y - 6,
+          4,
+          POT.x,
+          POT.y,
+          118,
+        );
+        water.addColorStop(0, "#4d73a8");
+        water.addColorStop(0.5, "#243f72");
+        water.addColorStop(1, "#0e1a3a");
+        iOval(POT.x, POT.y + 2, 111, 27, water);
+        g.lineWidth = 1.4;
+        for (let i = 0; i < 3; i++) {
+          g.strokeStyle = `rgba(190,215,255,${0.35 - i * 0.09})`;
+          iOval(
+            POT.x,
+            POT.y + 3,
+            40 + i * 27 + Math.sin(t / 300 + i) * 3,
+            8 + i * 7,
+          );
+          g.stroke();
+        }
+        [
+          [-80, 2],
+          [-58, 13],
+          [72, -4],
+          [88, 9],
+          [30, 19],
+        ].forEach(([dx, dy], i) =>
+          leaf(
+            POT.x + dx,
+            POT.y + dy + Math.sin(t / 260 + i) * 1.5,
+            22,
+            i * 1.9,
+            "#35603f",
+          ),
+        );
+
+        // chiếc mũ
+        const dyed = indigoStage >= 3 || (indigoStage === 2 && boil > 0.5);
+        const inPot = Math.abs(hat.x - POT.x) < 110 && hat.y + HH / 2 > POT.y;
+        g.save();
+        if (inPot && indigoStage < 4) {
+          const clip = new Path2D(); // phần dưới mặt nước bị che đi
+          clip.moveTo(0, 0);
+          clip.lineTo(600, 0);
+          clip.lineTo(600, POT.y + 4);
+          clip.lineTo(POT.x + 111, POT.y + 4);
+          clip.ellipse(POT.x, POT.y + 4, 111, 25, 0, 0, Math.PI);
+          clip.lineTo(0, POT.y + 4);
+          clip.closePath();
+          g.clip(clip);
+        }
+        let y = hat.y;
+        if (indigoStage === 2) y += Math.sin(t / 220) * 4;
+        if (indigoStage === 4) {
+          // hào quang quanh mũ hoàn thiện
+          const glow = g.createRadialGradient(hat.x, y, 20, hat.x, y, 105);
+          glow.addColorStop(0, "rgba(255,225,130,.85)");
+          glow.addColorStop(1, "rgba(255,225,130,0)");
+          iOval(hat.x, y, 105, 105, glow);
+        }
+        putHat(dyed ? hatDyed : hatRaw, hat.x, y);
+        g.restore();
+        if (inPot && indigoStage < 4) {
+          g.strokeStyle = "rgba(170,200,255,.75)"; // gợn nước quanh mũ
+          g.lineWidth = 2;
+          iOval(hat.x, POT.y + 5, HW / 2 - 4, 8, null, 0, Math.PI);
+          g.stroke();
+        }
+        // vành nồi phía trước
+        g.strokeStyle = iGrad(168, 412, ["#4a525a", "#b7c0c8", "#2b3036"]);
+        g.lineWidth = 7;
+        iOval(POT.x, POT.y + 1, 117, 31, null, 0.05, Math.PI - 0.05);
+        g.stroke();
+
+        // nước nhỏ giọt khi vừa vớt lên
+        if (indigoStage === 3 && hatGrab && hat.y + HH / 2 < POT.y + 30)
+          for (let i = 0; i < 7; i++) {
+            const k = (t / 500 + i * 0.37) % 1;
+            iOval(
+              hat.x - 52 + i * 17,
+              hat.y + HH / 2 - 8 + k * 55,
+              2,
+              4,
+              "rgba(30,55,115,.85)",
+            );
+          }
+        // bọt và hơi nước
+        if (indigoStage === 2 || indigoStage === 3) {
+          for (let i = 0; i < 16; i++) {
+            const k = (t / 420 + i * 0.173) % 1;
+            g.strokeStyle = `rgba(200,220,255,${0.9 - k})`;
+            g.lineWidth = 1.3;
+            iOval(
+              POT.x - 95 + ((i * 53) % 190),
+              POT.y + 12 - k * 12,
+              1 + k * 5,
+              1 + k * 4,
+            );
+            g.stroke();
+          }
+          for (let i = 0; i < 9; i++) {
+            const k = (t / 2200 + i * 0.111) % 1,
+              x = POT.x - 70 + ((i * 47) % 140) + Math.sin(k * 6 + i) * 12,
+              sy = POT.y - 10 - k * 140,
+              r = 10 + k * 22;
+            const steam = g.createRadialGradient(x, sy, 0, x, sy, r);
+            steam.addColorStop(0, `rgba(255,255,255,${0.42 * (1 - k)})`);
+            steam.addColorStop(1, "rgba(255,255,255,0)");
+            iOval(x, sy, r, r, steam);
+          }
+        }
+        g.fillStyle = "#302a24";
+        g.textAlign = "center";
+        g.font = "600 14px 'Be Vietnam Pro', sans-serif";
+        g.fillText("Indigo leaves", 88, 320);
+        if (indigoStage === 0) g.fillText("Your woven hat", STAND.x, 320);
+        if (indigoStage === 2) {
+          g.fillStyle = "rgba(48,42,36,.25)";
+          g.fillRect(190, 22, 200, 8);
+          g.fillStyle = "#29483f";
+          g.fillRect(190, 22, 200 * boil, 8);
+          g.fillStyle = "#302a24";
+          g.fillText(
+            `Soaking and dyeing · ${Math.round(boil * 100)}%`,
+            290,
+            48,
+          );
+        }
+        if (indigoStage === 4) g.fillText("Finished hat", STAND.x, 320);
+        // mũi tên gợi ý thao tác
+        if ((indigoStage === 0 || indigoStage === 3) && !hatGrab) {
+          const bob = calm ? 0 : Math.sin(t / 250) * 4;
+          g.strokeStyle = "#a64b35";
+          g.lineWidth = 3;
+          g.setLineDash([7, 6]);
+          g.beginPath();
+          if (indigoStage === 0) {
+            g.moveTo(STAND.x - 30, 135);
+            g.quadraticCurveTo(410, 60 + bob, POT.x + 25, 130 + bob);
+          } else {
+            g.moveTo(POT.x, 125);
+            g.lineTo(POT.x, 55 + bob);
+          }
+          g.stroke();
+          g.setLineDash([]);
+          const [ax, ay, a] =
+            indigoStage === 0
+              ? [POT.x + 25, 130 + bob, 2.45]
+              : [POT.x, 55 + bob, -Math.PI / 2];
+          g.fillStyle = "#a64b35";
+          g.beginPath();
+          g.moveTo(ax + Math.cos(a) * 11, ay + Math.sin(a) * 11);
+          g.lineTo(ax + Math.cos(a + 2.4) * 10, ay + Math.sin(a + 2.4) * 10);
+          g.lineTo(ax + Math.cos(a - 2.4) * 10, ay + Math.sin(a - 2.4) * 10);
+          g.fill();
+        }
+        if (decoStart) {
+          drawDecoCloseUp(t);
+          const age = (t - doneAt) / 1000;
+          for (let i = 0; i < 70; i++) {
+            const py = -20 + ((age * (60 + (i % 7) * 18) + i * 37) % 380);
+            if (age < 5 && !calm) {
+              g.fillStyle = `hsl(${(i * 47) % 360},75%,55%)`;
+              g.fillRect(
+                ((i * 83) % 600) + Math.sin(age * 3 + i) * 10,
+                py,
+                5,
+                8,
+              );
+            }
+          }
+        }
+      }
+
+      // vòng lặp hoạt hình: chỉ chạy khi khung game đang hiện trên màn hình
+      let indigoVisible = false,
+        indigoLoop = 0;
+      function animateIndigo(t) {
+        drawIndigo(t);
+        indigoLoop =
+          indigoVisible && !calm ? requestAnimationFrame(animateIndigo) : 0;
+      }
+      new IntersectionObserver((list) => {
+        indigoVisible = list[list.length - 1].isIntersecting;
+        if (indigoVisible && !indigoLoop)
+          indigoLoop = requestAnimationFrame(animateIndigo);
+      }).observe(ic);
+
+      function dropHat() {
+        indigoStage = 2;
+        hat = { x: POT.x, y: POT.y + 25 }; // chỉ còn nhô phần đỉnh
+        boilStarted = performance.now();
+        indigoMessage.textContent =
+          "The hat is soaking in boiling indigo water. Traditionally this takes more than an hour.";
+        indigoAction.disabled = true;
+        boilTimer = setTimeout(finishBoil, 5100);
+        drawIndigo();
+      }
+      function finishBoil() {
+        if (indigoStage !== 2) return;
+        indigoStage = 3;
+        indigoMessage.textContent =
+          "Dyeing is complete. Drag the hat up out of the pot.";
+        indigoAction.textContent = "Lift finished hat";
+        indigoAction.disabled = false;
+        drawIndigo();
+      }
+      function liftHat() {
+        indigoStage = 4;
+        hat = { x: STAND.x, y: 264 - HH / 2 + 6 };
+        doneAt = performance.now();
+        indigoMessage.textContent =
+          "Finished! The indigo deepens the black colour and helps preserve the hat’s shape.";
+        indigoAction.hidden = true;
+        indigoMessage.textContent =
+          "The hat is dyed. Now add the finishing decorations.";
+        $("#iDecor").hidden = false; // phải trang trí xong mới hoàn thành
+        drawIndigo();
+      }
+      function resetIndigo() {
+        clearTimeout(boilTimer);
+        decoStart = 0;
+        $("#iDecor").hidden = true;
+        const snap = snapshotHat();
+        hatRaw = tintHat(snap, "rgba(150,115,75,.38)"); // mũ mộc trước khi nhuộm
+        hatDyed = tintHat(snap, "rgba(4,9,36,.45)", true); // đen chàm, ánh xanh
+        indigoStage = 0;
+        hatGrab = null;
+        hat = { x: STAND.x, y: 264 - HH / 2 + 6 };
+        $("#iNext").hidden = true;
+        indigoMessage.textContent =
+          "Drag your woven hat into the pot of indigo leaf water.";
+        indigoAction.textContent = "Place hat in pot";
+        indigoAction.hidden = false;
+        indigoAction.disabled = false;
+        drawIndigo();
+      }
+
+      ic.onpointerdown = (e) => {
+        if (indigoStage !== 0 && indigoStage !== 3) return;
+        const p = point(e, ic);
+        const target = indigoStage === 0 ? hat : { x: POT.x, y: 165 };
+        if (!near(p, target, 85)) return;
+        hatGrab = { x: p.x - hat.x, y: p.y - hat.y };
+        e.preventDefault();
+        ic.setPointerCapture(e.pointerId);
+        drawIndigo();
+      };
+      ic.onpointermove = (e) => {
+        if (!hatGrab) return;
+        const p = point(e, ic);
+        hat = { x: p.x - hatGrab.x, y: p.y - hatGrab.y };
+        if (indigoStage === 3) {
+          hat.x = POT.x;
+          hat.y = Math.min(POT.y + 25, hat.y);
+        }
+        drawIndigo();
+      };
+      ic.onpointerup = ic.onpointercancel = () => {
+        if (!hatGrab) return;
+        hatGrab = null;
+        if (indigoStage === 0) {
+          if (Math.abs(hat.x - POT.x) < 90 && hat.y < POT.y + 50 && hat.y > 40)
+            return dropHat();
+          hat = { x: STAND.x, y: 264 - HH / 2 + 6 };
+        } else {
+          if (hat.y < 120) return liftHat();
+          hat.y = POT.y + 25;
+        }
+        drawIndigo();
+      };
+      // nút bấm: cách thay thế cho kéo thả
+      indigoAction.onclick = () => {
+        if (indigoStage === 0) dropHat();
+        else if (indigoStage === 3) liftHat();
+      };
+      $("#iReset").onclick = resetIndigo;
+      resetIndigo();
+
+      // Ảnh mũ hoàn thiện ở màn hình chúc mừng
+      function drawDoneHat() {
+        const c = $("#doneHat"),
+          x = c.getContext("2d");
+        x.clearRect(0, 0, c.width, c.height);
+        const glow = x.createRadialGradient(360, 290, 30, 360, 290, 290);
+        glow.addColorStop(0, "rgba(255,222,120,.95)");
+        glow.addColorStop(1, "rgba(255,222,120,0)");
+        x.fillStyle = glow;
+        x.fillRect(0, 0, c.width, c.height);
+        x.fillStyle = "rgba(255,200,80,.22)"; // tia sáng
+        for (let i = 0; i < 16; i++) {
+          x.beginPath();
+          x.moveTo(360, 290);
+          x.arc(360, 290, 265, (i * Math.PI) / 8, (i * Math.PI) / 8 + 0.16);
+          x.fill();
+        }
+        x.fillStyle = "rgba(60,40,20,.3)";
+        x.beginPath();
+        x.ellipse(360, 500, 210, 22, 0, 0, Math.PI * 2);
+        x.fill();
+        paintDeco(1);
+        x.drawImage(decoCanvas, 45, 5, 631, 548);
+      }
+
+      // Quiz cuối bài: chọn một đáp án rồi bấm Submit
+      $("#iqSubmit").onclick = () => {
+        const pick = document.querySelector('input[name="stage"]:checked');
+        $("#answer").textContent = pick
+          ? `You chose: ${pick.value}. Thank you for sharing your view!`
+          : "Please choose an option first.";
+      };
+
+      let reportedHeight = 0;
+      const reportHeight = () => {
+        const end = document.querySelector(".iq-sec"); // section cuối trang
+        if (!end) return;
+        const height = Math.ceil(end.getBoundingClientRect().bottom + scrollY);
+        if (Math.abs(height - reportedHeight) < 2) return;
+        reportedHeight = height;
+        window.parent.postMessage({ type: "resize", height }, "*");
+      };
+      new ResizeObserver(reportHeight).observe(document.body);
+      addEventListener("load", reportHeight);
+      addEventListener("resize", reportHeight);
+      setTimeout(reportHeight, 1500);
+      setTimeout(reportHeight, 4000); // chờ ảnh và font tải xong
+
+      // ===== Đàn ngựa phi bằng ảnh GIF =====
+      // Muốn dùng GIF gốc nét hơn: tải lên Wix Media rồi dán link vào đây. Đổi GIF khác thì thay link này.
+      const HORSE_GIF_URL =
+        "https://static.wixstatic.com/media/e68ec3_61aff9397e544762b85e52b91e09cf75~mv2.gif";
+
+      (() => {
+        const herd = $("#herd"),
+          calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // chấp nhận cả link dạng wix:image://
+        const url = HORSE_GIF_URL.startsWith("wix:image://v1/")
+          ? "https://static.wixstatic.com/media/" +
+            HORSE_GIF_URL.slice(15).split("/")[0]
+          : HORSE_GIF_URL;
+
+        // x: vị trí xuất phát (0..1), size: cỡ so với khung, feet: chân cách đáy, v: tốc độ (px/giây)
+        const GROUPS = [
+          // xếp từ xa đến gần
+          { x: 0.1, size: 0.62, feet: 0.46, v: 72, far: true },
+          { x: 0.62, size: 0.68, feet: 0.4, v: 80, far: true },
+          { x: 0.36, size: 0.95, feet: 0.22, v: 112 },
+          { x: 0.86, size: 1.05, feet: 0.14, v: 128 },
+          { x: 0.04, size: 1.18, feet: 0.05, v: 150 },
+        ];
+
+        const horses = GROUPS.map((g) => {
+          const img = new Image();
+          img.alt = "";
+          img.onerror = () => (img.style.display = "none"); // link hỏng thì ẩn, không hiện ô vỡ
+          img.src = url;
+          if (g.far) img.className = "far";
+          herd.appendChild(img);
+          return { g, img };
+        });
+
+        let W = 0,
+          H = 0;
+        function resize() {
+          W = herd.clientWidth;
+          H = herd.clientHeight;
+          horses.forEach(({ g, img }) => {
+            const h = H * g.size;
+            img.style.height = h + "px";
+            img.style.width = (h * 512) / 306 + "px";
+            img.style.bottom = H * g.feet - h * 0.15 + "px"; // 15% dưới cùng của GIF là khoảng trống
+          });
+        }
+        function frame(ms) {
+          horses.forEach(({ g, img }) => {
+            const w = img.offsetWidth,
+              span = W + w,
+              x = ((g.x * span + (calm ? 0 : (g.v * ms) / 1000)) % span) - w; // trái → phải, hết thì quay lại
+            img.style.transform = `translate3d(${x}px,0,0)`;
+          });
+          if (!calm) requestAnimationFrame(frame);
+        }
+        addEventListener("resize", () => {
+          resize();
+          if (calm) requestAnimationFrame(frame);
+        });
+        resize();
+        requestAnimationFrame(frame);
+      })();
+
+      // ===== GAME bước 3: chọn 7–8 sợi lông đẹp rồi buộc thành bó =====
+      const sc = $("#sortGame"),
+        t = sc.getContext("2d");
+      const SORT_DPR = Math.min(2, devicePixelRatio || 1); // vẽ nét trên màn hình retina
+      sc.width = 600 * SORT_DPR;
+      sc.height = 340 * SORT_DPR;
+      const ROOT_Y = 52, // gốc các sợi thẳng hàng để dễ so chiều dài
+        CM = 3.8; // 1 cm = 4 đơn vị vẽ
+      // [chiều dài cm, màu nâu?]. Sợi đạt: màu đen và từ 50 cm trở lên
+      const SAMPLES = [
+        [64],
+        [58],
+        [55],
+        [61],
+        [52],
+        [66],
+        [57],
+        [63],
+        [54],
+        [60],
+        [38],
+        [42],
+        [34],
+        [45],
+        [62, 1],
+        [56, 1],
+      ];
+      let strands3, held, grab, picked, tied, tieTime;
+
+      const isGood = (h) => !h.brown && h.cm >= 50;
+      const slotX = (i) => 391 + i * 24;
+
+      function resetSort() {
+        const order = SAMPLES.map((v) => [Math.random(), v])
+          .sort((a, b) => a[0] - b[0])
+          .map((v) => v[1]);
+        strands3 = order.map(([cm, brown], i) => ({
+          cm,
+          brown: !!brown,
+          home: 40 + i * 18,
+          x: 40 + i * 18,
+          y: ROOT_Y + (i % 3) * 2,
+          wave: (Math.random() - 0.5) * 12,
+          phase: Math.random() * 6,
+          done: false,
+        }));
+        held = null;
+        picked = [];
+        tied = 0;
+        $("#tTie").hidden = true;
+        $("#tNext").hidden = true;
+        $("#tMsg").textContent =
+          "Drag the best strands (black, 50 cm or longer) to the empty tray. Collected 0 / 8.";
+        drawSort();
+      }
+
+      // các điểm dọc theo một sợi, p = 0 (gốc) .. 1 (ngọn)
+      function hairPoints(h) {
+        const len = h.cm * CM;
+        return Array.from({ length: 25 }, (_, k) => {
+          const p = k / 24;
+          return {
+            x:
+              h.x +
+              Math.sin(p * 4 + h.phase) * h.wave * p * (h.done ? 1 - tied : 1),
+            y: h.y + len * p,
+          };
+        });
+      }
+      function drawHair(h, pts) {
+        t.lineCap = "round";
+        const seg = (color, width, dx) => {
+          t.strokeStyle = color;
+          for (let k = 1; k < pts.length; k++) {
+            t.lineWidth = width * (1 - (k / pts.length) * 0.7); // thon dần về ngọn
+            t.beginPath();
+            t.moveTo(pts[k - 1].x + dx, pts[k - 1].y);
+            t.lineTo(pts[k].x + dx, pts[k].y);
+            t.stroke();
+          }
+        };
+        if (h === held)
+          seg("rgba(166,75,53,.35)", 13, 0); // viền sáng sợi đang cầm
+        else seg("rgba(50,30,10,.22)", 6, 3); // bóng đổ
+        seg(h.brown ? "#7b4a22" : "#120d0b", 5.6, 0);
+        seg(h.brown ? "#c48a50" : "#5b4a40", 1.6, -1); // ánh bóng
+        t.fillStyle = h.brown ? "#5d3617" : "#0b0807";
+        t.beginPath();
+        t.ellipse(pts[0].x, pts[0].y, 3.4, 5, 0, 0, Math.PI * 2); // chân lông
+        t.fill();
+      }
+
+      function box(x, y, width, height, r, fill) {
+        t.beginPath();
+        t.roundRect(x, y, width, height, r);
+        t.fillStyle = fill;
+        t.fill();
+      }
+      // khay gỗ lót chiếu cói đan
+      function woodTray(x, width) {
+        box(x + 4, 22, width, 310, 16, "rgba(60,40,20,.28)");
+        const wood = t.createLinearGradient(x, 14, x + width, 324);
+        wood.addColorStop(0, "#c6935a");
+        wood.addColorStop(0.5, "#8d5c31");
+        wood.addColorStop(1, "#b07d47");
+        box(x, 14, width, 310, 16, wood);
+        box(x + 11, 25, width - 22, 288, 8, "#e6d4a8");
+        t.save();
+        t.beginPath();
+        t.roundRect(x + 11, 25, width - 22, 288, 8);
+        t.clip();
+        for (let row = 0, y = 25; y < 313; row++, y += 8)
+          for (let px = x + 11 - (row % 2) * 8; px < x + width; px += 16) {
+            box(px, y, 15, 7, 2, row % 2 ? "#ead9ae" : "#ddc590");
+          }
+        const dim = t.createLinearGradient(0, 25, 0, 55);
+        dim.addColorStop(0, "rgba(80,50,20,.35)");
+        dim.addColorStop(1, "rgba(80,50,20,0)");
+        t.fillStyle = dim;
+        t.fillRect(x, 25, width, 30); // bóng thành khay
+        t.restore();
+      }
+
+      function drawSort() {
+        t.setTransform(SORT_DPR, 0, 0, SORT_DPR, 0, 0);
+        t.fillStyle = "#d8dccf";
+        t.fillRect(0, 0, 600, 340);
+        woodTray(14, 326);
+        woodTray(362, 224);
+
+        // vạch chuẩn 50 cm
+        const y50 = ROOT_Y + 50 * CM;
+        t.strokeStyle = "#a64b35";
+        t.lineWidth = 1.2;
+        t.setLineDash([5, 4]);
+        t.beginPath();
+        t.moveTo(26, y50);
+        t.lineTo(328, y50);
+        t.moveTo(374, y50);
+        t.lineTo(574, y50);
+        t.stroke();
+        t.setLineDash([]);
+        t.fillStyle = "#8c3420";
+        t.font = "600 11px 'Be Vietnam Pro', sans-serif";
+        t.textAlign = "left";
+        t.fillText("50 cm", 28, y50 - 4);
+        t.textAlign = "center";
+        t.fillStyle = "#5d4426";
+        t.fillText("HORSEHAIR", 177, 41);
+        t.fillText("YOUR BUNDLE", 474, 41);
+
+        strands3
+          .filter((h) => h !== held)
+          .forEach((h) => drawHair(h, hairPoints(h)));
+
+        // dây buộc bó
+        if (tied > 0) {
+          t.strokeStyle = "#a64b35";
+          t.lineWidth = 3;
+          for (let i = 0; i < 6; i++) {
+            const y = ROOT_Y + 16 + i * 3.6;
+            t.beginPath();
+            t.moveTo(474 - 17 * tied, y);
+            t.quadraticCurveTo(474, y + 6, 474 + 17 * tied, y - 1);
+            t.stroke();
+          }
+        }
+        if (held) {
+          drawHair(held, hairPoints(held));
+          // nhãn cho biết chiều dài và màu của sợi đang cầm
+          const label = `${held.brown ? "Brown" : "Black"} · ${held.cm} cm`,
+            lx = Math.min(540, Math.max(60, held.x)),
+            ly = Math.max(20, held.y - 18);
+          box(lx - 48, ly - 13, 96, 20, 10, "#29483f");
+          t.fillStyle = "#fff";
+          t.fillText(label, lx, ly + 1);
+        }
+      }
+
+      function tieBundle() {
+        if (tied || picked.length < 7) return;
+        $("#tTie").hidden = true;
+        const from = picked.map((h) => ({ x: h.x, y: h.y }));
+        const start = performance.now();
+        tied = 0.001;
+        const run = (now) => {
+          if (!tied) return; // đã bấm chơi lại
+          const k = calm ? 1 : Math.min(1, (now - start) / 800);
+          tied = Math.max(0.001, k * k * (3 - 2 * k));
+          picked.forEach((h, i) => {
+            h.x =
+              from[i].x +
+              (474 + (i - (picked.length - 1) / 2) * 3.6 - from[i].x) * tied;
+            h.y = from[i].y;
+          });
+          drawSort();
+          if (k < 1) tieTime = requestAnimationFrame(run);
+          else {
+            $("#tMsg").textContent =
+              `Well done! ${picked.length} strands are connected into one bundle, ready for weaving.`;
+            $("#tNext").hidden = false;
+          }
+        };
+        tieTime = requestAnimationFrame(run);
+      }
+
+      sc.onpointerdown = (event) => {
+        if (tied) return;
+        const c = point(event, sc);
+        let best = 12; // khoảng cách tối đa để nhặt được sợi
+        strands3.forEach((h) => {
+          if (h.done) return;
+          hairPoints(h).forEach((p) => {
+            const d = Math.hypot(p.x - c.x, p.y - c.y);
+            if (d < best) {
+              best = d;
+              held = h;
+            }
+          });
+        });
+        if (!held) return;
+        grab = { x: c.x - held.x, y: c.y - held.y };
+        event.preventDefault();
+        sc.setPointerCapture(event.pointerId);
+        drawSort();
+      };
+      sc.onpointermove = (event) => {
+        if (!held) return;
+        const c = point(event, sc);
+        held.x = c.x - grab.x;
+        held.y = c.y - grab.y;
+        drawSort();
+      };
+      sc.onpointerup = sc.onpointercancel = (event) => {
+        if (!held) return;
+        const h = held;
+        held = null;
+        const toRight = point(event, sc).x > 350 && event.type === "pointerup";
+        if (toRight && isGood(h)) {
+          h.done = true;
+          h.x = slotX(picked.length);
+          h.y = ROOT_Y;
+          h.wave *= 0.4;
+          picked.push(h);
+          const n = picked.length;
+          $("#tMsg").textContent =
+            n < 7
+              ? `Good choice! Collected ${n} / 8.`
+              : `Collected ${n} / 8. ${n === 7 ? "Add one more, or tie the bundle now." : ""}`;
+          $("#tTie").hidden = n < 7;
+          if (n === 8) tieBundle();
+        } else {
+          h.x = h.home; // trả về khay cũ
+          h.y = ROOT_Y;
+          if (toRight)
+            $("#tMsg").textContent = h.brown
+              ? "That strand is brown. Choose black hair."
+              : `That strand is only ${h.cm} cm. Choose 50 cm or longer.`;
+        }
+        drawSort();
+      };
+      $("#tTie").onclick = tieBundle;
+      $("#tReset").onclick = () => {
+        cancelAnimationFrame(tieTime);
+        resetSort();
+      };
+      resetSort();
+
+      // ===== Điều khiển game 5 bước =====
+      const GP = {
+        1: "gpWash",
+        2: "gpWash",
+        3: "gp3",
+        4: "gp4",
+        5: "gp5",
+        6: "gpDone",
+      };
+      const WASH_TEXT = {
+        1: [
+          "Step 1 · Collect the horsehair",
+          "Pull out horsehair to collect materials for hat-making.",
+        ],
+        2: [
+          "Step 2 · Wash and dry",
+          "Wash the horsehair thoroughly, then dry it under the sun.",
+        ],
+      };
+      let gameStep = 1;
+
+      function confetti() {
+        const box = $("#confetti");
+        box.textContent = "";
+        if (calm) return;
+        for (let i = 0; i < 48; i++) {
+          const s = document.createElement("i");
+          s.style.cssText = `left:${Math.random() * 100}%;background:hsl(${Math.random() * 360},70%,55%);animation-delay:${Math.random() * 1.5}s;animation-duration:${2.5 + Math.random() * 2}s`;
+          box.appendChild(s);
+        }
+      }
+
+      function showStep(n) {
+        gameStep = n;
+        $$(".gpanel").forEach((p) => (p.hidden = p.id !== GP[n])); // chỉ hiện panel của bước này
+        $$("#gsDots li").forEach((li, i) => {
+          li.classList.toggle("on", i + 1 === n);
+          li.classList.toggle("ok", i + 1 < n);
+        });
+        if (n <= 2) {
+          washPhase = n;
+          $("#wTitle").textContent = WASH_TEXT[n][0];
+          $("#wText").textContent = WASH_TEXT[n][1];
+          resetWash();
+        }
+        if (n === 5) resetIndigo();
+        if (n === 6) {
+          drawDoneHat();
+          confetti();
+        }
+      }
+
+      $$(".gnext").forEach((b) => (b.onclick = () => showStep(gameStep + 1)));
+      $("#gAgain").onclick = () => {
+        resetSort();
+        resetWeave();
+        resetIndigo();
+        showStep(1);
+      };
+      showStep(1);
+
+      $w.onReady(() => {
+        $w("#html1").onMessage((event) => {
+          const d = event.data;
+          if (d && d.type === "resize" && d.height > 0) {
+            $w("#html1").height = d.height;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
